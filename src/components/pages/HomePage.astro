@@ -18,11 +18,17 @@ const { lang, home, services } = site;
 const h1Rest = home.h1.slice(home.h1Muted.length);
 
 const escape = (text: string) => text.replace(/[&<>]/g, (char) => `&#${char.charCodeAt(0)};`);
-// The typing effect shows the letters one at a time, so each gets its element. Built as a
-// string: no stray whitespace may end up between two letters. The first pair is there from
-// the start, already typed.
-const letters = (line: string, typed: boolean) =>
-  [...line].map((char) => `<span class="punch-char${typed ? ' is-typed' : ''}">${escape(char)}</span>`).join('');
+// Each word rises into place on its own, so each gets a mask and, inside it, the part that
+// moves. `--i` is its rank in the pair, which staggers the words; the second line waits a
+// beat more. Built as a string so that the only whitespace is the space between two words.
+const BEAT = 2;
+const words = (line: string, from: number) =>
+  line
+    .split(' ')
+    .map((word, at) => `<span class="punch-word"><span class="punch-word-in" style="--i:${from + at}">${escape(word)}</span></span>`)
+    .join(' ');
+const rank = (pair: string[], line: number) =>
+  pair.slice(0, line).reduce((sum, before) => sum + before.split(' ').length + BEAT, 0);
 ---
 
 <Base site={site} page="home" title={pageTitle(site, home.meta)} description={home.meta.description} jsonLd={homeGraph(site, Astro.site!)}>
@@ -33,11 +39,11 @@ const letters = (line: string, typed: boolean) =>
         <div class="punch-pairs">
           {
             home.punchlines.pairs.map((pair, index) => (
-              <p class="punch-pair" data-punch-pair>
+              <p class:list={['punch-pair', index === 0 && 'is-in']} data-punch-pair>
                 {pair.map((line, tone) => (
                   <span class:list={['punch-line', tone === 1 && 'punch-line--accent']} data-punch-line>
                     <span class="sr-only">{line}</span>
-                    <span class="punch-text" aria-hidden="true" set:html={letters(line, index === 0)} />
+                    <span class="punch-text" aria-hidden="true" set:html={words(line, rank(pair, tone))} />
                   </span>
                 ))}
               </p>
@@ -45,7 +51,9 @@ const letters = (line: string, typed: boolean) =>
           }
         </div>
         <div class="punch-meta">
-          <span class="punch-count" data-punch-count aria-hidden="true"></span>
+          <span class="punch-progress" aria-hidden="true">
+            {home.punchlines.pairs.map(() => <span class="punch-segment" data-punch-segment />)}
+          </span>
           <button type="button" class="punch-toggle" data-punch-toggle data-pause={home.punchlines.pause} data-play={home.punchlines.play} aria-label={home.punchlines.pause}>
             <svg class="punch-icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
             <svg class="punch-icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"></path></svg>

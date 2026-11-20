@@ -837,67 +837,99 @@ html:not(.js) .punch-meta,
   display: none;
 }
 
-/* Every letter keeps its place whether it is typed or not, so the words never jump from one
-   line to the next while they are being written. */
-.punch-char {
-  position: relative;
+/* Each word sits in a mask of its own, a little larger than its box so that accents,
+   descenders and tightly tracked letters are not cut. A word waits below its mask, rises into
+   it, and later leaves through the top. */
+.punch-word {
+  display: inline-block;
+  clip-path: inset(-0.1em -0.08em -0.12em);
 }
 
-.js .punch:not(.is-static) .punch-char:not(.is-typed) {
-  opacity: 0;
+.punch-word-in {
+  display: inline-block;
+}
+
+.js .punch:not(.is-static) .punch-pair:not(.is-in, .is-out) .punch-text {
+  visibility: hidden;
+}
+
+.js .punch:not(.is-static, .is-calm) .punch-word-in {
+  transform: translateY(130%);
+}
+
+.js .punch:not(.is-static, .is-calm) .is-in .punch-word-in {
+  transform: none;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 55ms);
+}
+
+.js .punch:not(.is-static, .is-calm) .is-out .punch-word-in {
+  transform: translateY(-130%);
+  transition: transform 0.42s cubic-bezier(0.55, 0, 0.8, 0.2) calc(var(--i) * 12ms);
 }
 
 /* Reduced motion: the pairs only cross-fade. */
-.js .punch.is-calm .punch-char {
-  transition: opacity 0.6s linear;
+.js .punch.is-calm .punch-text {
+  transition:
+    opacity 0.6s linear,
+    visibility 0.6s;
 }
 
-/* The caret sits after the last letter typed, or before the first one of an empty line. */
-.punch-char.is-caret::after {
-  content: '';
-  position: absolute;
-  top: 0.06em;
-  bottom: 0.02em;
-  left: calc(100% + 0.05em);
-  width: 0.07em;
-  background: var(--color-accent);
-}
-
-.punch-char.is-caret--before::after {
-  right: calc(100% + 0.02em);
-  left: auto;
-}
-
-.punch-line--accent .punch-char.is-caret::after {
-  background: var(--color-ink);
-}
-
-.punch.is-idle .punch-char.is-caret::after {
-  animation: punch-caret 1.06s steps(1) infinite;
-}
-
-@keyframes punch-caret {
-  50% {
-    opacity: 0;
-  }
+.js .punch.is-calm .punch-pair:not(.is-in) .punch-text {
+  opacity: 0;
 }
 
 .punch-meta {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--color-text-muted);
 }
 
 .punch:not(.is-ready) .punch-meta {
   visibility: hidden;
 }
 
-.punch-count {
-  font-variant-numeric: tabular-nums;
+/* One segment per pair. The one of the pair that is up fills while it holds; the end of that
+   fill is what calls the next pair, see the script. */
+.punch-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.punch-segment {
+  position: relative;
+  overflow: hidden;
+  width: clamp(36px, 5vw, 56px);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+
+.punch-segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.punch-segment.is-done::after,
+.punch.is-calm .punch-segment.is-current::after {
+  transform: none;
+}
+
+.punch:not(.is-calm) .punch-segment.is-current::after {
+  animation: punch-fill 4.8s linear forwards;
+}
+
+.punch.is-held .punch-segment.is-current::after {
+  animation-play-state: paused;
+}
+
+@keyframes punch-fill {
+  to {
+    transform: none;
+  }
 }
 
 .punch-toggle {
