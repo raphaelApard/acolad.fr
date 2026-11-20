@@ -13,7 +13,7 @@
 const ENTER_AFTER = 400; // the next pair rises once the last words have all but left
 const LEAVE = 900; // by then every word of the pair that left is out of sight
 
-const INTRO = 2700; // the load intro, see "Hero intro" in global.css
+const INTRO = 2850; // the load intro, see "Hero intro" in global.css
 
 /** Seconds a pair stays up when the pairs only cross-fade. */
 const CALM_HOLD = 5;

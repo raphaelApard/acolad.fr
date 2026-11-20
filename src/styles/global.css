@@ -838,15 +838,26 @@ html:not(.js) .punch-meta,
 }
 
 /* Each word sits in a mask of its own, a little larger than its box so that accents,
-   descenders and tightly tracked letters are not cut. A word waits below its mask, rises into
-   it, and later leaves through the top. */
+   descenders and tightly tracked letters are not cut: the padding widens the mask and the
+   margin takes it back, so the word stays where it was. A word waits below its mask, rises
+   into it, and later leaves through the top. A plain overflow clip, not a clip-path: that
+   one costs the compositor a mask per word and the animation stutters. */
 .punch-word {
   display: inline-block;
-  clip-path: inset(-0.1em -0.08em -0.12em);
+  overflow: hidden; /* browsers without `clip` */
+  overflow: clip;
+  margin: -0.1em -0.08em -0.12em;
+  padding: 0.1em 0.08em 0.12em;
+  vertical-align: top;
 }
 
 .punch-word-in {
   display: inline-block;
+}
+
+/* Each word is on its own layer before it moves, not promoted to one as its turn comes. */
+.js .punch:not(.is-static, .is-calm) .punch-word-in {
+  will-change: transform;
 }
 
 .js .punch:not(.is-static) .punch-pair:not(.is-in, .is-out) .punch-text {
@@ -933,7 +944,7 @@ html:not(.js) .punch-meta,
 }
 
 /* Hero intro, once per visit (see HomePage.astro). Two curtains, accent over ink, lift one
-   after the other; behind them the words of the first pair swing up into their masks, then
+   after the other, once the page has had a moment to finish loading; behind them the words of the first pair swing up into their masks, then
    the rest of the hero settles in. All of it runs from the first paint without waiting for a
    script, and ends on the page as it is at rest. */
 @media (prefers-reduced-motion: no-preference) {
@@ -951,23 +962,24 @@ html:not(.js) .punch-meta,
     transform: scaleY(0);
     transform-origin: top;
     pointer-events: none;
+    will-change: transform;
     animation: hero-curtain 0.85s cubic-bezier(0.76, 0, 0.24, 1) backwards;
   }
 
   .hero-intro .hero-band::before {
     background: var(--color-ink);
-    animation-delay: 0.3s;
+    animation-delay: 0.45s;
   }
 
   .hero-intro .hero-band::after {
     background: var(--color-accent);
-    animation-delay: 0.15s;
+    animation-delay: 0.3s;
   }
 
   .hero-intro .punch .is-in .punch-word-in {
     transform-origin: 0 100%;
     animation: hero-word 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    animation-delay: calc(0.75s + var(--i) * 60ms);
+    animation-delay: calc(0.9s + var(--i) * 60ms);
   }
 
   .hero-intro .hero-home .eyebrow,
@@ -978,19 +990,19 @@ html:not(.js) .punch-meta,
   }
 
   .hero-intro .hero-home .eyebrow {
-    animation-delay: 0.8s;
+    animation-delay: 0.95s;
   }
 
   .hero-intro .punch-meta {
-    animation-delay: 1.65s;
+    animation-delay: 1.8s;
   }
 
   .hero-intro .hero-pitch {
-    animation-delay: 1.75s;
+    animation-delay: 1.9s;
   }
 
   .hero-intro .hero-row .btn-row {
-    animation-delay: 1.85s;
+    animation-delay: 2s;
   }
 }
 
