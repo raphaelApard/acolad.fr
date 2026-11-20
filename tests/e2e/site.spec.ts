@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, serviceIds, type Lang, type PageId } from '../../src/site';
+import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, pillarIds, serviceIds, subServices, type Lang, type PageId } from '../../src/site';
 
 const fr = getSite('fr');
 const en = getSite('en');
@@ -182,22 +182,33 @@ test('describes the company on the home page and the service on its page in JSON
   expect(JSON.stringify(faq)).not.toMatch(/\[[A-ZÀ-Ý]/);
 });
 
-test('links every service from the home page, the menu and the footer', async ({ page }) => {
+test('links every service from the menu and the footer, and the pillars from the home page', async ({ page }) => {
   await page.goto('/');
   for (const id of serviceIds) {
     const link = `a[href="${href(id, 'fr')}"]`;
-    expect(await page.getByRole('main').locator(link).count()).toBeGreaterThanOrEqual(1);
     // By id: on mobile the menu is folded, so it has no accessible role to look up.
     await expect(page.locator('#main-nav').locator(link)).toHaveCount(1);
     await expect(page.getByRole('contentinfo').locator(link)).toHaveCount(1);
   }
+  for (const id of pillarIds) {
+    expect(await page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`).count()).toBeGreaterThanOrEqual(1);
+  }
+});
+
+test('lists the services of a pillar on its page, and names the pillar on theirs', async ({ page }) => {
+  await page.goto(href('hosting', 'fr'));
+  for (const id of subServices('hosting')) {
+    await expect(page.getByRole('main').getByRole('link', { name: fr.services[id].card.link })).toHaveAttribute('href', href(id, 'fr'));
+  }
+  await page.goto(href('tma', 'fr'));
+  await expect(page.getByRole('main').getByRole('link', { name: fr.services.hosting.name })).toHaveAttribute('href', href('hosting', 'fr'));
 });
 
 test('marks the current page in the menu', async ({ page }) => {
   await page.goto(href('tma', 'fr'));
   // By id: on mobile the menu is folded, so it has no accessible role to look up.
   const nav = page.locator('#main-nav');
-  await expect(nav.locator('ul a[aria-current="page"] .submenu-title')).toHaveText(fr.services.tma.card.title);
+  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.services.tma.card.title);
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);

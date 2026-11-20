@@ -31,13 +31,13 @@ export const en: SiteContent = {
     parisSaclay: { name: 'Paris-Saclay University', alt: 'Screenshot of the Paris-Saclay University website' },
   },
   cta: {
-    title: 'A project to launch, an application to take over, a site to host?',
+    title: 'Tasks to automate, an application to build, a site to host?',
     text: 'Describe what you need in a few lines. You get a first reply with the questions that help scope the next steps.',
     button: 'Talk about your project',
   },
   footer: {
     tagline:
-      'Web development company. Business applications, AI integration, audits, application maintenance, Drupal maintenance and hosting since 2014.',
+      'Web development company since 2014: AI and automation, bespoke business applications, hosting and maintenance.',
     servicesTitle: 'Services',
     companyTitle: 'Company',
     contactTitle: 'Contact',
@@ -47,23 +47,23 @@ export const en: SiteContent = {
   },
   home: {
     meta: {
-      title: 'Web development company in Toulouse',
+      title: 'AI, bespoke applications and hosting in Toulouse',
       description:
-        'Acolad Développement, a web development company in Toulouse since 2014: business applications, AI integration, audits, maintenance, Drupal and hosting.',
+        'Acolad Développement, in Toulouse since 2014: AI and automation (workflows, MCP server), bespoke business applications, hosting and maintenance.',
     },
-    eyebrow: 'Web development company · Toulouse · since 2014',
-    h1: 'Your web applications, built, maintained and hosted.',
-    h1Muted: 'Your web applications,',
+    eyebrow: 'Web development and AI · Toulouse · since 2014',
+    h1: 'Your tools connected to AI, your applications built to measure, hosted and maintained.',
+    h1Muted: 'Your tools connected to AI,',
     punchlines: {
       pairs: [
-        ['AI working for your productivity.', 'Within reach of small businesses.'],
+        ['AI plugged into your tools.', 'Workflows, agents, MCP server.'],
         ['Tailor-made applications.', 'Designed for your trade.'],
-        ['A clear view of your needs.', 'And of what can be automated.'],
+        ['Hosted and maintained.', 'By the person who knows the code.'],
       ],
       pause: 'Pause the animation',
       play: 'Restart the animation',
     },
-    lead: 'Acolad Développement designs business applications, takes over the maintenance of existing ones, keeps your Drupal sites running and hosts them. A single point of contact, from scoping to operations.',
+    lead: 'Acolad Développement connects AI to the tools your business already uses to automate what can be automated, builds the business applications you are missing, then hosts and maintains them. A single point of contact, within reach of small businesses.',
     primaryCta: 'Talk about your project',
     secondaryCta: 'See the work',
     clientsLabel: 'They have trusted Acolad',
@@ -86,8 +86,8 @@ export const en: SiteContent = {
     ],
     services: {
       eyebrow: 'Services',
-      title: 'The whole life cycle of a web application, in one place.',
-      text: 'Each service can be taken on its own. Together, they avoid handovers between the supplier that builds, the one that maintains and the one that hosts.',
+      title: 'Three offers, from automation to hosting.',
+      text: 'AI to automate, bespoke development for what does not exist yet, hosting and maintenance so that everything lasts. Each offer can be taken on its own; together, they avoid handovers between suppliers.',
     },
     method: {
       eyebrow: 'Method',
@@ -153,7 +153,7 @@ export const en: SiteContent = {
         title: 'Business applications',
         text: 'Web tools built around your processes: extranets, data platforms, back offices, portals.',
         points: [
-          'Scoping, architecture and technical choices',
+          'Audit, scoping and technical choices',
           'TypeScript, React, Next.js, Node.js, PHP',
           'Automated tests and continuous integration',
         ],
@@ -172,8 +172,8 @@ export const en: SiteContent = {
       coverTitle: 'What the service covers',
       cover: [
         {
-          title: 'Scoping and specifications',
-          text: 'Workshops with users, user journeys, business rules and a prioritised scope.',
+          title: 'Audit and scoping',
+          text: 'Audit of what exists (code, security, RGAA, Opquast), workshops with users, business rules and a prioritised scope.',
         },
         { title: 'Architecture', text: 'Reasoned technical choices, made for the lifetime of the application.' },
         {
@@ -197,8 +197,8 @@ export const en: SiteContent = {
         title: 'A project split into stages you can see and test.',
         steps: [
           {
-            title: 'Scoping workshop',
-            text: 'Need, users, constraints. The outcome: a scope, priorities and an estimate.',
+            title: 'Audit and scoping',
+            text: 'Need, users, constraints, state of what exists. The outcome: a scope, priorities and an estimate.',
           },
           {
             title: 'Mock-ups and prototype',
@@ -242,6 +242,11 @@ export const en: SiteContent = {
             'Yes, that is the purpose of [third-party application maintenance](page:tma): a takeover audit, then fixes and enhancements.',
         },
         {
+          question: 'Can you audit an existing site or application?',
+          answer:
+            'Yes, before a rebuild, a takeover or a change of supplier: code, security, performance, RGAA accessibility and Opquast best practices, by an Opquast-certified developer. A prioritised report and action plan, from €300 excl. VAT for half a day.',
+        },
+        {
           question: 'Where is the application hosted?',
           answer:
             "On your own infrastructure, with your hosting provider, or as part of Acolad Développement's [hosting service](page:hosting).",
@@ -249,7 +254,6 @@ export const en: SiteContent = {
       ],
     },
     tma: {
-      number: '04',
       name: 'Application maintenance',
       navLabel: 'Maintenance',
       navText: 'Takeover and maintenance of existing applications.',
@@ -330,7 +334,6 @@ export const en: SiteContent = {
       ],
     },
     drupal: {
-      number: '05',
       name: 'Drupal maintenance',
       navLabel: 'Drupal',
       navText: 'Up to date and secure, from Drupal 7 to Drupal 11.',
@@ -441,25 +444,29 @@ export const en: SiteContent = {
       ],
     },
     hosting: {
-      number: '06',
-      name: 'Website hosting',
-      navLabel: 'Hosting',
-      navText: 'Run by the person who knows the code: no passing the buck.',
+      number: '03',
+      name: 'Hosting and maintenance',
+      navLabel: 'Hosting and maintenance',
+      navText: 'Run and maintained by the person who knows the code.',
       card: {
-        title: 'Hosting',
-        text: 'Your sites and applications hosted and run by the person who knows them: no passing the buck when there is an incident.',
-        points: ['Go-live and HTTPS certificates', 'Backups and restores', 'Monitoring and server updates'],
-        link: 'Explore hosting',
+        title: 'Hosting and maintenance',
+        text: 'Your sites and applications hosted, updated and maintained by the person who knows them: no passing the buck when there is an incident.',
+        points: [
+          'Hosted in France, backed up, monitored',
+          'Security updates and version upgrades',
+          'Takeover of existing applications and Drupal sites',
+        ],
+        link: 'Explore hosting and maintenance',
       },
       contactOption: 'Host a site or an application',
       meta: {
-        title: 'Managed hosting for websites and web applications',
+        title: 'Hosting and maintenance for websites and web applications',
         description:
-          'Hosting and operation of Drupal sites and web applications: go-live, HTTPS, backups, monitoring, server updates.',
+          'Hosting in France and maintenance of websites and web applications: go-live, backups, monitoring, security updates, application and Drupal maintenance.',
       },
-      eyebrow: 'Website hosting',
-      h1: 'Web hosting run by the person who knows your site.',
-      lead: 'Acolad Développement hosts and operates the sites and applications it builds or maintains. When there is an incident, there is no need to work out whether the problem lies in the code or the server: the contact is the same.',
+      eyebrow: 'Hosting and maintenance',
+      h1: 'Hosted and maintained by the person who knows your code.',
+      lead: 'Acolad Développement hosts, updates and maintains the sites and applications it builds or takes over. When there is an incident, there is no need to work out whether the problem lies in the code or the server: the contact is the same.',
       cta: 'Request a proposal',
       coverTitle: 'What the service covers',
       cover: [
@@ -468,23 +475,24 @@ export const en: SiteContent = {
           text: 'Automated deployment from your repository, with a staging environment and a production one.',
         },
         {
-          title: 'HTTPS and domain name',
-          text: 'Certificates renewed automatically, DNS configuration and redirects.',
-        },
-        {
-          title: 'Backups',
-          text: 'Files and databases backed up, restores tested.',
+          title: 'Backups and HTTPS',
+          text: 'Files and databases backed up off site, restores tested, certificates renewed automatically.',
         },
         { title: 'Monitoring', text: 'Availability monitoring and alerts when there is an incident.' },
         {
-          title: 'Server updates',
-          text: 'PHP, Node.js and database versions, system security patches.',
+          title: 'Security updates',
+          text: 'System, PHP, Node.js and database on the server; framework, CMS and dependencies in the application.',
+        },
+        {
+          title: 'Corrective and evolutive maintenance',
+          text: 'Bugs fixed with a test that stops them coming back, enhancements estimated before they start.',
         },
         {
           title: 'Performance',
           text: 'Caching, compression and Apache or Nginx configuration tuned to your application.',
         },
       ],
+      subServicesTitle: 'Two dedicated maintenance offers',
       process: {
         title: 'A prepared migration, a planned switchover.',
         steps: [
@@ -562,215 +570,113 @@ export const en: SiteContent = {
         {
           question: 'Does hosting require a maintenance contract?',
           answer:
-            'No, but the two go together: a hosted site without application updates ends up being a security problem. See [application maintenance](page:tma) and [Drupal maintenance](page:drupal).',
-        },
-      ],
-    },
-    audit: {
-      number: '01',
-      name: 'Audit and consulting',
-      navLabel: 'Audit',
-      navText: 'A reasoned assessment, before a rebuild or a takeover.',
-      card: {
-        title: 'Audit and consulting',
-        text: 'A reasoned assessment of your site or application, before a rebuild or a takeover.',
-        points: [
-          'Code, security and performance',
-          'RGAA accessibility and Opquast quality',
-          'Prioritised report and action plan',
-        ],
-        link: 'Explore the audit',
-      },
-      contactOption: 'Have a site or an application audited',
-      meta: {
-        title: 'Website and application audit: code, security, performance',
-        description:
-          'Technical audit of websites and web applications by an Opquast-certified developer: code quality, security, performance, RGAA accessibility. Prioritised report.',
-      },
-      eyebrow: 'Audit and consulting',
-      h1: 'An independent, reasoned audit of your site or application.',
-      lead: 'Before a rebuild, a maintenance takeover or a change of supplier, Acolad Développement examines what exists and delivers a clear report: what works, what carries a risk and where to start.',
-      cta: 'Request an audit',
-      coverTitle: 'What the audit can cover',
-      cover: [
-        {
-          title: 'Code quality',
-          text: 'Architecture, technical debt, obsolete dependencies, test coverage.',
-        },
-        {
-          title: 'Security',
-          text: 'Exposed versions, overdue updates, server configuration, access management.',
-        },
-        { title: 'Performance', text: 'Core Web Vitals, response times, caching strategy, page weight.' },
-        {
-          title: 'Accessibility',
-          text: 'Checks against RGAA criteria (French accessibility standard) and prioritised fixes.',
-        },
-        {
-          title: 'Web quality',
-          text: 'Opquast good practices: content, forms, technical SEO. Audit carried out by an Opquast-certified developer.',
-        },
-        {
-          title: 'Technical advice',
-          text: 'Choice of architecture, CMS or framework, scoping of a rebuild or a migration.',
-        },
-      ],
-      process: {
-        title: 'Findings that are measured, ranked and costed.',
-        steps: [
-          { title: 'Scope', text: 'What needs to be examined and the decision the audit should inform.' },
-          { title: 'Analysis', text: 'Code review, measurements and tests, with read-only access.' },
-          {
-            title: 'Report',
-            text: 'Findings ranked by severity, recommendations with an estimate.',
-          },
-          { title: 'Debrief', text: 'Presentation of the results, answers to questions and possible next steps.' },
-        ],
-      },
-      showcase: {
-        eyebrow: 'Deliverables',
-        title: 'What you receive',
-        kind: 'cards',
-        numbered: true,
-        items: [
-          {
-            title: 'The audit report',
-            text: 'Each finding is explained, illustrated and ranked by severity, in language a decision-maker can read.',
-          },
-          {
-            title: 'The action plan',
-            text: 'The fixes in the order to carry them out, with an effort estimate for each.',
-          },
-          {
-            title: 'The debrief',
-            text: 'A presentation by video call or on site, for decision-makers and technical teams alike.',
-          },
-        ],
-      },
-      faq: [
-        {
-          question: 'How long does an audit take?',
-          answer:
-            'Half a day at least, for a simple website. For a larger website or an application, the duration depends on the scope and is set in the proposal.',
-        },
-        {
-          question: 'Is access to the code required?',
-          answer: 'Yes, read-only, for a technical audit. A non-disclosure agreement can be signed beforehand.',
-        },
-        {
-          question: 'Does the audit commit you to continuing with Acolad Développement?',
-          answer: 'No. The report is written so that any supplier or your in-house team can act on it.',
-        },
-        {
-          question: 'How much does an audit cost?',
-          answer:
-            'From €300 excl. VAT for half a day. Beyond that, the price depends on the scope; it is set in the proposal, before work starts.',
+            'No, each can be taken on its own. But a hosted site without application updates ends up being a security problem: [application maintenance](page:tma) and [Drupal maintenance](page:drupal) take care of it.',
         },
       ],
     },
     ai: {
-      number: '03',
-      name: 'AI integration',
-      navLabel: 'AI',
-      navText: 'Language models, where they are genuinely useful.',
+      number: '01',
+      name: 'AI and automation',
+      navLabel: 'AI and automation',
+      navText: 'AI plugged into your tools, to automate what can be automated.',
       card: {
-        title: 'AI integration',
-        text: 'Language models built into your applications, where they are genuinely useful.',
-        points: ['Content generation and translation', 'Conversational assistants', 'Agentic workflows and MCP'],
-        link: 'Explore AI integration',
+        title: 'AI and automation',
+        text: 'AI connected to the tools your business uses, to automate repetitive tasks and find information faster.',
+        points: ['Automated workflows and agents', 'MCP server connected to your tools', 'Assistants on your data'],
+        link: 'Explore AI and automation',
       },
-      contactOption: 'Integrate AI into an application',
+      contactOption: 'Automate tasks with AI',
       meta: {
-        title: 'AI integration in web applications: LLMs, assistants, MCP',
+        title: 'AI and automation: workflows, agents, MCP server',
         description:
-          'Integration of language models into web applications and CMSs: content generation and translation, conversational assistants, agentic workflows, MCP.',
+          'AI automation for small businesses: workflows, agents and an MCP server that connects AI to your tools (CRM, ERP, documents, email).',
       },
-      eyebrow: 'AI integration',
-      h1: 'AI integrated into your web applications, where it is useful.',
-      lead: 'Content generation and translation, conversational assistants, authoring support: Acolad Développement integrates language models into your web applications and business tools, with safeguards and controlled costs.',
+      eyebrow: 'AI and automation',
+      h1: 'AI plugged into your tools, to automate what wastes your time.',
+      lead: 'Double data entry, reminders, sorting requests, meeting notes: Acolad Développement connects AI to the tools your business already uses, through workflows and an MCP server, with safeguards and controlled costs. An approach within reach of small businesses.',
       cta: 'Explore a use case',
       coverTitle: 'What the service covers',
       cover: [
         {
-          title: 'Content generation and translation',
-          text: 'Assisted writing, summaries and translations, directly in your CMS or back office.',
+          title: 'Automated workflows',
+          text: 'Sequences triggered by an email, a form or a date: AI reads, sorts, summarises and passes on to the right tool.',
         },
         {
-          title: 'Conversational assistants',
-          text: 'An assistant that answers from your content and data, and cites its sources.',
+          title: 'Bespoke MCP server',
+          text: 'An MCP (Model Context Protocol) server that gives AI controlled access to your tools: CRM, ERP, documents, email, tickets.',
         },
         {
-          title: 'Authoring support',
-          text: 'Suggestions, rewording and quality checks for editorial teams.',
+          title: 'Multi-step agents',
+          text: 'Multi-step tasks carried out end to end, with human validation at the moments that matter.',
         },
         {
-          title: 'LLM and AI API integration',
-          text: 'Model selection, API calls, error handling and cost tracking.',
+          title: 'Assistants on your data',
+          text: 'An assistant that answers from your documents and databases, and cites its sources.',
         },
         {
-          title: 'Agentic workflows and MCP',
-          text: 'Connecting AI to your tools through the MCP protocol, to automate multi-step tasks.',
+          title: 'AI in your applications',
+          text: 'Generation, translation, summaries or classification added to a business application or a CMS already in production.',
         },
         {
           title: 'Safeguards',
-          text: 'Human validation, logging, personal data protection, evaluation of answers.',
+          text: 'Limited permissions, logging, personal data protection, cost tracking and capping.',
         },
       ],
       process: {
-        title: 'A prototype on your data before any commitment.',
+        title: 'A prototype on your tools before any commitment.',
         steps: [
-          { title: 'Use case', text: 'Finding where AI brings a measurable gain, and setting the rest aside.' },
+          { title: 'Use case', text: 'Finding the tasks where automation saves time, and setting the rest aside.' },
           {
             title: 'Prototype',
-            text: 'A trial on your real data, to judge the quality and estimate the running cost.',
+            text: 'A trial plugged into your real tools and data, to judge the quality and estimate the running cost.',
           },
           {
-            title: 'Integration',
-            text: 'Built into the application, with tests, cost tracking and a fallback when errors occur.',
+            title: 'Rollout',
+            text: 'Workflows, MCP server or integration deployed and tested, with a fallback when errors occur.',
           },
-          { title: 'Follow-up', text: 'Regular evaluation of answers, adjustment of prompts and models.' },
+          { title: 'Follow-up', text: 'Regular evaluation of the results, adjustment of prompts, models and permissions.' },
         ],
       },
       showcase: {
         eyebrow: 'Example uses',
-        title: 'Three places where AI fits in',
+        title: 'Three places where automation saves time',
         kind: 'cards',
         numbered: false,
         items: [
           {
-            title: 'In a CMS',
-            text: 'In Drupal or Payload: summarise an article, translate a page, suggest keywords, without leaving the editing screen.',
+            title: 'Incoming requests',
+            text: 'Emails and forms read, sorted and summarised, then passed on to the right tool or person, with a draft reply.',
           },
           {
-            title: 'In a business application',
-            text: 'Query data in natural language, pre-fill a form, sort incoming requests.',
+            title: 'Tools connected through MCP',
+            text: 'Query the CRM, the ERP or shared documents in natural language, from Claude or another assistant, without copying and pasting between tools.',
           },
           {
-            title: 'In development',
-            text: 'Claude Code to analyse existing code, refactor and write tests: faster deliveries, always reviewed by a human.',
+            title: 'Documents and reports',
+            text: 'Meeting notes, summaries and reports prepared from your data, ready to review and send.',
           },
         ],
       },
       faq: [
+        {
+          question: 'What is an MCP server?',
+          answer:
+            'The Model Context Protocol is an open standard that lets an AI assistant use your tools: read a customer record, create a ticket, search for a document. The MCP server defines exactly what the AI is allowed to do, and nothing more.',
+        },
+        {
+          question: 'Which tools can be connected?',
+          answer:
+            'Any tool with an API or a database: CRM, ERP, document management, email, ticketing, [business application](page:apps). The prototype starts with the one that saves the most time.',
+        },
         {
           question: 'Is the data used to train the models?',
           answer:
             'That depends on the provider and the contract. The model and its hosting are chosen with this constraint in mind, and personal data is excluded or anonymised where necessary.',
         },
         {
-          question: 'Which model is used?',
-          answer:
-            'The one that suits the use case, the budget and your confidentiality constraints. The code is written so that the model can be changed.',
-        },
-        {
           question: 'How much does AI cost to run?',
           answer:
             'The cost depends on the volume of requests and the model. It is estimated during the prototype, then tracked and capped in production.',
-        },
-        {
-          question: 'Can AI be added to an existing application?',
-          answer:
-            'Yes, that is the most common case: a targeted feature, added to a [business application](page:apps) or a [Drupal site](page:drupal) already in production.',
         },
       ],
     },
@@ -914,7 +820,7 @@ export const en: SiteContent = {
     },
     eyebrow: 'The company',
     h1: 'A web development company, since 2014.',
-    lead: 'Acolad Développement designs, maintains and hosts web applications and Drupal sites for businesses and institutions. The company is based in Haute-Garonne and works with clients all over France.',
+    lead: 'Acolad Développement connects AI to business tools, designs bespoke web applications, then hosts and maintains them, for businesses and institutions. The company is based in Haute-Garonne and works with clients all over France.',
     timeline: {
       eyebrow: 'Milestones',
       title: 'Twenty years of web development, more than ten of them self-employed.',
@@ -980,11 +886,11 @@ export const en: SiteContent = {
     meta: {
       title: 'Contact: talk about your web project',
       description:
-        'Contact Acolad Développement in Toulouse about a business application, an AI integration, an audit, application maintenance, a Drupal site or hosting.',
+        'Contact Acolad Développement in Toulouse to automate with AI, build a business application, or host or maintain a site.',
     },
     eyebrow: 'Contact',
     h1: "Let's talk about your project.",
-    lead: 'A development to launch, an application to take over, a Drupal site to maintain or host, an audit, an AI feature: a few lines are enough to get started.',
+    lead: 'Tasks to automate, an application to build or take over, a site to host or maintain: a few lines are enough to get started.',
     details: {
       email: 'Email',
       phone: 'Phone',

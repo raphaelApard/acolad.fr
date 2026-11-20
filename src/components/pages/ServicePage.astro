@@ -4,7 +4,7 @@ import Arrow from '../Arrow.astro';
 import ProjectCard from '../ProjectCard.astro';
 import Steps from '../Steps.astro';
 import VersionTimeline from '../VersionTimeline.astro';
-import { href, pageTitle, type ServiceId, type SiteContent } from '../../site';
+import { href, pageTitle, parentService, subServices, type ServiceId, type SiteContent } from '../../site';
 import { serviceGraph } from '../../site/jsonld';
 import { rich } from '../../site/rich';
 
@@ -17,13 +17,26 @@ const { site, id } = Astro.props;
 const { lang, ui } = site;
 const service = site.services[id];
 const { showcase } = service;
+// A pillar is numbered; a service that is part of one is introduced by it instead.
+const parent = parentService[id];
+const subs = subServices(id);
 ---
 
 <Base site={site} page={id} title={pageTitle(site, service.meta)} description={service.meta.description} jsonLd={serviceGraph(site, id, Astro.site!)}>
   <section class="section--hero section--bordered service-hero">
     <div class="container">
       <div class="copy stack">
-        <p class="eyebrow">{ui.servicePrefix} {service.number} · {service.eyebrow}</p>
+        {
+          parent ? (
+            <p class="eyebrow">
+              <a href={href(parent, lang)}>{site.services[parent].name}</a> · {service.eyebrow}
+            </p>
+          ) : (
+            <p class="eyebrow">
+              {ui.servicePrefix} {service.number} · {service.eyebrow}
+            </p>
+          )
+        }
         <h1 class="display">{service.h1}</h1>
         <p class="lead">{service.lead}</p>
         <div class="btn-row">
@@ -50,6 +63,28 @@ const { showcase } = service;
       </div>
     </div>
   </section>
+
+  {
+    subs.length > 0 && service.subServicesTitle && (
+      <section class="section section--mist">
+        <div class="container section-stack">
+          <h2 class="title">{service.subServicesTitle}</h2>
+          <div class="grid" style="--grid-min: 320px">
+            {subs.map((sub) => (
+              <article class="card">
+                <h3 class="card-title">{site.services[sub].card.title}</h3>
+                <p>{site.services[sub].card.text}</p>
+                <ul class="list-reset ruled">
+                  {site.services[sub].card.points.map((point) => <li>{point}</li>)}
+                </ul>
+                <a class="arrow-link" href={href(sub, lang)}>{site.services[sub].card.link}<Arrow /></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <Steps eyebrow={ui.processEyebrow} title={service.process.title} steps={service.process.steps} />
 

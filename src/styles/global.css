@@ -146,6 +146,11 @@ a:hover {
   color: var(--color-accent);
 }
 
+.eyebrow a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .section--dark .eyebrow,
 .on-dark .eyebrow {
   color: var(--color-dark-accent);
@@ -504,6 +509,39 @@ html {
   background: var(--color-mist);
 }
 
+/* A pillar with services of its own lists them under its link, as smaller links. */
+.site-nav .submenu-list > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav .submenu-list > li > a {
+  height: auto;
+}
+
+.site-nav .submenu-list > li > a:only-child {
+  flex: 1;
+}
+
+.site-nav .submenu-subs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 4px 0 0 16px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+.site-nav .submenu-subs a {
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .submenu-number {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -564,8 +602,8 @@ html {
 }
 
 @media (max-width: 1099px) {
-  .site-nav .submenu-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .site-nav .submenu-cta {
+    flex-basis: 240px;
   }
 }
 
@@ -741,6 +779,20 @@ html {
 
   .submenu-title {
     font-weight: inherit;
+  }
+
+  .site-nav .submenu-subs {
+    margin: 0;
+    padding: 0 0 0 16px;
+    border: 0;
+  }
+
+  .site-nav .submenu-subs a {
+    min-height: 44px;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: var(--color-text-muted);
   }
 
   .submenu-number,

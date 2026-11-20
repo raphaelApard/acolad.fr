@@ -3,9 +3,9 @@
 # Acolad Développement — site de la société
 
 Site statique, bilingue (français sur `/`, anglais sur `/en/`) et multi-pages construit avec
-[Astro](https://astro.build) : accueil, six pages de service (applications métier, TMA,
-maintenance Drupal, hébergement, audit et conseil, intégration d'IA), réalisations, une étude de
-cas, à propos, contact et mentions légales. Ses textes sont dans ce dépôt, dans `src/site/`.
+[Astro](https://astro.build) : accueil, trois piliers de service (IA et automatisation,
+applications métier, hébergement et maintenance) et deux sous-pages de maintenance (TMA,
+maintenance Drupal), réalisations, une étude de cas, à propos, contact et mentions légales. Ses textes sont dans ce dépôt, dans `src/site/`.
 
 ## Prérequis
 
@@ -62,7 +62,10 @@ traduction.
   sélecteur de langue suivent la table des routes.
 - **Services** : `services` dans les textes, une entrée par service avec les mêmes champs (hero,
   périmètre, déroulé, une « vitrine » facultative de projets, de cartes ou de formules, FAQ).
-  Leur ordre et leurs numéros (« 01 » à « 06 ») sont ceux de `serviceIds` dans `routes.ts`.
+  Leur ordre est celui de `serviceIds` dans `routes.ts`. Seuls les piliers (`pillarIds`) sont
+  numérotés (« 01 » à « 03 ») et présentés sur l'accueil et dans le menu ; les autres services
+  désignent leur pilier dans `parentService` et sont listés sur sa page, sous son
+  `subServicesTitle`.
 - **Frise des versions de Drupal** (page Drupal) : les textes sont `versions` dans le service
   Drupal, les dates de sortie et de fin de vie dans `src/site/drupal-versions.ts`. Le statut de
   chaque version et la ligne « aujourd'hui » sont calculés au build, puis de nouveau dans le

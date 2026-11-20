@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../Arrow.astro';
 import ProjectCard from '../ProjectCard.astro';
 import Steps from '../Steps.astro';
-import { href, pageTitle, serviceIds, type SiteContent } from '../../site';
+import { href, pageTitle, pillarIds, type SiteContent } from '../../site';
 import { clientLogos } from '../../site/images';
 import { homeGraph } from '../../site/jsonld';
 
@@ -114,9 +114,9 @@ const rank = (pair: string[], line: number) =>
         <h2 class="title">{home.services.title}</h2>
         <p class="body">{home.services.text}</p>
       </div>
-      <div class="grid" style="--grid-min: 320px">
+      <div class="grid" style="--grid-min: 300px">
         {
-          serviceIds.map((id) => (
+          pillarIds.map((id) => (
             <article class="card">
               <span class="number">{services[id].number}</span>
               <h3 class="card-title">{services[id].card.title}</h3>
