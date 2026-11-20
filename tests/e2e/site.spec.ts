@@ -102,6 +102,38 @@ for (const lang of langs) {
     });
   }
 
+  test.describe(`home hero (${lang})`, () => {
+    // Each line is there twice: once as plain text for assistive tech, once split into letters.
+    const spoken = (page: Page) => page.locator('[data-punch-line] .sr-only');
+    const shown = (page: Page) => page.locator('[data-punch-line] .punch-text');
+    const lastLetter = (page: Page, pair: number) => page.locator('[data-punch-pair]').nth(pair).locator('.punch-char').last();
+
+    test('keeps every punchline in the page and waits to be started under reduced motion', async ({ page }) => {
+      await page.goto(href('home', lang));
+      await expect(spoken(page)).toHaveText(site.home.punchlines.pairs.flat());
+      await expect(shown(page)).toHaveText(site.home.punchlines.pairs.flat());
+      await expect(lastLetter(page, 0)).toHaveCSS('opacity', '1');
+      await expect(lastLetter(page, 1)).toHaveCSS('opacity', '0');
+      await expect(page.getByRole('button', { name: site.home.punchlines.play })).toBeVisible();
+    });
+
+    test.describe('with motion', () => {
+      test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+      test('opens on the first pair, holds it while paused, then types the next one', async ({ page }) => {
+        await page.goto(href('home', lang));
+        await expect(lastLetter(page, 0)).toHaveCSS('opacity', '1');
+        await page.getByRole('button', { name: site.home.punchlines.pause }).click();
+        // Paused on the pair that is up: it is still there well after it should have been erased.
+        await page.waitForTimeout(4000);
+        await expect(lastLetter(page, 0)).toHaveCSS('opacity', '1');
+        await page.getByRole('button', { name: site.home.punchlines.play }).click();
+        await expect(lastLetter(page, 1)).toHaveCSS('opacity', '1', { timeout: 15_000 });
+        await expect(lastLetter(page, 0)).toHaveCSS('opacity', '0');
+      });
+    });
+  });
+
   test.describe(`404 page (${lang})`, () => {
     test.beforeEach(async ({ page }) => {
       await page.goto(lang === 'fr' ? '/404.html' : '/en/404/');

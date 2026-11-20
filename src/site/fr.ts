@@ -54,6 +54,15 @@ export const fr: SiteContent = {
     eyebrow: 'Société de développement web · Toulouse · depuis 2014',
     h1: 'Vos applications web, développées, maintenues et hébergées.',
     h1Muted: 'Vos applications web,',
+    punchlines: {
+      pairs: [
+        ['L’IA au service de votre productivité.', 'Accessible aux TPE et PME.'],
+        ['Des applications sur mesure.', 'Pensées pour votre métier.'],
+        ['Un regard clair sur vos besoins.', 'Et sur ce qui peut s’automatiser.'],
+      ],
+      pause: "Mettre l'animation en pause",
+      play: "Relancer l'animation",
+    },
     lead: "Acolad Développement conçoit des applications métier, reprend la maintenance de l'existant, fait vivre vos sites Drupal et les héberge. Un seul interlocuteur, du cadrage à l'exploitation.",
     primaryCta: 'Parler de votre projet',
     secondaryCta: 'Voir les réalisations',

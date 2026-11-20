@@ -161,6 +161,13 @@ export interface SiteContent {
     h1: string;
     /** Opening words of `h1`, shown in a muted tone. `h1` must start with them. */
     h1Muted: string;
+    /** Played in turn by the hero animation: each pair is a statement, then what completes it. */
+    punchlines: {
+      pairs: [string, string][];
+      /** Accessible names of the button that stops and restarts the animation. */
+      pause: string;
+      play: string;
+    };
     lead: string;
     primaryCta: string;
     secondaryCta: string;

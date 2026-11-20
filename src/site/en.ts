@@ -54,6 +54,15 @@ export const en: SiteContent = {
     eyebrow: 'Web development company · Toulouse · since 2014',
     h1: 'Your web applications, built, maintained and hosted.',
     h1Muted: 'Your web applications,',
+    punchlines: {
+      pairs: [
+        ['AI working for your productivity.', 'Within reach of small businesses.'],
+        ['Tailor-made applications.', 'Designed for your trade.'],
+        ['A clear view of your needs.', 'And of what can be automated.'],
+      ],
+      pause: 'Pause the animation',
+      play: 'Restart the animation',
+    },
     lead: 'Acolad Développement designs business applications, takes over the maintenance of existing ones, keeps your Drupal sites running and hosts them. A single point of contact, from scoping to operations.',
     primaryCta: 'Talk about your project',
     secondaryCta: 'See the work',

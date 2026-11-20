@@ -168,18 +168,6 @@ a:hover {
   overflow-wrap: break-word;
 }
 
-.display--home {
-  font-size: clamp(40px, 6.4vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.display--home .muted {
-  display: block;
-  color: var(--color-accent);
-}
-
-/* The accent goes to the headline's opening words, so the eyebrow steps back. */
 .hero-home .eyebrow {
   color: var(--color-text-muted);
 }
@@ -791,9 +779,147 @@ html {
   gap: 28px 48px;
 }
 
-.hero-row .lead {
+.hero-pitch {
+  display: flex;
   flex: 1 1 520px;
+  flex-direction: column;
+  gap: 14px;
   max-width: 620px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(21px, 2.2vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .muted {
+  color: var(--color-text-muted);
+}
+
+/* Hero punchlines, see src/scripts/hero-punchlines.ts. The pairs share one grid cell, so the
+   block is as tall as the tallest of them and nothing moves when they swap. */
+.punch {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.punch-pairs {
+  display: grid;
+}
+
+.punch-pair {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 6vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.punch-line {
+  display: block;
+}
+
+.punch-line--accent {
+  color: var(--color-accent);
+}
+
+/* Without JavaScript, or if the script gives up, the first pair stands alone. */
+html:not(.js) .punch-pair + .punch-pair,
+.punch.is-static .punch-pair + .punch-pair,
+html:not(.js) .punch-meta,
+.punch.is-static .punch-meta {
+  display: none;
+}
+
+/* Every letter keeps its place whether it is typed or not, so the words never jump from one
+   line to the next while they are being written. */
+.punch-char {
+  position: relative;
+}
+
+.js .punch:not(.is-static) .punch-char:not(.is-typed) {
+  opacity: 0;
+}
+
+/* Reduced motion: the pairs only cross-fade. */
+.js .punch.is-calm .punch-char {
+  transition: opacity 0.6s linear;
+}
+
+/* The caret sits after the last letter typed, or before the first one of an empty line. */
+.punch-char.is-caret::after {
+  content: '';
+  position: absolute;
+  top: 0.06em;
+  bottom: 0.02em;
+  left: calc(100% + 0.05em);
+  width: 0.07em;
+  background: var(--color-accent);
+}
+
+.punch-char.is-caret--before::after {
+  right: calc(100% + 0.02em);
+  left: auto;
+}
+
+.punch-line--accent .punch-char.is-caret::after {
+  background: var(--color-ink);
+}
+
+.punch.is-idle .punch-char.is-caret::after {
+  animation: punch-caret 1.06s steps(1) infinite;
+}
+
+@keyframes punch-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.punch-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.punch:not(.is-ready) .punch-meta {
+  visibility: hidden;
+}
+
+.punch-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.punch-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.punch-toggle:hover {
+  border-color: var(--color-ink);
+}
+
+.punch-toggle[data-paused] .punch-icon-pause,
+.punch-toggle:not([data-paused]) .punch-icon-play {
+  display: none;
 }
 
 .steps .number {

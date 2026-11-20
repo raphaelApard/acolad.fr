@@ -16,17 +16,47 @@ const { site } = Astro.props;
 const { lang, home, services } = site;
 // The h1 keeps its full text for assistive tech; only its opening words are toned down.
 const h1Rest = home.h1.slice(home.h1Muted.length);
+
+const escape = (text: string) => text.replace(/[&<>]/g, (char) => `&#${char.charCodeAt(0)};`);
+// The typing effect shows the letters one at a time, so each gets its element. Built as a
+// string: no stray whitespace may end up between two letters. The first pair is there from
+// the start, already typed.
+const letters = (line: string, typed: boolean) =>
+  [...line].map((char) => `<span class="punch-char${typed ? ' is-typed' : ''}">${escape(char)}</span>`).join('');
 ---
 
 <Base site={site} page="home" title={pageTitle(site, home.meta)} description={home.meta.description} jsonLd={homeGraph(site, Astro.site!)}>
   <section class="section">
     <div class="container hero-home">
-      <div class="stack" style="--stack-gap: 32px">
-        <p class="eyebrow">{home.eyebrow}</p>
-        <h1 class="display display--home"><span class="muted">{home.h1Muted}</span>{h1Rest}</h1>
+      <p class="eyebrow">{home.eyebrow}</p>
+      <div class="punch" data-punch>
+        <div class="punch-pairs">
+          {
+            home.punchlines.pairs.map((pair, index) => (
+              <p class="punch-pair" data-punch-pair>
+                {pair.map((line, tone) => (
+                  <span class:list={['punch-line', tone === 1 && 'punch-line--accent']} data-punch-line>
+                    <span class="sr-only">{line}</span>
+                    <span class="punch-text" aria-hidden="true" set:html={letters(line, index === 0)} />
+                  </span>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+        <div class="punch-meta">
+          <span class="punch-count" data-punch-count aria-hidden="true"></span>
+          <button type="button" class="punch-toggle" data-punch-toggle data-pause={home.punchlines.pause} data-play={home.punchlines.play} aria-label={home.punchlines.pause}>
+            <svg class="punch-icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
+            <svg class="punch-icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"></path></svg>
+          </button>
+        </div>
       </div>
       <div class="hero-row">
-        <p class="lead">{home.lead}</p>
+        <div class="hero-pitch">
+          <h1 class="hero-title"><span class="muted">{home.h1Muted}</span>{h1Rest}</h1>
+          <p class="lead">{home.lead}</p>
+        </div>
         <div class="btn-row">
           <a class="btn btn--primary" href={href('contact', lang)}>{home.primaryCta}<Arrow /></a>
           <a class="btn btn--outline" href={href('work', lang)}>{home.secondaryCta}</a>
@@ -124,6 +154,8 @@ const h1Rest = home.h1.slice(home.h1Muted.length);
 </Base>
 
 <script>
+  import '../../scripts/hero-punchlines';
+
   // Client logos: the arrows page through the band and a mouse can drag it. Touch keeps the
   // native swipe, and without JavaScript the band still scrolls on its own.
   const band = document.querySelector<HTMLElement>('[data-clients]');
