@@ -932,6 +932,87 @@ html:not(.js) .punch-meta,
   }
 }
 
+/* Hero intro, once per visit (see HomePage.astro). Two curtains, accent over ink, lift one
+   after the other; behind them the words of the first pair swing up into their masks, then
+   the rest of the hero settles in. All of it runs from the first paint without waiting for a
+   script, and ends on the page as it is at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro .hero-band {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-intro .hero-band::before,
+  .hero-intro .hero-band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+    animation: hero-curtain 0.85s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+  }
+
+  .hero-intro .hero-band::before {
+    background: var(--color-ink);
+    animation-delay: 0.3s;
+  }
+
+  .hero-intro .hero-band::after {
+    background: var(--color-accent);
+    animation-delay: 0.15s;
+  }
+
+  .hero-intro .punch .is-in .punch-word-in {
+    transform-origin: 0 100%;
+    animation: hero-word 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(0.75s + var(--i) * 60ms);
+  }
+
+  .hero-intro .hero-home .eyebrow,
+  .hero-intro .punch-meta,
+  .hero-intro .hero-pitch,
+  .hero-intro .hero-row .btn-row {
+    animation: hero-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-intro .hero-home .eyebrow {
+    animation-delay: 0.8s;
+  }
+
+  .hero-intro .punch-meta {
+    animation-delay: 1.65s;
+  }
+
+  .hero-intro .hero-pitch {
+    animation-delay: 1.75s;
+  }
+
+  .hero-intro .hero-row .btn-row {
+    animation-delay: 1.85s;
+  }
+}
+
+@keyframes hero-curtain {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes hero-word {
+  from {
+    transform: translateY(135%) rotate(9deg);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 .punch-toggle {
   display: grid;
   place-items: center;

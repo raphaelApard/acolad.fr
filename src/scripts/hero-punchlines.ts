@@ -3,12 +3,17 @@
 // of their line and the words of the next pair rise into place, one after the other. Every
 // pair is in the page from the start and shares the same cell, so nothing reflows.
 //
+// On the first visit of a session the hero opens with an intro, all in CSS: see "Hero intro"
+// in global.css. The clock below only starts once it is over.
+//
 // The progress bar is the clock: the segment of the pair that is up fills while it holds, and
 // the end of that fill calls the next pair. Pausing the bar therefore pauses everything.
 
 /** Milliseconds. Keep in step with the transitions in global.css. */
 const ENTER_AFTER = 400; // the next pair rises once the last words have all but left
 const LEAVE = 900; // by then every word of the pair that left is out of sight
+
+const INTRO = 2700; // the load intro, see "Hero intro" in global.css
 
 /** Seconds a pair stays up when the pairs only cross-fade. */
 const CALM_HOLD = 5;
@@ -65,9 +70,18 @@ function start(root: HTMLElement) {
     setTimeout(() => leaving.classList.remove('is-out'), LEAVE);
   };
 
-  // Paused, off screen or in a background tab, the pair that is up stays.
+  // Paused, off screen, in a background tab or during the load intro, the pair that is up stays.
   let visible = true;
-  const hold = () => root.classList.toggle('is-held', paused || !visible || document.hidden);
+  let intro = document.documentElement.classList.contains('hero-intro');
+  const hold = () => root.classList.toggle('is-held', intro || paused || !visible || document.hidden);
+  if (intro) {
+    setTimeout(() => {
+      intro = false;
+      // From here on a pair that comes in is moved by the transitions alone.
+      document.documentElement.classList.remove('hero-intro');
+      hold();
+    }, INTRO);
+  }
 
   root.addEventListener('animationend', (event) => {
     if (event.animationName === 'punch-fill') next();

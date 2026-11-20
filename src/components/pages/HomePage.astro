@@ -32,7 +32,17 @@ const rank = (pair: string[], line: number) =>
 ---
 
 <Base site={site} page="home" title={pageTitle(site, home.meta)} description={home.meta.description} jsonLd={homeGraph(site, Astro.site!)}>
-  <section class="section">
+  <section class="section hero-band">
+    <!-- The load intro plays once per visit, not each time the visitor comes back to the home
+         page. Decided here, before the hero is painted, so nothing flashes. -->
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem('hero-intro')) {
+          sessionStorage.setItem('hero-intro', '1');
+          document.documentElement.classList.add('hero-intro');
+        }
+      } catch {}
+    </script>
     <div class="container hero-home">
       <p class="eyebrow">{home.eyebrow}</p>
       <div class="punch" data-punch>
