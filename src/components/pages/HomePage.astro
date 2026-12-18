@@ -64,10 +64,6 @@ const rank = (pair: string[], line: number) =>
           <span class="punch-progress" aria-hidden="true">
             {home.punchlines.pairs.map(() => <span class="punch-segment" data-punch-segment />)}
           </span>
-          <button type="button" class="punch-toggle" data-punch-toggle data-pause={home.punchlines.pause} data-play={home.punchlines.play} aria-label={home.punchlines.pause}>
-            <svg class="punch-icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
-            <svg class="punch-icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"></path></svg>
-          </button>
         </div>
       </div>
       <div class="hero-row">

@@ -108,27 +108,20 @@ for (const lang of langs) {
     const shown = (page: Page) => page.locator('[data-punch-line] .punch-text');
     const firstLine = (page: Page, pair: number) => page.locator('[data-punch-pair]').nth(pair).locator('.punch-text').first();
 
-    test('keeps every punchline in the page and waits to be started under reduced motion', async ({ page }) => {
+    test('keeps every punchline in the page and holds the first one under reduced motion', async ({ page }) => {
       await page.goto(href('home', lang));
       await expect(spoken(page)).toHaveText(site.home.punchlines.pairs.flat());
       await expect(shown(page)).toHaveText(site.home.punchlines.pairs.flat());
       await expect(firstLine(page, 0)).toBeVisible();
       await expect(firstLine(page, 1)).toBeHidden();
-      await expect(page.getByRole('button', { name: site.home.punchlines.play })).toBeVisible();
     });
 
     test.describe('with motion', () => {
       test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
-      test('opens on the first pair, holds it while paused, then brings in the next one', async ({ page }) => {
+      test('opens on the first pair, then brings in the next one', async ({ page }) => {
         await page.goto(href('home', lang));
         await expect(firstLine(page, 0)).toBeVisible();
-        await page.getByRole('button', { name: site.home.punchlines.pause }).click();
-        // Paused on the pair that is up: it is still there well after it should have left.
-        await page.waitForTimeout(6500);
-        await expect(firstLine(page, 0)).toBeVisible();
-        await expect(firstLine(page, 1)).toBeHidden();
-        await page.getByRole('button', { name: site.home.punchlines.play }).click();
         await expect(firstLine(page, 1)).toBeVisible({ timeout: 15_000 });
         await expect(firstLine(page, 0)).toBeHidden();
         // Every word of the pair that came in ends up in place.

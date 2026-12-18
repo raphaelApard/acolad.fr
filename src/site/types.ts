@@ -166,9 +166,6 @@ export interface SiteContent {
     /** Played in turn by the hero animation: each pair is a statement, then what completes it. */
     punchlines: {
       pairs: [string, string][];
-      /** Accessible names of the button that stops and restarts the animation. */
-      pause: string;
-      play: string;
     };
     lead: string;
     primaryCta: string;
