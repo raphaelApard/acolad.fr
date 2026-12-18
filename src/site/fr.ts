@@ -1207,7 +1207,7 @@ export const fr: SiteContent = {
         {
           question: 'Faut-il changer de site ?',
           answer:
-            "Non. Drupal et WordPress exposent des API sur lesquelles le serveur MCP s'appuie. Si le site doit de toute façon être refait, la [migration](page:migration) vers des outils modernes inclut l'administration via MCP.",
+            "Pas forcément. Drupal et WordPress exposent des API sur lesquelles le serveur MCP s'appuie. Et si une [migration](page:migration) s'impose, vous gardez le même site, avec ses contenus, son design et ses adresses : seule la technologie change, pour un site plus rapide et plus simple à maintenir.",
         },
         {
           question: 'Plusieurs personnes peuvent-elles s’en servir ?',

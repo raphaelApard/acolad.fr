@@ -1184,9 +1184,9 @@ export const en: SiteContent = {
             'It can only do what the MCP server allows. The layout stays managed by the site, publications go through a draft and everything can be restored. The safeguards are detailed on the [security and data](page:security) page.',
         },
         {
-          question: 'Do I need a new site?',
+          question: 'Do I need to change site?',
           answer:
-            'No. Drupal and WordPress expose APIs the MCP server relies on. If the site needs rebuilding anyway, the [migration](page:migration) to modern tools includes administration via MCP.',
+            'Not necessarily. Drupal and WordPress expose APIs the MCP server relies on. And if a [migration](page:migration) is needed, you keep the same site, with its content, design and addresses: only the technology changes, for a faster site that is easier to maintain.',
         },
         {
           question: 'Can several people use it?',
