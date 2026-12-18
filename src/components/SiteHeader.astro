@@ -1,5 +1,5 @@
 ---
-import { alternates, href, isSectorId, langs, pillarIds, serviceIds, subServices, getSite, type Lang, type PageId, type ServiceId, type SiteContent } from '../site';
+import { alternates, href, isSectorId, langs, pillarIds, sectorIds, serviceIds, subServices, getSite, type Lang, type PageId, type ServiceId, type SiteContent } from '../site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 
@@ -13,12 +13,13 @@ interface Props {
 const { site, page } = Astro.props;
 const { lang, ui } = site;
 const switchTargets = alternates(page ?? 'home');
-// The pillars, each with the services that are part of it as smaller links, and theirs under them.
-const subsOf = (id: ServiceId): { id: ServiceId; title: string; subs: { id: ServiceId; title: string }[] }[] =>
+// The pillars, each with the services that are part of it, and theirs as short chips under them.
+const subsOf = (id: ServiceId) =>
   subServices(id).map((sub) => ({
     id: sub,
     title: site.services[sub].card.title,
-    subs: subServices(sub).map((leaf) => ({ id: leaf, title: site.services[leaf].card.title })),
+    text: site.services[sub].navText,
+    leaves: subServices(sub).map((leaf) => ({ id: leaf, label: site.services[leaf].navLabel })),
   }));
 const services = pillarIds.map((id) => {
   const { number, card, navText } = site.services[id];
@@ -73,43 +74,48 @@ const inServices = serviceIds.some((id) => id === current);
             <ul class="list-reset submenu-list">
               {
                 services.map(({ id, number, title, text, subs }) => (
-                  <li>
-                    <a href={href(id, lang)} aria-current={id === current ? 'page' : undefined}>
+                  <li class="submenu-pillar">
+                    <a class="submenu-head" href={href(id, lang)} aria-current={id === current ? 'page' : undefined}>
                       <span class="submenu-number" aria-hidden="true">
                         {number}
                       </span>
                       <span class="submenu-title">{title}</span>
                       <span class="submenu-text">{text}</span>
                     </a>
-                    {subs.length > 0 && (
-                      <ul class="list-reset submenu-subs">
-                        {subs.map((sub) => (
-                          <li>
-                            <a href={href(sub.id, lang)} aria-current={sub.id === current ? 'page' : undefined}>
-                              {sub.title}
-                            </a>
-                            {sub.subs.length > 0 && (
-                              <ul class="list-reset submenu-subs">
-                                {sub.subs.map((leaf) => (
-                                  <li>
-                                    <a href={href(leaf.id, lang)} aria-current={leaf.id === current ? 'page' : undefined}>
-                                      {leaf.title}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <ul class="list-reset submenu-subs">
+                      {subs.map((sub) => (
+                        <li>
+                          <a class="submenu-sub" href={href(sub.id, lang)} aria-current={sub.id === current ? 'page' : undefined}>
+                            <span class="submenu-sub-title">{sub.title}</span>
+                            <span class="submenu-sub-text">{sub.text}</span>
+                          </a>
+                          {sub.leaves.length > 0 && (
+                            <ul class="list-reset submenu-leaves">
+                              {sub.leaves.map((leaf) => (
+                                <li>
+                                  <a href={href(leaf.id, lang)} aria-current={leaf.id === current ? 'page' : undefined}>
+                                    {leaf.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))
               }
             </ul>
-            <div class="submenu-cta">
-              <p class="submenu-cta-title">{site.cta.title}</p>
-              <p class="submenu-cta-text">{site.cta.text}</p>
+            <div class="submenu-foot">
+              <p class="submenu-sectors">
+                <span class="submenu-foot-label">{site.sectors.relatedTitle}</span>
+                {
+                  sectorIds.map((sector) => (
+                    <a href={href(sector, lang)}>{site.sectors.items[sector].name}</a>
+                  ))
+                }
+              </p>
               <a class="submenu-cta-link" href={href('contact', lang)}>
                 {site.cta.button}
                 <Arrow />

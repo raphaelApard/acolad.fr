@@ -246,7 +246,8 @@ test('marks the current page in the menu', async ({ page }) => {
   await page.goto(href('tma', 'fr'));
   // By id: on mobile the menu is folded, so it has no accessible role to look up.
   const nav = page.locator('#main-nav');
-  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.services.tma.card.title);
+  // A service link also carries its one-line description.
+  await expect(nav.locator('ul a[aria-current="page"]')).toContainText(fr.services.tma.card.title);
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);
