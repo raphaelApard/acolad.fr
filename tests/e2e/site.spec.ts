@@ -202,6 +202,12 @@ test('lists the services of a pillar on its page, and names the pillar on theirs
   }
   await page.goto(href('tma', 'fr'));
   await expect(page.getByRole('main').getByRole('link', { name: fr.services.hosting.name })).toHaveAttribute('href', href('hosting', 'fr'));
+  await page.goto(href('migration', 'fr'));
+  for (const id of subServices('migration')) {
+    await expect(page.getByRole('main').getByRole('link', { name: fr.services[id].card.link })).toHaveAttribute('href', href(id, 'fr'));
+  }
+  await page.goto(href('wordpress', 'fr'));
+  await expect(page.getByRole('main').getByRole('link', { name: fr.services.migration.name })).toHaveAttribute('href', href('migration', 'fr'));
 });
 
 test('marks the current page in the menu', async ({ page }) => {

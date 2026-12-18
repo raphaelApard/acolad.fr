@@ -103,7 +103,7 @@ export interface Service {
   cta: string;
   coverTitle: string;
   cover: TitledText[];
-  /** Pillar with services of its own: heading of their cards, after what the pillar covers. */
+  /** Service with services of its own: heading of their cards, after what the service covers. */
   subServicesTitle?: string;
   /** Drupal page only, between the hero and what the service covers. */
   versions?: VersionTimeline;
