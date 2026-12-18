@@ -35,6 +35,12 @@ RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|slurp|preview|lighthouse|headl
 RewriteRule ^$ https://www.acolad.fr/en/ [R=302,L]
 
 # Former URLs, listed with their source in docs/redirects.md.
+# Current site: the audit is now part of the business applications offer (2026).
+RedirectMatch 301 ^/audit-conseil/?$ https://www.acolad.fr/applications-metier/
+RedirectMatch 301 ^/en/audit-consulting/?$ https://www.acolad.fr/en/business-applications/
+# Current site: Drupal maintenance became Drupal migration, under the migration offer (2026).
+RedirectMatch 301 ^/maintenance-drupal/?$ https://www.acolad.fr/migration/drupal/
+RedirectMatch 301 ^/en/drupal-maintenance/?$ https://www.acolad.fr/en/migration/drupal/
 # Gatsby site (until 2026).
 RedirectMatch 301 ^/saclay/?$ https://www.acolad.fr/
 RedirectMatch 301 ^/syndex/?$ https://www.acolad.fr/

@@ -3,9 +3,9 @@
 # Acolad Développement — company site
 
 Static, bilingual (French at `/`, English at `/en/`) multi-page site built with
-[Astro](https://astro.build): home, six service pages (business applications, application
-maintenance, Drupal maintenance, hosting, audit and consulting, AI integration), work, a case
-study, about, contact and legal notice. Its copy lives in this repository, in `src/site/`.
+[Astro](https://astro.build): home, three service pillars (AI and automation, business
+applications, hosting and maintenance) with two maintenance sub-pages (application maintenance,
+Drupal maintenance), work, a case study, about, contact and legal notice. Its copy lives in this repository, in `src/site/`.
 
 ## Requirements
 
@@ -59,8 +59,10 @@ All the copy is in `src/site/fr.ts` and `src/site/en.ts`, two objects with the s
   locales and a template in `src/components/pages/`, wired in `src/pages/[...path].astro`. The
   header, footer, sitemap, hreflang links and language switch follow the route table.
 - **Services**: `services` in the copy, one entry per service with the same fields (hero, what
-  it covers, process, an optional "showcase" of projects, cards or plans, FAQ). Their order and
-  numbers ("01" to "06") are those of `serviceIds` in `routes.ts`.
+  it covers, process, an optional "showcase" of projects, cards or plans, FAQ). Their order is
+  that of `serviceIds` in `routes.ts`. Only the pillars (`pillarIds`) are numbered ("01" to
+  "03") and shown on the home page and in the header menu; the other services name their pillar
+  in `parentService` and are listed on its page, under its `subServicesTitle`.
 - **Drupal versions timeline** (Drupal page): the copy is `versions` in the Drupal service, the
   release and end-of-life dates are in `src/site/drupal-versions.ts`. The status of each version
   and the line on "today" are worked out when the site is built, then again in the visitor's

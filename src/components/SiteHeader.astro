@@ -1,5 +1,5 @@
 ---
-import { alternates, href, langs, serviceIds, getSite, type Lang, type PageId, type SiteContent } from '../site';
+import { alternates, href, langs, pillarIds, serviceIds, subServices, getSite, type Lang, type PageId, type ServiceId, type SiteContent } from '../site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 
@@ -13,9 +13,16 @@ interface Props {
 const { site, page } = Astro.props;
 const { lang, ui } = site;
 const switchTargets = alternates(page ?? 'home');
-const services = serviceIds.map((id) => {
+// The pillars, each with the services that are part of it as smaller links, and theirs under them.
+const subsOf = (id: ServiceId): { id: ServiceId; title: string; subs: { id: ServiceId; title: string }[] }[] =>
+  subServices(id).map((sub) => ({
+    id: sub,
+    title: site.services[sub].card.title,
+    subs: subServices(sub).map((leaf) => ({ id: leaf, title: site.services[leaf].card.title })),
+  }));
+const services = pillarIds.map((id) => {
   const { number, card, navText } = site.services[id];
-  return { id, number, title: card.title, text: navText };
+  return { id, number, title: card.title, text: navText, subs: subsOf(id) };
 });
 const items: { id: PageId; label: string }[] = [
   { id: 'work', label: site.nav.work },
@@ -23,7 +30,7 @@ const items: { id: PageId; label: string }[] = [
 ];
 // The case study belongs to the work section.
 const current = page === 'caseStudy' ? 'work' : page;
-const inServices = services.some(({ id }) => id === current);
+const inServices = serviceIds.some((id) => id === current);
 ---
 
 <header class="site-header" data-site-header>
@@ -64,7 +71,7 @@ const inServices = services.some(({ id }) => id === current);
           <div id="services-menu" class="submenu">
             <ul class="list-reset submenu-list">
               {
-                services.map(({ id, number, title, text }) => (
+                services.map(({ id, number, title, text, subs }) => (
                   <li>
                     <a href={href(id, lang)} aria-current={id === current ? 'page' : undefined}>
                       <span class="submenu-number" aria-hidden="true">
@@ -73,6 +80,28 @@ const inServices = services.some(({ id }) => id === current);
                       <span class="submenu-title">{title}</span>
                       <span class="submenu-text">{text}</span>
                     </a>
+                    {subs.length > 0 && (
+                      <ul class="list-reset submenu-subs">
+                        {subs.map((sub) => (
+                          <li>
+                            <a href={href(sub.id, lang)} aria-current={sub.id === current ? 'page' : undefined}>
+                              {sub.title}
+                            </a>
+                            {sub.subs.length > 0 && (
+                              <ul class="list-reset submenu-subs">
+                                {sub.subs.map((leaf) => (
+                                  <li>
+                                    <a href={href(leaf.id, lang)} aria-current={leaf.id === current ? 'page' : undefined}>
+                                      {leaf.title}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))
               }

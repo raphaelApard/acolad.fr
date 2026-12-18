@@ -1,5 +1,5 @@
 import { business } from '../content/business';
-import { defaultLang, href, langs, shareImagePath, type PageId, type ServiceId } from './routes';
+import { ancestorServices, defaultLang, href, langs, serviceIds, shareImagePath, type PageId, type ServiceId } from './routes';
 import type { SiteContent } from './types';
 
 // Structured data. The @ids are shared by every locale and page so search engines see one
@@ -114,12 +114,12 @@ export function homeGraph(content: SiteContent, site: URL): object {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: content.home.services.eyebrow,
-          itemListElement: Object.entries(content.services).map(([serviceId, service]) => ({
+          itemListElement: serviceIds.map((serviceId) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: service.name,
-              url: abs(href(serviceId as ServiceId, content.lang), site),
+              name: content.services[serviceId].name,
+              url: abs(href(serviceId, content.lang), site),
             },
           })),
         },
@@ -138,6 +138,7 @@ export function homeGraph(content: SiteContent, site: URL): object {
 /** Service page: the service, offered by the company, its questions and answers, and its trail. */
 export function serviceGraph(content: SiteContent, serviceId: ServiceId, site: URL): object {
   const service = content.services[serviceId];
+  const ancestors = ancestorServices(serviceId).reverse();
   const url = abs(href(serviceId, content.lang), site);
   return {
     '@context': 'https://schema.org',
@@ -165,7 +166,14 @@ export function serviceGraph(content: SiteContent, serviceId: ServiceId, site: U
             acceptedAnswer: { '@type': 'Answer', text: plain(answer) },
           })),
       },
-      breadcrumb(content, [{ name: service.name, page: serviceId }], site),
+      breadcrumb(
+        content,
+        [
+          ...ancestors.map((id) => ({ name: content.services[id].name, page: id })),
+          { name: service.name, page: serviceId },
+        ],
+        site,
+      ),
     ],
   };
 }

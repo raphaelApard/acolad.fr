@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { business } from '../../src/content/business';
 import { describe, expect, it } from 'vitest';
 import {
+  ancestorServices,
   alternates,
   getSite,
   href,
@@ -11,12 +12,18 @@ import {
   maxTitleLength,
   pageIds,
   pageTitle,
+  parentService,
+  pillarIds,
   routeParam,
   serviceIds,
+  subServices,
+  type ServiceId,
 } from '../../src/site';
 import { axisPosition, drupalTimeline, formatDate, statusLine, versionStatus } from '../../src/site/drupal-versions';
 import { pageGraph, serviceGraph } from '../../src/site/jsonld';
 import { linkedPages, rich } from '../../src/site/rich';
+
+const isPillar = (id: ServiceId) => (pillarIds as readonly ServiceId[]).includes(id);
 
 const fr = getSite('fr');
 const en = getSite('en');
@@ -52,9 +59,30 @@ describe('site content (src/site)', () => {
     }
   });
 
-  it('numbers the services in their order', () => {
+  it('numbers the pillars in their order, and only them', () => {
     for (const site of [fr, en]) {
-      expect(serviceIds.map((id) => site.services[id].number)).toEqual(['01', '02', '03', '04', '05', '06']);
+      expect(pillarIds.map((id) => site.services[id].number)).toEqual(['01', '02', '03']);
+      for (const id of serviceIds.filter((id) => !isPillar(id))) {
+        expect(site.services[id].number, id).toBeUndefined();
+      }
+    }
+  });
+
+  it('attaches every other service to a pillar, directly or through another service', () => {
+    for (const id of serviceIds) {
+      if (isPillar(id)) expect(parentService[id], id).toBeUndefined();
+      else expect(pillarIds, id).toContain(ancestorServices(id).at(-1));
+    }
+    expect(subServices('hosting')).toEqual(['tma', 'migration']);
+    expect(subServices('migration')).toEqual(['drupal', 'wordpress', 'replacement']);
+    expect(ancestorServices('wordpress')).toEqual(['migration', 'hosting']);
+  });
+
+  it('titles the sub-services of every service that has some', () => {
+    for (const site of [fr, en]) {
+      for (const id of serviceIds) {
+        if (subServices(id).length > 0) expect(site.services[id].subServicesTitle, id).toBeTruthy();
+      }
     }
   });
 

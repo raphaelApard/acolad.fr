@@ -28,6 +28,8 @@ All redirects are permanent (301), absolute (`https://www.acolad.fr/…`) and ta
 | `/sitemap-index.xml`, `/sitemap-0.xml` | `/sitemap.xml` | Former sitemap files |
 | `/mentions-legales`, `/en`, any path without its trailing slash | same path with `/` | Apache `DirectorySlash` |
 | `/` with `Accept-Language: en…` | `/en/` (**302**) | Browsers only: not crawlers, not after a language pick, not from the site itself |
+| `/audit-conseil/`, `/en/audit-consulting/` | `/applications-metier/`, `/en/business-applications/` | The audit became part of the business applications offer (2026) |
+| `/maintenance-drupal/`, `/en/drupal-maintenance/` | `/migration/drupal/`, `/en/migration/drupal/` | Drupal maintenance became Drupal migration, under the migration offer (2026) |
 
 ## Gatsby site (until 2026)
 

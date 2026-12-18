@@ -31,13 +31,13 @@ export const fr: SiteContent = {
     parisSaclay: { name: 'Université Paris-Saclay', alt: "Capture d'écran du site de l'Université Paris-Saclay" },
   },
   cta: {
-    title: 'Un projet à lancer, une application à reprendre, un site à héberger ?',
+    title: 'Des tâches à automatiser, une application à créer, un site à héberger ?',
     text: 'Décrivez votre besoin en quelques lignes. Vous recevez une première réponse avec les questions utiles pour cadrer la suite.',
     button: 'Parler de votre projet',
   },
   footer: {
     tagline:
-      "Société de développement web. Applications métier, intégration d'IA, audit, TMA, maintenance Drupal et hébergement depuis 2014.",
+      "Société de développement web depuis 2014 : IA et automatisation, applications métier sur mesure, hébergement et maintenance.",
     servicesTitle: 'Services',
     companyTitle: 'Société',
     contactTitle: 'Contact',
@@ -47,14 +47,21 @@ export const fr: SiteContent = {
   },
   home: {
     meta: {
-      title: 'Société de développement web à Toulouse',
+      title: 'IA, applications sur mesure et hébergement à Toulouse',
       description:
-        "Acolad Développement, société de développement web à Toulouse depuis 2014 : applications métier, intégration d'IA, audit, TMA, maintenance Drupal, hébergement.",
+        "Acolad Développement, à Toulouse depuis 2014 : IA et automatisation (workflows, serveur MCP), applications métier sur mesure, hébergement et maintenance.",
     },
-    eyebrow: 'Société de développement web · Toulouse · depuis 2014',
-    h1: 'Vos applications web, développées, maintenues et hébergées.',
-    h1Muted: 'Vos applications web,',
-    lead: "Acolad Développement conçoit des applications métier, reprend la maintenance de l'existant, fait vivre vos sites Drupal et les héberge. Un seul interlocuteur, du cadrage à l'exploitation.",
+    eyebrow: 'Développement web et IA · Toulouse · depuis 2014',
+    h1: "Vos outils connectés à l'IA, vos applications sur mesure, hébergées et maintenues.",
+    h1Muted: "Vos outils connectés à l'IA,",
+    punchlines: {
+      pairs: [
+        ['L’IA branchée sur vos outils.', 'Workflows, agents, serveur MCP.'],
+        ['Des applications sur mesure.', 'Pensées pour votre métier.'],
+        ['Hébergées et maintenues.', "Sans changer d'interlocuteur."],
+      ],
+    },
+    lead: "Acolad Développement connecte l'IA aux outils de votre entreprise pour automatiser ce qui peut l'être, développe les applications métier qui vous manquent, puis les héberge et les maintient. Un seul interlocuteur, accessible aux TPE et PME.",
     primaryCta: 'Parler de votre projet',
     secondaryCta: 'Voir les réalisations',
     clientsLabel: 'Ils ont fait confiance à Acolad',
@@ -77,8 +84,8 @@ export const fr: SiteContent = {
     ],
     services: {
       eyebrow: 'Services',
-      title: "Tout le cycle de vie d'une application web, au même endroit.",
-      text: 'Chaque service peut être pris seul. Ensemble, ils évitent les passages de relais entre le prestataire qui développe, celui qui maintient et celui qui héberge.',
+      title: "Trois offres, de l'automatisation à l'hébergement.",
+      text: "L'IA pour automatiser, le sur mesure pour ce qui n'existe pas encore, l'hébergement et la maintenance pour que tout tienne dans la durée. Chaque offre peut être prise seule ; ensemble, elles évitent les passages de relais entre prestataires.",
     },
     method: {
       eyebrow: 'Méthode',
@@ -144,7 +151,7 @@ export const fr: SiteContent = {
         title: 'Applications métier',
         text: 'Des outils web construits autour de vos processus : extranets, plateformes de données, back-offices, portails.',
         points: [
-          'Cadrage, architecture et choix techniques',
+          'Audit, cadrage et choix techniques',
           'TypeScript, React, Next.js, Node.js, PHP',
           'Tests automatisés et intégration continue',
         ],
@@ -163,8 +170,8 @@ export const fr: SiteContent = {
       coverTitle: 'Ce que couvre la prestation',
       cover: [
         {
-          title: 'Cadrage et spécifications',
-          text: 'Ateliers avec les utilisateurs, parcours, règles de gestion et périmètre priorisé.',
+          title: 'Audit et cadrage',
+          text: "Audit de l'existant (code, sécurité, RGAA, Opquast), ateliers avec les utilisateurs, règles de gestion et périmètre priorisé.",
         },
         { title: 'Architecture', text: "Des choix techniques argumentés, pensés pour la durée de vie de l'application." },
         {
@@ -188,8 +195,8 @@ export const fr: SiteContent = {
         title: 'Un projet découpé en lots que vous pouvez voir et tester.',
         steps: [
           {
-            title: 'Atelier de cadrage',
-            text: 'Besoin, utilisateurs, contraintes. À la sortie : un périmètre, des priorités et un chiffrage.',
+            title: 'Audit et cadrage',
+            text: "Besoin, utilisateurs, contraintes, état de l'existant. À la sortie : un périmètre, des priorités et un chiffrage.",
           },
           {
             title: 'Maquettes et prototype',
@@ -233,6 +240,11 @@ export const fr: SiteContent = {
             "Oui, c'est l'objet de la [tierce maintenance applicative](page:tma) : audit de reprise, puis correctifs et évolutions.",
         },
         {
+          question: 'Pouvez-vous auditer un site ou une application existante ?',
+          answer:
+            "Oui, avant une refonte, une reprise ou un changement de prestataire : code, sécurité, performance, accessibilité RGAA et bonnes pratiques Opquast, par un certifié Opquast. Rapport priorisé et plan d'action, à partir de 300 € HT pour une demi-journée.",
+        },
+        {
           question: "Où l'application est-elle hébergée ?",
           answer:
             "Chez vous, chez votre hébergeur, ou dans le cadre de l'[offre d'hébergement](page:hosting) d'Acolad Développement.",
@@ -240,7 +252,6 @@ export const fr: SiteContent = {
       ],
     },
     tma: {
-      number: '04',
       name: 'Tierce maintenance applicative',
       navLabel: 'TMA',
       navText: "Reprise et maintenance d'applications existantes.",
@@ -320,48 +331,152 @@ export const fr: SiteContent = {
         },
       ],
     },
-    drupal: {
-      number: '05',
-      name: 'Maintenance Drupal',
-      navLabel: 'Drupal',
-      navText: 'À jour et sécurisé, de Drupal 7 à Drupal 11.',
+    migration: {
+      name: 'Migration',
+      navLabel: 'Migration',
+      navText: 'Drupal, WordPress ou SaaS vers des outils modernes.',
       card: {
-        title: 'Maintenance Drupal',
-        text: 'Votre site Drupal tenu à jour, sécurisé et prêt pour la version suivante, de Drupal 7 à Drupal 11.',
+        title: 'Migration',
+        text: "Votre site Drupal ou WordPress, ou un logiciel payant, migré vers des outils modernes : administrés en langage naturel via MCP, avec un back-office sur mesure quand il le faut.",
         points: [
-          'Mises à jour du cœur et des modules',
-          'Migrations de version et de contenus',
-          'Développeur certifié Acquia',
+          'Drupal et WordPress vers des outils modernes',
+          'Administration via MCP, back-office sur demande',
+          "Logiciels SaaS remplacés par du sur mesure",
         ],
-        link: 'Découvrir la maintenance Drupal',
+        link: 'Découvrir la migration',
       },
-      contactOption: 'Maintenir ou migrer un site Drupal',
+      contactOption: 'Migrer un site ou un outil existant',
       meta: {
-        title: 'Maintenance Drupal à Toulouse : mises à jour et migration',
+        title: 'Migration Drupal, WordPress et SaaS vers des outils modernes',
         description:
-          'Maintenance de sites Drupal 7 à 11 par un développeur certifié Acquia : mises à jour de sécurité, migration de version, modules sur mesure, Drupal headless.',
+          'Migration de sites Drupal et WordPress et de logiciels SaaS vers des outils modernes : administration via MCP, back-office sur mesure, contenus et SEO repris.',
       },
-      eyebrow: 'Maintenance Drupal',
-      h1: 'Maintenance Drupal : un site à jour, sécurisé et prêt pour la version suivante.',
-      lead: 'Drupal accompagne Acolad Développement depuis sa création : sites institutionnels, plateformes multilingues, Drupal headless. La maintenance couvre les mises à jour, la sécurité, les migrations et les évolutions de votre site.',
+      eyebrow: 'Migration',
+      h1: 'Migrer vers des outils modernes, que vous administrez en langage naturel.',
+      lead: "Un CMS lourd à maintenir, des extensions à mettre à jour sans fin, un abonnement qui augmente chaque année : Acolad Développement migre vos contenus et vos données vers des outils modernes, rapides et sobres. Vous les administrez en demandant à l'IA via un serveur MCP, et un back-office sur mesure s'ajoute quand une interface est plus pratique.",
+      cta: 'Étudier votre migration',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Des outils modernes',
+          text: 'Sites statiques ou applications Astro, Next.js et Node.js : plus rapides, plus sûrs, avec beaucoup moins de pièces à mettre à jour.',
+        },
+        {
+          title: 'Administration via MCP',
+          text: "Modifier une page, publier une actualité ou corriger un tarif en le demandant à Claude ou à un autre assistant : un serveur MCP donne à l'IA un accès limité à vos contenus.",
+        },
+        {
+          title: 'Back-office sur demande',
+          text: "Quand une interface est plus pratique, un back-office est développé pour vos usages précis, sans les menus inutiles d'un outil généraliste.",
+        },
+        {
+          title: 'Reprise des contenus et des données',
+          text: 'Pages, médias, comptes et historiques extraits, nettoyés et importés par script, vérifiables avant la bascule.',
+        },
+        {
+          title: 'Référencement préservé',
+          text: 'Chaque ancienne adresse redirigée vers la nouvelle, métadonnées et données structurées reprises.',
+        },
+        {
+          title: 'Un coût réduit',
+          text: "Le développement assisté par l'IA rend le sur mesure abordable : moins d'abonnements, moins de maintenance, et un code qui vous appartient.",
+        },
+      ],
+      subServicesTitle: 'Trois points de départ',
+      process: {
+        title: 'Une migration préparée et vérifiée avant la bascule.',
+        steps: [
+          {
+            title: "Audit de l'existant",
+            text: 'Contenus, fonctionnalités réellement utilisées, intégrations et coût actuel : abonnements, licences, maintenance.',
+          },
+          {
+            title: 'Cible et chiffrage',
+            text: "Les outils, le mode d'administration (MCP, back-office ou les deux) et un chiffrage comparé à ce que vous payez aujourd'hui.",
+          },
+          {
+            title: 'Migration en recette',
+            text: 'Contenus et données importés par script, vérifiés page à page, redirections prêtes.',
+          },
+          {
+            title: 'Bascule et suivi',
+            text: 'Mise en ligne à une date convenue, avec retour arrière possible, puis maintenance et hébergement si vous le souhaitez.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: "Qu'est-ce que l'administration via MCP ?",
+          answer:
+            "Un serveur MCP (Model Context Protocol) permet à un assistant d'IA comme Claude d'agir sur votre site : créer une page, modifier un texte, ajouter une image. Il définit précisément ce que l'IA a le droit de faire, et chaque modification reste relue avant publication. Voir aussi [IA et automatisation](page:ai).",
+        },
+        {
+          question: "Peut-on garder une interface d'administration classique ?",
+          answer:
+            "Oui. Un back-office sur mesure est développé pour les tâches que vous faites souvent, avec uniquement les champs et les écrans utiles. Il peut cohabiter avec l'administration via MCP.",
+        },
+        {
+          question: 'Que deviennent les adresses et le référencement ?',
+          answer:
+            "Chaque ancienne adresse est redirigée de façon permanente vers la nouvelle, et les titres, descriptions et données structurées sont repris. La liste des redirections est vérifiée après la mise en ligne.",
+        },
+        {
+          question: 'Combien coûte une migration ?',
+          answer:
+            "Cela dépend du volume de contenus et des fonctionnalités à reprendre. L'audit donne un chiffrage, comparé à ce que coûte l'existant sur plusieurs années : licences, abonnements, maintenance et hébergement.",
+        },
+      ],
+    },
+    drupal: {
+      name: 'Migration Drupal',
+      navLabel: 'Drupal',
+      navText: 'De Drupal 7 à 10, vers des outils modernes ou Drupal 11.',
+      card: {
+        title: 'Migration Drupal',
+        text: "Votre site Drupal migré vers des outils modernes, ou porté vers Drupal 11 quand c'est le bon choix, par un développeur certifié Acquia.",
+        points: [
+          'Drupal 7 à 10 vers des outils modernes',
+          'Montée de version vers Drupal 11',
+          'Maintenance pendant la transition',
+        ],
+        link: 'Découvrir la migration Drupal',
+      },
+      contactOption: 'Migrer ou maintenir un site Drupal',
+      meta: {
+        title: 'Migration Drupal : vers des outils modernes ou Drupal 11',
+        description:
+          'Migration de sites Drupal 7 à 10 par un développeur certifié Acquia : vers des outils modernes administrés via MCP, ou vers Drupal 11.',
+      },
+      eyebrow: 'Drupal',
+      h1: 'Migration Drupal : vers des outils modernes, ou vers Drupal 11.',
+      lead: "Drupal accompagne Acolad Développement depuis sa création. Quand votre version arrive en fin de vie, deux voies s'ouvrent : la montée vers Drupal 11, ou la migration vers des outils plus légers, administrés via MCP et un back-office sur mesure. L'audit compare les deux, et la maintenance garde le site sûr pendant la transition.",
       cta: 'Faire auditer votre site Drupal',
       coverTitle: 'Ce que couvre la prestation',
       cover: [
         {
-          title: 'Mises à jour de sécurité',
-          text: 'Suivi des annonces de sécurité Drupal, correctifs du cœur et des modules contribués.',
+          title: 'Vers des outils modernes',
+          text: "Un site statique ou une application Astro ou Next.js à la place de Drupal : plus rapide, plus sobre, sans modules à mettre à jour.",
         },
         {
-          title: 'Migration de version',
-          text: 'De Drupal 7, 8 ou 9 vers Drupal 10 et 11 : contenus, modules spécifiques et thème.',
+          title: 'Ou vers Drupal 11',
+          text: 'De Drupal 7, 8, 9 ou 10 vers Drupal 11 : contenus, modules spécifiques et thème, quand Drupal reste le bon outil.',
         },
         {
-          title: 'Modules sur mesure',
-          text: 'Fonctionnalités spécifiques, rôles et droits, workflows éditoriaux, connecteurs.',
+          title: 'Reprise des contenus',
+          text: 'Types de contenus, taxonomies, médias, utilisateurs et traductions repris par script, sans ressaisie.',
         },
-        { title: 'Thème et accessibilité', text: "Intégration Twig et SCSS selon les critères d'accessibilité RGAA." },
-        { title: 'Drupal headless', text: 'JSON:API et applications React, Next.js ou Angular alimentées par Drupal.' },
-        { title: 'Recherche et performance', text: 'Apache Solr, stratégie de cache et suivi des Core Web Vitals.' },
+        {
+          title: 'Administration via MCP',
+          text: "Vos contenus modifiés en le demandant à l'IA, ou dans un back-office conçu pour vos rédacteurs.",
+        },
+        {
+          title: 'Maintenance pendant la transition',
+          text: 'Correctifs de sécurité du cœur et des modules appliqués jusqu’à la bascule.',
+        },
+        {
+          title: 'Drupal headless',
+          text: 'Garder Drupal comme source de contenus et le servir via JSON:API à un site React, Next.js ou Astro.',
+        },
       ],
       versions: {
         eyebrow: 'Versions de Drupal',
@@ -379,18 +494,21 @@ export const fr: SiteContent = {
           'Source : [calendrier officiel de drupal.org](https://www.drupal.org/about/core/policies/core-release-cycles/schedule), consulté {date}.',
       },
       process: {
-        title: 'Chaque mise à jour passe par la recette avant la production.',
+        title: 'Deux voies chiffrées côte à côte, avant de choisir.',
         steps: [
           {
             title: 'Audit du site',
-            text: 'Versions, modules, code spécifique, sécurité. Un état des lieux et des priorités.',
+            text: 'Versions, modules, code spécifique, contenus et usages réels. Un état des lieux et des priorités.',
           },
-          { title: 'Mise à niveau', text: 'Rattrapage des mises à jour en retard et correction des points bloquants.' },
           {
-            title: 'Maintenance régulière',
-            text: 'Mises à jour appliquées en recette, contrôlées par des tests de non-régression, puis déployées.',
+            title: 'Choix de la voie',
+            text: 'Drupal 11 ou outils modernes : les deux options chiffrées, avec leur coût de maintenance sur plusieurs années.',
           },
-          { title: 'Évolutions', text: 'Nouvelles fonctionnalités et préparation de la prochaine version majeure.' },
+          {
+            title: 'Migration en recette',
+            text: 'Contenus repris par script, vérifiés page à page, redirections prêtes. Le site actuel reste maintenu.',
+          },
+          { title: 'Bascule et suivi', text: 'Mise en ligne à une date convenue, puis maintenance et évolutions.' },
         ],
       },
       showcase: {
@@ -414,51 +532,258 @@ export const fr: SiteContent = {
       },
       faq: [
         {
-          question: 'Votre site est en Drupal 7, 8 ou 9 : que faire ?',
+          question: 'Faut-il quitter Drupal ?',
           answer:
-            "Ces versions ne sont plus maintenues par la communauté : Drupal 8 depuis 2021, Drupal 9 depuis 2023, Drupal 7 depuis janvier 2025. Depuis Drupal 8 ou 9, le passage à Drupal 11 est une montée de version ; depuis Drupal 7, c'est une migration ou une refonte. L'audit chiffre chaque option.",
+            "Pas forcément. Pour un site avec de nombreux contributeurs, des workflows éditoriaux et des droits fins, Drupal 11 reste un très bon choix. Pour un site plus simple, des outils modernes coûtent moins cher à maintenir et à héberger. L'audit chiffre les deux.",
         },
         {
-          question: 'Un site développé par un autre prestataire peut-il être repris ?',
+          question: 'Votre site est en Drupal 7, 8 ou 9 : que faire ?',
           answer:
-            "Oui. La plupart des sites maintenus ont été créés par une agence ou une équipe interne. L'audit initial sert à en prendre connaissance.",
+            "Ces versions ne sont plus maintenues par la communauté : Drupal 8 depuis 2021, Drupal 9 depuis 2023, Drupal 7 depuis janvier 2025. Depuis Drupal 8 ou 9, le passage à Drupal 11 est une montée de version ; depuis Drupal 7, c'est une migration, vers Drupal 11 ou vers d'autres outils.",
         },
         {
           question: 'Votre site est en Drupal 10 : que faire ?',
           answer:
-            "Drupal 10 n'est plus maintenu à partir du 9 décembre 2026. Le passage à Drupal 11 est une montée de version, sans migration : remplacement du code déprécié, mise à jour des modules et du thème. L'audit en mesure l'effort.",
+            "Drupal 10 n'est plus maintenu depuis le 9 décembre 2026. Le passage à Drupal 11 est une montée de version, sans migration : remplacement du code déprécié, mise à jour des modules et du thème. C'est aussi le bon moment pour se demander si Drupal reste l'outil adapté.",
         },
         {
-          question: 'Hébergez-vous aussi le site ?',
+          question: 'Un site développé par un autre prestataire peut-il être repris ?',
           answer:
-            "C'est possible avec l'[offre d'hébergement](page:hosting). La maintenance fonctionne aussi chez votre hébergeur actuel.",
+            "Oui. La plupart des sites repris ont été créés par une agence ou une équipe interne. L'audit initial sert à en prendre connaissance.",
+        },
+      ],
+    },
+    wordpress: {
+      name: 'Migration WordPress',
+      navLabel: 'WordPress',
+      navText: 'Sortir des extensions et des failles à répétition.',
+      card: {
+        title: 'Migration WordPress',
+        text: "Votre site WordPress migré vers des outils modernes : plus d'extensions à surveiller, un site plus rapide, administré via MCP ou dans un back-office sur mesure.",
+        points: [
+          'Contenus, médias et référencement repris',
+          'Fin des extensions et des constructeurs de pages',
+          'Administration via MCP, back-office sur demande',
+        ],
+        link: 'Découvrir la migration WordPress',
+      },
+      contactOption: 'Migrer un site WordPress',
+      meta: {
+        title: 'Migration WordPress vers des outils modernes',
+        description:
+          'Migration de sites WordPress vers des outils modernes : contenus et SEO repris, plus d’extensions à mettre à jour, administration via MCP ou back-office.',
+      },
+      eyebrow: 'WordPress',
+      h1: 'Migration WordPress : un site plus rapide et plus sûr, sans extensions à surveiller.',
+      lead: "Extensions à mettre à jour chaque semaine, constructeur de pages qui alourdit le site, failles de sécurité, licences premium à renouveler : Acolad Développement migre votre site WordPress vers des outils modernes. Les contenus et le référencement sont repris, et vous administrez le site en langage naturel via MCP, ou dans un back-office conçu pour vos usages.",
+      cta: 'Faire auditer votre site WordPress',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Reprise des contenus',
+          text: 'Articles, pages, médias, catégories et champs personnalisés repris par script depuis la base ou l’API REST.',
+        },
+        {
+          title: 'Fin des extensions',
+          text: 'Formulaires, cache, SEO, sécurité : remplacés par du code maîtrisé, sans dizaines de mises à jour à suivre.',
+        },
+        {
+          title: 'Performance',
+          text: 'Des pages légères, générées à l’avance, suivies sur les Core Web Vitals.',
+        },
+        {
+          title: 'Administration via MCP',
+          text: "Publier un article ou modifier une page en le demandant à l'IA, depuis Claude ou un autre assistant.",
+        },
+        {
+          title: 'Back-office sur demande',
+          text: "Une interface simple pour les tâches fréquentes de vos rédacteurs, sans le tableau de bord chargé de WordPress.",
+        },
+        {
+          title: 'Référencement préservé',
+          text: 'Adresses redirigées, titres et descriptions repris depuis votre extension SEO, sitemap regénéré.',
+        },
+      ],
+      process: {
+        title: 'Votre site actuel reste en ligne jusqu’à la bascule.',
+        steps: [
+          {
+            title: 'Audit du site',
+            text: 'Extensions, thème, constructeur de pages, contenus, formulaires et trafic. Ce qui sert vraiment, et ce qui peut disparaître.',
+          },
+          {
+            title: 'Cible et chiffrage',
+            text: "Les outils, le mode d'administration et un chiffrage comparé au coût actuel : licences, maintenance, hébergement.",
+          },
+          {
+            title: 'Migration en recette',
+            text: 'Contenus importés par script, vérifiés page à page, redirections prêtes.',
+          },
+          { title: 'Bascule et suivi', text: 'Mise en ligne à une date convenue, puis maintenance et évolutions si vous le souhaitez.' },
+        ],
+      },
+      faq: [
+        {
+          question: 'Les rédacteurs devront-ils changer leurs habitudes ?',
+          answer:
+            "Un peu, et souvent pour plus simple : demander une modification à l'IA en une phrase, ou utiliser un back-office qui ne montre que ce dont ils ont besoin. Une prise en main est prévue à la mise en ligne.",
+        },
+        {
+          question: 'Que devient le référencement ?',
+          answer:
+            "Chaque adresse existante est redirigée vers la nouvelle, et les titres, descriptions et images de partage sont repris. Un site plus rapide est en général mieux classé.",
+        },
+        {
+          question: 'Et une boutique WooCommerce ?',
+          answer:
+            "Elle se traite au cas par cas : selon le catalogue et les paiements, elle migre vers une solution e-commerce adaptée ou vers une [application sur mesure](page:apps). L'audit le précise.",
+        },
+        {
+          question: 'Peut-on rester sur WordPress ?',
+          answer:
+            "Oui, si c'est le bon outil pour vous. La [tierce maintenance applicative](page:tma) prend alors en charge les mises à jour et la sécurité du site.",
+        },
+      ],
+    },
+    replacement: {
+      name: "Remplacement d'outils existants",
+      navLabel: "Remplacement d'outils",
+      navText: 'Vos abonnements SaaS remplacés par du sur mesure.',
+      card: {
+        title: "Remplacement d'outils",
+        text: "Un logiciel SaaS payant, un outil sous licence ou un tableur devenu critique, remplacé par un outil sur mesure qui vous appartient, moins cher grâce au développement assisté par l'IA.",
+        points: [
+          'Étude de coût : abonnement contre sur mesure',
+          'Reprise des données et des historiques',
+          'Pas de licence par utilisateur',
+        ],
+        link: "Découvrir le remplacement d'outils",
+      },
+      contactOption: 'Remplacer un logiciel payant ou un SaaS',
+      meta: {
+        title: 'Remplacer un logiciel SaaS par un outil sur mesure',
+        description:
+          "Remplacement de logiciels SaaS et d'outils sous licence par des outils sur mesure : moins chers grâce à l'IA, sans licence par utilisateur, données chez vous.",
+      },
+      eyebrow: "Remplacement d'outils",
+      h1: 'Remplacez vos abonnements par des outils qui vous appartiennent.',
+      lead: "Un CRM, un outil de planning ou de devis dont vous n'utilisez qu'une partie, facturé par utilisateur et plus cher chaque année : avec le développement assisté par l'IA, un outil sur mesure limité à ce dont vous avez besoin coûte bien moins cher qu'avant. Acolad Développement le conçoit, reprend vos données et le connecte à vos autres outils.",
+      cta: 'Étudier un remplacement',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Étude de coût',
+          text: "L'abonnement sur plusieurs années comparé au développement, à l'hébergement et à la maintenance. Si le SaaS reste le meilleur choix, l'étude le dit.",
+        },
+        {
+          title: 'Juste ce qu’il faut',
+          text: 'Les fonctions que vous utilisez vraiment, adaptées à vos règles de gestion, sans les menus que personne n’ouvre.',
+        },
+        {
+          title: 'Reprise des données',
+          text: 'Clients, dossiers, historiques et documents récupérés par export ou par API, vérifiés avant la bascule.',
+        },
+        {
+          title: 'Connecté à vos outils',
+          text: 'Messagerie, comptabilité, agenda, site web : par API, et par un serveur MCP pour piloter l’outil depuis un assistant d’IA.',
+        },
+        {
+          title: 'Pas de licence par utilisateur',
+          text: "Un coût d'hébergement et de maintenance fixe, quel que soit le nombre de personnes qui s'en servent.",
+        },
+        {
+          title: 'Vos données chez vous',
+          text: 'Hébergé en France, code source livré dans votre dépôt : plus de dépendance à un éditeur.',
+        },
+      ],
+      process: {
+        title: 'Un remplacement progressif, sans coupure pour vos équipes.',
+        steps: [
+          {
+            title: 'Inventaire',
+            text: 'Les outils payants, leur coût réel et ce que vos équipes en font au quotidien.',
+          },
+          {
+            title: 'Étude comparative',
+            text: 'Coût du sur mesure face aux abonnements, sur plusieurs années, et choix des outils à remplacer en premier.',
+          },
+          {
+            title: 'Développement par lots',
+            text: 'Les écrans essentiels d’abord, testés par les utilisateurs sur un environnement de recette.',
+          },
+          {
+            title: 'Bascule',
+            text: "Les deux outils en parallèle le temps de valider, données reprises, puis résiliation de l'abonnement.",
+          },
+        ],
+      },
+      showcase: {
+        eyebrow: "Exemples d'usage",
+        title: 'Des outils souvent remplacés par du sur mesure',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: 'Suivi commercial et CRM',
+            text: 'Contacts, relances et opportunités dans un outil simple, relié à la messagerie, sans abonnement par commercial.',
+          },
+          {
+            title: 'Planning et réservations',
+            text: 'Agenda des équipes, des salles ou du matériel, avec les règles propres à votre activité.',
+          },
+          {
+            title: "Devis, bons d'intervention et suivi",
+            text: 'Des documents générés à partir de vos données, préparés par l’IA et validés en un clic.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Un outil sur mesure revient-il vraiment moins cher ?',
+          answer:
+            "Pas toujours, et l'étude le dit. Il devient rentable quand l'abonnement est facturé par utilisateur, que seule une partie des fonctions sert, ou que l'outil oblige à des contournements. Le développement assisté par l'IA a fortement réduit le coût d'un outil ciblé.",
+        },
+        {
+          question: 'Que deviennent les données ?',
+          answer:
+            'Elles sont exportées de l’outil actuel, vérifiées et importées dans le nouvel outil, hébergé en France. Elles restent les vôtres, sans format propriétaire.',
+        },
+        {
+          question: "Et si l'outil doit évoluer ?",
+          answer:
+            "Il évolue avec vous : nouvelles fonctions chiffrées avant d'être lancées, dans le cadre de la [tierce maintenance applicative](page:tma) si vous le souhaitez.",
+        },
+        {
+          question: 'Peut-on garder certains logiciels SaaS ?',
+          answer:
+            "Oui. Le nouvel outil se connecte à ceux qui vous conviennent par leur API, et l'[IA et l'automatisation](page:ai) peuvent faire le lien entre eux.",
         },
       ],
     },
     hosting: {
-      number: '06',
-      name: 'Hébergement de sites web',
-      navLabel: 'Hébergement',
-      navText: 'Exploité par celui qui connaît le code, sans renvoi de balle.',
+      number: '03',
+      name: 'Hébergement et maintenance',
+      navLabel: 'Hébergement et maintenance',
+      navText: 'Exploité et maintenu par celui qui connaît le code.',
       card: {
-        title: 'Hébergement',
-        text: "Vos sites et applications hébergés et exploités par celui qui les connaît : pas de renvoi de balle en cas d'incident.",
+        title: 'Hébergement et maintenance',
+        text: "Vos sites et applications hébergés, mis à jour et maintenus par celui qui les connaît : pas de renvoi de balle en cas d'incident.",
         points: [
-          'Mise en production et certificats HTTPS',
-          'Sauvegardes et restauration',
-          'Supervision et mises à jour serveur',
+          'Hébergé en France, sauvegardé, supervisé',
+          'Mises à jour de sécurité et montées de version',
+          'Reprise d’applications existantes et migrations',
         ],
-        link: "Découvrir l'hébergement",
+        link: "Découvrir l'hébergement et la maintenance",
       },
       contactOption: 'Héberger un site ou une application',
       meta: {
-        title: "Hébergement et exploitation de sites et d'applications web",
+        title: "Hébergement et maintenance de sites et d'applications web",
         description:
-          "Hébergement et exploitation de sites Drupal et d'applications web : mise en production, HTTPS, sauvegardes, supervision, mises à jour serveur.",
+          "Hébergement en France et maintenance de sites et d'applications web : mise en production, sauvegardes, supervision, mises à jour de sécurité, TMA, migration.",
       },
-      eyebrow: 'Hébergement de sites web',
-      h1: 'Un hébergement web exploité par celui qui connaît votre site.',
-      lead: "Acolad Développement héberge et exploite les sites et applications qu'elle développe ou maintient. En cas d'incident, il n'y a pas à chercher si le problème vient du code ou du serveur : c'est le même interlocuteur.",
+      eyebrow: 'Hébergement et maintenance',
+      h1: 'Hébergé et maintenu par celui qui connaît votre code.',
+      lead: "Acolad Développement héberge, met à jour et maintient les sites et applications qu'elle développe ou reprend. En cas d'incident, il n'y a pas à chercher si le problème vient du code ou du serveur : c'est le même interlocuteur.",
       cta: 'Demander une proposition',
       coverTitle: 'Ce que couvre la prestation',
       cover: [
@@ -467,23 +792,24 @@ export const fr: SiteContent = {
           text: 'Déploiement automatisé depuis votre dépôt, avec un environnement de recette et un de production.',
         },
         {
-          title: 'HTTPS et nom de domaine',
-          text: 'Certificats renouvelés automatiquement, configuration DNS et redirections.',
-        },
-        {
-          title: 'Sauvegardes',
-          text: 'Fichiers et bases de données sauvegardés, restauration testée.',
+          title: 'Sauvegardes et HTTPS',
+          text: 'Fichiers et bases de données sauvegardés hors site, restauration testée, certificats renouvelés automatiquement.',
         },
         { title: 'Supervision', text: "Surveillance de la disponibilité et alertes en cas d'incident." },
         {
-          title: 'Mises à jour serveur',
-          text: 'Versions de PHP, de Node.js et de la base de données, correctifs de sécurité système.',
+          title: 'Mises à jour de sécurité',
+          text: 'Système, PHP, Node.js et base de données côté serveur ; framework, CMS et dépendances côté application.',
+        },
+        {
+          title: 'Maintenance corrective et évolutive',
+          text: "Anomalies corrigées avec un test qui empêche leur retour, évolutions chiffrées avant d'être lancées.",
         },
         {
           title: 'Performance',
           text: 'Cache, compression et configuration Apache ou Nginx adaptées à votre application.',
         },
       ],
+      subServicesTitle: 'Maintenance et migration',
       process: {
         title: 'Une migration préparée, une bascule planifiée.',
         steps: [
@@ -561,214 +887,113 @@ export const fr: SiteContent = {
         {
           question: "L'hébergement impose-t-il la maintenance ?",
           answer:
-            'Non, mais les deux se complètent : un site hébergé sans mises à jour applicatives finit par poser un problème de sécurité. Voir la [TMA](page:tma) et la [maintenance Drupal](page:drupal).',
-        },
-      ],
-    },
-    audit: {
-      number: '01',
-      name: 'Audit et conseil',
-      navLabel: 'Audit',
-      navText: 'Un état des lieux argumenté, avant une refonte ou une reprise.',
-      card: {
-        title: 'Audit et conseil',
-        text: 'Un état des lieux argumenté de votre site ou de votre application, avant une refonte ou une reprise.',
-        points: [
-          'Code, sécurité et performance',
-          'Accessibilité RGAA et qualité Opquast',
-          "Rapport priorisé et plan d'action",
-        ],
-        link: "Découvrir l'audit",
-      },
-      contactOption: 'Faire auditer un site ou une application',
-      meta: {
-        title: "Audit de site web et d'application : code, sécurité, RGAA",
-        description:
-          "Audit technique de sites et d'applications web par un certifié Opquast : code, sécurité, performance, accessibilité RGAA. Rapport priorisé et plan d'action.",
-      },
-      eyebrow: 'Audit et conseil',
-      h1: 'Un audit extérieur et argumenté de votre site ou de votre application.',
-      lead: "Avant une refonte, une reprise de maintenance ou un changement de prestataire, Acolad Développement examine l'existant et remet un rapport clair : ce qui fonctionne, ce qui présente un risque et par quoi commencer.",
-      cta: 'Demander un audit',
-      coverTitle: "Ce que l'audit peut couvrir",
-      cover: [
-        {
-          title: 'Qualité du code',
-          text: 'Architecture, dette technique, dépendances obsolètes, couverture de tests.',
-        },
-        {
-          title: 'Sécurité',
-          text: 'Versions exposées, mises à jour en retard, configuration du serveur, gestion des accès.',
-        },
-        { title: 'Performance', text: 'Core Web Vitals, temps de réponse, stratégie de cache, poids des pages.' },
-        { title: 'Accessibilité', text: 'Contrôle selon les critères RGAA et priorisation des corrections.' },
-        {
-          title: 'Qualité web',
-          text: 'Bonnes pratiques Opquast : contenus, formulaires, référencement technique. Audit mené par un certifié Opquast.',
-        },
-        {
-          title: 'Conseil technique',
-          text: "Choix d'architecture, de CMS ou de framework, cadrage d'une refonte ou d'une migration.",
-        },
-      ],
-      process: {
-        title: 'Des constats mesurés, classés et chiffrés.',
-        steps: [
-          { title: 'Périmètre', text: "Ce qu'il faut examiner et la décision que l'audit doit éclairer." },
-          { title: 'Analyse', text: 'Lecture du code, mesures et tests, avec des accès en lecture seule.' },
-          {
-            title: 'Rapport',
-            text: "Constats classés par gravité, recommandations accompagnées d'une estimation.",
-          },
-          { title: 'Restitution', text: 'Présentation des résultats, réponses aux questions et suites possibles.' },
-        ],
-      },
-      showcase: {
-        eyebrow: 'Livrables',
-        title: 'Ce que vous recevez',
-        kind: 'cards',
-        numbered: true,
-        items: [
-          {
-            title: "Le rapport d'audit",
-            text: 'Chaque constat est expliqué, illustré et classé par gravité, dans un langage lisible par un décideur.',
-          },
-          {
-            title: "Le plan d'action",
-            text: "Les corrections dans l'ordre où les mener, avec une estimation de l'effort pour chacune.",
-          },
-          {
-            title: 'La restitution',
-            text: 'Une présentation en visioconférence ou sur place, pour les décideurs comme pour les équipes techniques.',
-          },
-        ],
-      },
-      faq: [
-        {
-          question: 'Combien de temps dure un audit ?',
-          answer:
-            "Une demi-journée au minimum, pour un site simple. Pour un site plus riche ou une application, la durée dépend du périmètre et figure dans la proposition.",
-        },
-        {
-          question: 'Faut-il donner accès au code ?',
-          answer:
-            'Oui, en lecture seule, pour un audit technique. Un accord de confidentialité peut être signé au préalable.',
-        },
-        {
-          question: "L'audit engage-t-il à poursuivre avec Acolad Développement ?",
-          answer:
-            "Non. Le rapport est rédigé pour être exploitable par n'importe quel prestataire ou par votre équipe interne.",
-        },
-        {
-          question: 'Combien coûte un audit ?',
-          answer:
-            'À partir de 300 € HT pour une demi-journée. Au-delà, le prix dépend du périmètre ; il est fixé dans la proposition, avant le démarrage.',
+            "Non, chacun peut être pris seul. Mais un site hébergé sans mises à jour applicatives finit par poser un problème de sécurité : la [TMA](page:tma) s'en charge, et la [migration](page:migration) vers des outils modernes réduit ce travail.",
         },
       ],
     },
     ai: {
-      number: '03',
-      name: "Intégration d'IA",
-      navLabel: 'IA',
-      navText: 'Des modèles de langage, là où ils rendent vraiment service.',
+      number: '01',
+      name: 'IA et automatisation',
+      navLabel: 'IA et automatisation',
+      navText: "L'IA branchée sur vos outils, pour automatiser ce qui peut l'être.",
       card: {
-        title: "Intégration d'IA",
-        text: 'Des modèles de langage intégrés à vos applications, là où ils rendent vraiment service.',
-        points: ['Génération et traduction de contenu', 'Assistants conversationnels', 'Workflows agentiques et MCP'],
-        link: "Découvrir l'intégration d'IA",
+        title: 'IA et automatisation',
+        text: "L'IA connectée aux outils de votre entreprise, pour automatiser les tâches répétitives et retrouver l'information plus vite.",
+        points: ['Workflows et agents automatisés', 'Serveur MCP connecté à vos outils', 'Assistants sur vos données'],
+        link: "Découvrir l'IA et l'automatisation",
       },
-      contactOption: "Intégrer de l'IA dans une application",
+      contactOption: "Automatiser des tâches avec l'IA",
       meta: {
-        title: "Intégration d'IA aux applications web : LLM, assistants, MCP",
+        title: 'IA et automatisation : workflows, agents, serveur MCP',
         description:
-          "Modèles de langage intégrés aux applications web et aux CMS : génération et traduction de contenu, assistants conversationnels, workflows agentiques, MCP.",
+          "Automatisation par l'IA pour TPE et PME : workflows, agents et serveur MCP qui connecte l'IA à vos outils (CRM, ERP, documents, messagerie).",
       },
-      eyebrow: "Intégration d'IA",
-      h1: "L'IA intégrée à vos applications web, là où elle rend service.",
-      lead: 'Génération et traduction de contenu, assistants conversationnels, aide à la contribution : Acolad Développement intègre des modèles de langage dans vos applications web et vos outils métier, avec des garde-fous et un coût maîtrisé.',
+      eyebrow: 'IA et automatisation',
+      h1: "L'IA branchée sur vos outils, pour automatiser ce qui vous fait perdre du temps.",
+      lead: "Saisies en double, relances, tri des demandes, comptes rendus : Acolad Développement connecte l'IA aux outils que votre entreprise utilise déjà, par des workflows et un serveur MCP, avec des garde-fous et un coût maîtrisé. Une démarche accessible aux TPE et PME.",
       cta: "Étudier un cas d'usage",
       coverTitle: 'Ce que couvre la prestation',
       cover: [
         {
-          title: 'Génération et traduction de contenu',
-          text: 'Rédaction assistée, résumés et traductions, directement dans votre CMS ou votre back-office.',
+          title: 'Workflows automatisés',
+          text: "Des enchaînements déclenchés par un e-mail, un formulaire ou une date : l'IA lit, classe, résume et transmet au bon outil.",
         },
         {
-          title: 'Assistants conversationnels',
-          text: 'Un assistant qui répond à partir de vos contenus et de vos données, et qui cite ses sources.',
+          title: 'Serveur MCP sur mesure',
+          text: "Un serveur MCP (Model Context Protocol) qui donne à l'IA un accès contrôlé à vos outils : CRM, ERP, documents, messagerie, tickets.",
         },
         {
-          title: 'Aide à la contribution',
-          text: 'Suggestions, reformulation et contrôles de qualité pour les équipes éditoriales.',
+          title: 'Agents multi-étapes',
+          text: 'Des tâches en plusieurs étapes menées de bout en bout, avec une validation humaine aux moments qui comptent.',
         },
         {
-          title: "Intégration de LLM et d'APIs d'IA",
-          text: 'Choix du modèle, appels aux APIs, gestion des erreurs et suivi des coûts.',
+          title: 'Assistants sur vos données',
+          text: 'Un assistant qui répond à partir de vos documents et de vos bases, et qui cite ses sources.',
         },
         {
-          title: 'Workflows agentiques et MCP',
-          text: "Connexion de l'IA à vos outils par le protocole MCP, pour automatiser des tâches en plusieurs étapes.",
+          title: 'IA dans vos applications',
+          text: 'Génération, traduction, résumé ou classement ajoutés à une application métier ou à un CMS déjà en production.',
         },
         {
           title: 'Garde-fous',
-          text: 'Validation humaine, journalisation, protection des données personnelles, évaluation des réponses.',
+          text: 'Droits limités, journalisation, protection des données personnelles, suivi et plafonnement des coûts.',
         },
       ],
       process: {
-        title: 'Un prototype sur vos données avant tout engagement.',
+        title: 'Un prototype sur vos outils avant tout engagement.',
         steps: [
-          { title: "Cas d'usage", text: "Repérer où l'IA apporte un gain mesurable, et écarter le reste." },
+          { title: "Cas d'usage", text: "Repérer les tâches où l'automatisation fait gagner du temps, et écarter le reste." },
           {
             title: 'Prototype',
-            text: "Un essai sur vos vraies données, pour juger la qualité et estimer le coût à l'usage.",
+            text: "Un essai branché sur vos vrais outils et vos vraies données, pour juger la qualité et estimer le coût à l'usage.",
           },
           {
-            title: 'Intégration',
-            text: "Mise en place dans l'application, avec tests, suivi des coûts et solution de repli en cas d'erreur.",
+            title: 'Mise en service',
+            text: "Workflows, serveur MCP ou intégration déployés et testés, avec une solution de repli en cas d'erreur.",
           },
-          { title: 'Suivi', text: 'Évaluation régulière des réponses, ajustement des consignes et des modèles.' },
+          { title: 'Suivi', text: 'Évaluation régulière des résultats, ajustement des consignes, des modèles et des droits.' },
         ],
       },
       showcase: {
         eyebrow: "Exemples d'usage",
-        title: "Trois endroits où l'IA trouve sa place",
+        title: "Trois endroits où l'automatisation fait gagner du temps",
         kind: 'cards',
         numbered: false,
         items: [
           {
-            title: 'Dans un CMS',
-            text: "Sous Drupal ou Payload : résumer un article, traduire une page, proposer des mots-clés, sans quitter l'écran de contribution.",
+            title: 'Les demandes entrantes',
+            text: 'E-mails et formulaires lus, classés et résumés, puis transmis au bon outil ou à la bonne personne, avec un brouillon de réponse.',
           },
           {
-            title: 'Dans une application métier',
-            text: 'Interroger des données en langage naturel, préremplir un formulaire, classer des demandes entrantes.',
+            title: 'Les outils connectés par MCP',
+            text: "Interroger le CRM, l'ERP ou les documents partagés en langage naturel, depuis Claude ou un autre assistant, sans copier-coller d'un outil à l'autre.",
           },
           {
-            title: 'Dans le développement',
-            text: 'Claude Code pour analyser un code existant, refactoriser et écrire des tests : des livraisons plus rapides, toujours relues par un humain.',
+            title: 'Les documents et rapports',
+            text: 'Comptes rendus, synthèses et rapports préparés à partir de vos données, prêts à relire et à envoyer.',
           },
         ],
       },
       faq: [
+        {
+          question: "Qu'est-ce qu'un serveur MCP ?",
+          answer:
+            "Le Model Context Protocol est un standard ouvert qui permet à un assistant d'IA d'utiliser vos outils : lire une fiche client, créer un ticket, chercher un document. Le serveur MCP définit précisément ce que l'IA a le droit de faire, et rien de plus.",
+        },
+        {
+          question: 'Quels outils peut-on connecter ?',
+          answer:
+            "Tout outil qui expose une API ou une base de données : CRM, ERP, GED, messagerie, outil de tickets, [application métier](page:apps). Le prototype commence par celui qui fait gagner le plus de temps.",
+        },
         {
           question: 'Les données servent-elles à entraîner les modèles ?',
           answer:
             "Cela dépend du fournisseur et du contrat. Le modèle et son hébergement sont choisis avec cette contrainte, et les données personnelles sont écartées ou anonymisées quand c'est nécessaire.",
         },
         {
-          question: 'Quel modèle est utilisé ?',
-          answer:
-            "Celui qui convient au cas d'usage, au budget et à vos contraintes de confidentialité. Le code est écrit pour pouvoir en changer.",
-        },
-        {
           question: "Combien coûte l'IA à l'usage ?",
           answer:
             'Le coût dépend du volume de requêtes et du modèle. Il est estimé pendant le prototype, puis suivi et plafonné en production.',
-        },
-        {
-          question: "Peut-on ajouter de l'IA à une application existante ?",
-          answer:
-            "Oui, c'est le cas le plus courant : une fonction ciblée, ajoutée à une [application métier](page:apps) ou à un [site Drupal](page:drupal) déjà en production.",
         },
       ],
     },
@@ -912,7 +1137,7 @@ export const fr: SiteContent = {
     },
     eyebrow: 'La société',
     h1: 'Une société de développement web, depuis 2014.',
-    lead: 'Acolad Développement conçoit, maintient et héberge des applications web et des sites Drupal pour des entreprises et des institutions. La société est basée en Haute-Garonne et travaille avec des clients partout en France.',
+    lead: "Acolad Développement connecte l'IA aux outils des entreprises, conçoit des applications web sur mesure, puis les héberge et les maintient, pour des entreprises et des institutions. La société est basée en Haute-Garonne et travaille avec des clients partout en France.",
     timeline: {
       eyebrow: 'Repères',
       title: 'Vingt ans de web, dont plus de dix à son compte.',
@@ -978,11 +1203,11 @@ export const fr: SiteContent = {
     meta: {
       title: 'Contact : parler de votre projet web',
       description:
-        "Contacter Acolad Développement à Toulouse pour une application métier, une intégration d'IA, un audit, une TMA, un site Drupal ou un hébergement.",
+        "Contacter Acolad Développement à Toulouse pour automatiser avec l'IA, développer une application métier, héberger ou maintenir un site.",
     },
     eyebrow: 'Contact',
     h1: 'Parlons de votre projet.',
-    lead: "Un développement à lancer, une application à reprendre, un site Drupal à maintenir ou à héberger, un audit, une fonction d'IA : quelques lignes suffisent pour commencer.",
+    lead: "Des tâches à automatiser, une application à créer ou à reprendre, un site à héberger ou à maintenir : quelques lignes suffisent pour commencer.",
     details: {
       email: 'E-mail',
       phone: 'Téléphone',
