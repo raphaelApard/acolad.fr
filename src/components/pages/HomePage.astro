@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../Arrow.astro';
 import ProjectCard from '../ProjectCard.astro';
 import Steps from '../Steps.astro';
-import { href, pageTitle, serviceIds, type SiteContent } from '../../site';
+import { href, pageTitle, pillarIds, type SiteContent } from '../../site';
 import { clientLogos } from '../../site/images';
 import { homeGraph } from '../../site/jsonld';
 
@@ -16,17 +16,65 @@ const { site } = Astro.props;
 const { lang, home, services } = site;
 // The h1 keeps its full text for assistive tech; only its opening words are toned down.
 const h1Rest = home.h1.slice(home.h1Muted.length);
+
+const escape = (text: string) => text.replace(/[&<>]/g, (char) => `&#${char.charCodeAt(0)};`);
+// Each word rises into place on its own, so each gets a mask and, inside it, the part that
+// moves. `--i` is its rank in the pair, which staggers the words; the second line waits a
+// beat more. Built as a string so that the only whitespace is the space between two words.
+const BEAT = 2;
+const words = (line: string, from: number) =>
+  line
+    .split(' ')
+    .map((word, at) => `<span class="punch-word"><span class="punch-word-in" style="--i:${from + at}">${escape(word)}</span></span>`)
+    .join(' ');
+const rank = (pair: string[], line: number) =>
+  pair.slice(0, line).reduce((sum, before) => sum + before.split(' ').length + BEAT, 0);
 ---
 
 <Base site={site} page="home" title={pageTitle(site, home.meta)} description={home.meta.description} jsonLd={homeGraph(site, Astro.site!)}>
-  <section class="section">
+  <section class="section hero-band">
+    <!-- The load intro plays once per visit, not each time the visitor comes back to the home
+         page. Decided here, before the hero is painted, so nothing flashes. -->
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem('hero-intro')) {
+          sessionStorage.setItem('hero-intro', '1');
+          document.documentElement.classList.add('hero-intro');
+        }
+      } catch {}
+    </script>
     <div class="container hero-home">
-      <div class="stack" style="--stack-gap: 32px">
-        <p class="eyebrow">{home.eyebrow}</p>
-        <h1 class="display display--home"><span class="muted">{home.h1Muted}</span>{h1Rest}</h1>
+      <p class="eyebrow">{home.eyebrow}</p>
+      <div class="punch" data-punch>
+        <div class="punch-pairs">
+          {
+            home.punchlines.pairs.map((pair, index) => (
+              <p class:list={['punch-pair', index === 0 && 'is-in']} data-punch-pair>
+                {pair.map((line, tone) => (
+                  <span class:list={['punch-line', tone === 1 && 'punch-line--accent']} data-punch-line>
+                    <span class="sr-only">{line}</span>
+                    <span class="punch-text" aria-hidden="true" set:html={words(line, rank(pair, tone))} />
+                  </span>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+        <div class="punch-meta">
+          <span class="punch-progress" aria-hidden="true">
+            {home.punchlines.pairs.map(() => <span class="punch-segment" data-punch-segment />)}
+          </span>
+          <button type="button" class="punch-toggle" data-punch-toggle data-pause={home.punchlines.pause} data-play={home.punchlines.play} aria-label={home.punchlines.pause}>
+            <svg class="punch-icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"></path></svg>
+            <svg class="punch-icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"></path></svg>
+          </button>
+        </div>
       </div>
       <div class="hero-row">
-        <p class="lead">{home.lead}</p>
+        <div class="hero-pitch">
+          <h1 class="hero-title"><span class="muted">{home.h1Muted}</span>{h1Rest}</h1>
+          <p class="lead">{home.lead}</p>
+        </div>
         <div class="btn-row">
           <a class="btn btn--primary" href={href('contact', lang)}>{home.primaryCta}<Arrow /></a>
           <a class="btn btn--outline" href={href('work', lang)}>{home.secondaryCta}</a>
@@ -66,9 +114,9 @@ const h1Rest = home.h1.slice(home.h1Muted.length);
         <h2 class="title">{home.services.title}</h2>
         <p class="body">{home.services.text}</p>
       </div>
-      <div class="grid" style="--grid-min: 320px">
+      <div class="grid" style="--grid-min: 300px">
         {
-          serviceIds.map((id) => (
+          pillarIds.map((id) => (
             <article class="card">
               <span class="number">{services[id].number}</span>
               <h3 class="card-title">{services[id].card.title}</h3>
@@ -124,6 +172,8 @@ const h1Rest = home.h1.slice(home.h1Muted.length);
 </Base>
 
 <script>
+  import '../../scripts/hero-punchlines';
+
   // Client logos: the arrows page through the band and a mouse can drag it. Touch keeps the
   // native swipe, and without JavaScript the band still scrolls on its own.
   const band = document.querySelector<HTMLElement>('[data-clients]');

@@ -84,8 +84,8 @@ export interface VersionTimeline {
 }
 
 export interface Service {
-  /** "01" to "06", the order of the services everywhere. */
-  number: string;
+  /** "01" to "03", pillars only (see `pillarIds`); a service that is part of a pillar has none. */
+  number?: string;
   /** Full name: footer, 404 page. */
   name: string;
   /** Short name in the header menu. */
@@ -103,6 +103,8 @@ export interface Service {
   cta: string;
   coverTitle: string;
   cover: TitledText[];
+  /** Pillar with services of its own: heading of their cards, after what the pillar covers. */
+  subServicesTitle?: string;
   /** Drupal page only, between the hero and what the service covers. */
   versions?: VersionTimeline;
   process: { title: string; steps: TitledText[] };
@@ -161,6 +163,13 @@ export interface SiteContent {
     h1: string;
     /** Opening words of `h1`, shown in a muted tone. `h1` must start with them. */
     h1Muted: string;
+    /** Played in turn by the hero animation: each pair is a statement, then what completes it. */
+    punchlines: {
+      pairs: [string, string][];
+      /** Accessible names of the button that stops and restarts the animation. */
+      pause: string;
+      play: string;
+    };
     lead: string;
     primaryCta: string;
     secondaryCta: string;

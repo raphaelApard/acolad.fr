@@ -146,6 +146,11 @@ a:hover {
   color: var(--color-accent);
 }
 
+.eyebrow a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .section--dark .eyebrow,
 .on-dark .eyebrow {
   color: var(--color-dark-accent);
@@ -168,18 +173,6 @@ a:hover {
   overflow-wrap: break-word;
 }
 
-.display--home {
-  font-size: clamp(40px, 6.4vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.display--home .muted {
-  display: block;
-  color: var(--color-accent);
-}
-
-/* The accent goes to the headline's opening words, so the eyebrow steps back. */
 .hero-home .eyebrow {
   color: var(--color-text-muted);
 }
@@ -516,6 +509,39 @@ html {
   background: var(--color-mist);
 }
 
+/* A pillar with services of its own lists them under its link, as smaller links. */
+.site-nav .submenu-list > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav .submenu-list > li > a {
+  height: auto;
+}
+
+.site-nav .submenu-list > li > a:only-child {
+  flex: 1;
+}
+
+.site-nav .submenu-subs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 4px 0 0 16px;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+.site-nav .submenu-subs a {
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .submenu-number {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -576,8 +602,8 @@ html {
 }
 
 @media (max-width: 1099px) {
-  .site-nav .submenu-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .site-nav .submenu-cta {
+    flex-basis: 240px;
   }
 }
 
@@ -755,6 +781,20 @@ html {
     font-weight: inherit;
   }
 
+  .site-nav .submenu-subs {
+    margin: 0;
+    padding: 0 0 0 16px;
+    border: 0;
+  }
+
+  .site-nav .submenu-subs a {
+    min-height: 44px;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: var(--color-text-muted);
+  }
+
   .submenu-number,
   .submenu-text,
   .submenu-cta {
@@ -791,9 +831,272 @@ html {
   gap: 28px 48px;
 }
 
-.hero-row .lead {
+.hero-pitch {
+  display: flex;
   flex: 1 1 520px;
+  flex-direction: column;
+  gap: 14px;
   max-width: 620px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(21px, 2.2vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .muted {
+  color: var(--color-text-muted);
+}
+
+/* Hero punchlines, see src/scripts/hero-punchlines.ts. The pairs share one grid cell, so the
+   block is as tall as the tallest of them and nothing moves when they swap. */
+.punch {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.punch-pairs {
+  display: grid;
+}
+
+.punch-pair {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 6vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.punch-line {
+  display: block;
+}
+
+.punch-line--accent {
+  color: var(--color-accent);
+}
+
+/* Without JavaScript, or if the script gives up, the first pair stands alone. */
+html:not(.js) .punch-pair + .punch-pair,
+.punch.is-static .punch-pair + .punch-pair,
+html:not(.js) .punch-meta,
+.punch.is-static .punch-meta {
+  display: none;
+}
+
+/* Each word sits in a mask of its own, a little larger than its box so that accents,
+   descenders and tightly tracked letters are not cut: the padding widens the mask and the
+   margin takes it back, so the word stays where it was. A word waits below its mask, rises
+   into it, and later leaves through the top. A plain overflow clip, not a clip-path: that
+   one costs the compositor a mask per word and the animation stutters. */
+.punch-word {
+  display: inline-block;
+  overflow: hidden; /* browsers without `clip` */
+  overflow: clip;
+  margin: -0.1em -0.08em -0.12em;
+  padding: 0.1em 0.08em 0.12em;
+  vertical-align: top;
+}
+
+.punch-word-in {
+  display: inline-block;
+}
+
+/* Each word is on its own layer before it moves, not promoted to one as its turn comes. */
+.js .punch:not(.is-static, .is-calm) .punch-word-in {
+  will-change: transform;
+}
+
+.js .punch:not(.is-static) .punch-pair:not(.is-in, .is-out) .punch-text {
+  visibility: hidden;
+}
+
+.js .punch:not(.is-static, .is-calm) .punch-word-in {
+  transform: translateY(130%);
+}
+
+.js .punch:not(.is-static, .is-calm) .is-in .punch-word-in {
+  transform: none;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 55ms);
+}
+
+.js .punch:not(.is-static, .is-calm) .is-out .punch-word-in {
+  transform: translateY(-130%);
+  transition: transform 0.42s cubic-bezier(0.55, 0, 0.8, 0.2) calc(var(--i) * 12ms);
+}
+
+/* Reduced motion: the pairs only cross-fade. */
+.js .punch.is-calm .punch-text {
+  transition:
+    opacity 0.6s linear,
+    visibility 0.6s;
+}
+
+.js .punch.is-calm .punch-pair:not(.is-in) .punch-text {
+  opacity: 0;
+}
+
+.punch-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.punch:not(.is-ready) .punch-meta {
+  visibility: hidden;
+}
+
+/* One segment per pair. The one of the pair that is up fills while it holds; the end of that
+   fill is what calls the next pair, see the script. */
+.punch-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.punch-segment {
+  position: relative;
+  overflow: hidden;
+  width: clamp(36px, 5vw, 56px);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+
+.punch-segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.punch-segment.is-done::after,
+.punch.is-calm .punch-segment.is-current::after {
+  transform: none;
+}
+
+.punch:not(.is-calm) .punch-segment.is-current::after {
+  animation: punch-fill 4.8s linear forwards;
+}
+
+.punch.is-held .punch-segment.is-current::after {
+  animation-play-state: paused;
+}
+
+@keyframes punch-fill {
+  to {
+    transform: none;
+  }
+}
+
+/* Hero intro, once per visit (see HomePage.astro). Two curtains, accent over ink, lift one
+   after the other, once the page has had a moment to finish loading; behind them the words of the first pair swing up into their masks, then
+   the rest of the hero settles in. All of it runs from the first paint without waiting for a
+   script, and ends on the page as it is at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro .hero-band {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-intro .hero-band::before,
+  .hero-intro .hero-band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+    will-change: transform;
+    animation: hero-curtain 0.85s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+  }
+
+  .hero-intro .hero-band::before {
+    background: var(--color-ink);
+    animation-delay: 0.45s;
+  }
+
+  .hero-intro .hero-band::after {
+    background: var(--color-accent);
+    animation-delay: 0.3s;
+  }
+
+  .hero-intro .punch .is-in .punch-word-in {
+    transform-origin: 0 100%;
+    animation: hero-word 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(0.9s + var(--i) * 60ms);
+  }
+
+  .hero-intro .hero-home .eyebrow,
+  .hero-intro .punch-meta,
+  .hero-intro .hero-pitch,
+  .hero-intro .hero-row .btn-row {
+    animation: hero-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-intro .hero-home .eyebrow {
+    animation-delay: 0.95s;
+  }
+
+  .hero-intro .punch-meta {
+    animation-delay: 1.8s;
+  }
+
+  .hero-intro .hero-pitch {
+    animation-delay: 1.9s;
+  }
+
+  .hero-intro .hero-row .btn-row {
+    animation-delay: 2s;
+  }
+}
+
+@keyframes hero-curtain {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes hero-word {
+  from {
+    transform: translateY(135%) rotate(9deg);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.punch-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.punch-toggle:hover {
+  border-color: var(--color-ink);
+}
+
+.punch-toggle[data-paused] .punch-icon-pause,
+.punch-toggle:not([data-paused]) .punch-icon-play {
+  display: none;
 }
 
 .steps .number {

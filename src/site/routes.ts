@@ -7,8 +7,21 @@ export const langs: Lang[] = ['fr', 'en'];
 // Must match `i18n.defaultLocale` in astro.config.mjs.
 export const defaultLang: Lang = 'fr';
 
-export const serviceIds = ['audit', 'apps', 'ai', 'tma', 'drupal', 'hosting'] as const;
+// Every service page, in the order they are listed (footer, contact form, structured data).
+export const serviceIds = ['ai', 'apps', 'hosting', 'tma', 'drupal'] as const;
 export type ServiceId = (typeof serviceIds)[number];
+
+// The three offers the site leads with: numbered, on the home page and in the header menu.
+// The other services are parts of one of them, see `parentService`.
+export const pillarIds = ['ai', 'apps', 'hosting'] as const satisfies readonly ServiceId[];
+export type PillarId = (typeof pillarIds)[number];
+
+export const parentService: Partial<Record<ServiceId, PillarId>> = { tma: 'hosting', drupal: 'hosting' };
+
+/** The services that are part of a pillar, in the order of `serviceIds`. */
+export function subServices(id: ServiceId): ServiceId[] {
+  return serviceIds.filter((sub) => parentService[sub] === id);
+}
 
 export type PageId = 'home' | ServiceId | 'work' | 'caseStudy' | 'about' | 'contact' | 'legal';
 
@@ -18,7 +31,6 @@ const paths: Record<PageId, Record<Lang, string>> = {
   tma: { fr: 'tma', en: 'application-maintenance' },
   drupal: { fr: 'maintenance-drupal', en: 'drupal-maintenance' },
   hosting: { fr: 'hebergement', en: 'hosting' },
-  audit: { fr: 'audit-conseil', en: 'audit-consulting' },
   ai: { fr: 'integration-ia', en: 'ai-integration' },
   work: { fr: 'realisations', en: 'work' },
   // Same address as the case study of the former one-page site.

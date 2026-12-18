@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, serviceIds, type Lang, type PageId } from '../../src/site';
+import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, pillarIds, serviceIds, subServices, type Lang, type PageId } from '../../src/site';
 
 const fr = getSite('fr');
 const en = getSite('en');
@@ -108,6 +108,42 @@ for (const lang of langs) {
     });
   }
 
+  test.describe(`home hero (${lang})`, () => {
+    // Each line is there twice: once as plain text for assistive tech, once split into words.
+    const spoken = (page: Page) => page.locator('[data-punch-line] .sr-only');
+    const shown = (page: Page) => page.locator('[data-punch-line] .punch-text');
+    const firstLine = (page: Page, pair: number) => page.locator('[data-punch-pair]').nth(pair).locator('.punch-text').first();
+
+    test('keeps every punchline in the page and waits to be started under reduced motion', async ({ page }) => {
+      await page.goto(href('home', lang));
+      await expect(spoken(page)).toHaveText(site.home.punchlines.pairs.flat());
+      await expect(shown(page)).toHaveText(site.home.punchlines.pairs.flat());
+      await expect(firstLine(page, 0)).toBeVisible();
+      await expect(firstLine(page, 1)).toBeHidden();
+      await expect(page.getByRole('button', { name: site.home.punchlines.play })).toBeVisible();
+    });
+
+    test.describe('with motion', () => {
+      test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+      test('opens on the first pair, holds it while paused, then brings in the next one', async ({ page }) => {
+        await page.goto(href('home', lang));
+        await expect(firstLine(page, 0)).toBeVisible();
+        await page.getByRole('button', { name: site.home.punchlines.pause }).click();
+        // Paused on the pair that is up: it is still there well after it should have left.
+        await page.waitForTimeout(6500);
+        await expect(firstLine(page, 0)).toBeVisible();
+        await expect(firstLine(page, 1)).toBeHidden();
+        await page.getByRole('button', { name: site.home.punchlines.play }).click();
+        await expect(firstLine(page, 1)).toBeVisible({ timeout: 15_000 });
+        await expect(firstLine(page, 0)).toBeHidden();
+        // Every word of the pair that came in ends up in place.
+        const lastWord = page.locator('[data-punch-pair]').nth(1).locator('.punch-word-in').last();
+        await expect(lastWord).toHaveCSS('transform', 'none');
+      });
+    });
+  });
+
   test.describe(`404 page (${lang})`, () => {
     test.beforeEach(async ({ page }) => {
       await page.goto(lang === 'fr' ? '/404.html' : '/en/404/');
@@ -152,22 +188,33 @@ test('describes the company on the home page and the service on its page in JSON
   expect(JSON.stringify(faq)).not.toMatch(/\[[A-ZÀ-Ý]/);
 });
 
-test('links every service from the home page, the menu and the footer', async ({ page }) => {
+test('links every service from the menu and the footer, and the pillars from the home page', async ({ page }) => {
   await page.goto('/');
   for (const id of serviceIds) {
     const link = `a[href="${href(id, 'fr')}"]`;
-    expect(await page.getByRole('main').locator(link).count()).toBeGreaterThanOrEqual(1);
     // By id: on mobile the menu is folded, so it has no accessible role to look up.
     await expect(page.locator('#main-nav').locator(link)).toHaveCount(1);
     await expect(page.getByRole('contentinfo').locator(link)).toHaveCount(1);
   }
+  for (const id of pillarIds) {
+    expect(await page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`).count()).toBeGreaterThanOrEqual(1);
+  }
+});
+
+test('lists the services of a pillar on its page, and names the pillar on theirs', async ({ page }) => {
+  await page.goto(href('hosting', 'fr'));
+  for (const id of subServices('hosting')) {
+    await expect(page.getByRole('main').getByRole('link', { name: fr.services[id].card.link })).toHaveAttribute('href', href(id, 'fr'));
+  }
+  await page.goto(href('tma', 'fr'));
+  await expect(page.getByRole('main').getByRole('link', { name: fr.services.hosting.name })).toHaveAttribute('href', href('hosting', 'fr'));
 });
 
 test('marks the current page in the menu', async ({ page }) => {
   await page.goto(href('tma', 'fr'));
   // By id: on mobile the menu is folded, so it has no accessible role to look up.
   const nav = page.locator('#main-nav');
-  await expect(nav.locator('ul a[aria-current="page"] .submenu-title')).toHaveText(fr.services.tma.card.title);
+  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.services.tma.card.title);
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);
