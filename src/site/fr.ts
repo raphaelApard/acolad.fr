@@ -21,6 +21,7 @@ export const fr: SiteContent = {
   nav: {
     services: 'Services',
     sectors: 'Métiers',
+    sectorsAll: 'Tous les métiers',
     guides: 'Guides',
     security: 'Sécurité et données',
     work: 'Réalisations',
@@ -1735,7 +1736,7 @@ export const fr: SiteContent = {
     meta: {
       title: "Métiers : l'IA et le sur mesure par secteur d'activité",
       description:
-        "Ce que l'IA, l'automatisation et les outils sur mesure changent concrètement pour les cabinets comptables, les ateliers de découpe et d'autres métiers.",
+        "Ce que l'IA et les outils sur mesure changent pour les cabinets d'avocats et comptables, la formation, l'immobilier, le BTP, l'industrie et les collectivités.",
     },
     eyebrow: 'Métiers',
     h1: "L'IA et le sur mesure, appliqués à votre métier.",
@@ -1935,6 +1936,593 @@ export const fr: SiteContent = {
             question: 'Peut-on commencer petit ?',
             answer:
               'Oui, par le calcul des devis ou le tri des demandes, puis le suivi des commandes. Chaque lot est utilisable seul.',
+          },
+        ],
+      },
+      lawyers: {
+        name: 'Avocats et notaires',
+        summary: "Synthèse de pièces, recherche dans les dossiers et projets d'actes à partir de vos modèles, sous secret professionnel.",
+        link: "Voir les cas d'usage",
+        meta: {
+          title: "IA pour cabinets d'avocats et études notariales",
+          description:
+            "Synthèse de pièces, recherche dans les dossiers, projets d'actes à partir de vos modèles : l'IA pour avocats et notaires, sous secret professionnel.",
+        },
+        h1: 'Moins de temps sur les pièces, plus de temps sur le conseil.',
+        lead: "Dossiers de centaines de pages, recherches dans les anciens actes, premiers jets repartant des mêmes modèles : une partie du travail d'un cabinet ou d'une étude est de la lecture et de la mise en forme. Acolad Développement met l'IA au service de ce travail, avec des garde-fous adaptés au secret professionnel. La relecture et la décision restent les vôtres.",
+        cta: 'Parler de votre cabinet',
+        pains: {
+          title: 'Ce qui prend du temps dans un cabinet ou une étude',
+          items: [
+            {
+              title: 'La lecture des pièces',
+              text: 'Conclusions, contrats, échanges et pièces adverses à lire, résumer et classer avant de pouvoir travailler.',
+            },
+            {
+              title: 'La recherche dans les dossiers',
+              text: "Retrouver une clause, un précédent ou un acte similaire dans des années d'archives.",
+            },
+            {
+              title: 'Les premiers jets',
+              text: 'Actes, courriers et conclusions qui repartent toujours des mêmes modèles, à adapter au dossier.',
+            },
+            {
+              title: 'Les demandes des clients',
+              text: "Rendez-vous, pièces à fournir, état d'avancement : des échanges qui interrompent le travail de fond.",
+            },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Synthèse de pièces',
+              text: 'Un dossier résumé en quelques pages, avec la chronologie des faits et un renvoi vers chaque pièce citée.',
+              service: 'ai',
+            },
+            {
+              title: 'Recherche dans vos dossiers',
+              text: "« Retrouve les baux commerciaux avec une clause d'indexation plafonnée » : un assistant qui cherche dans vos archives et cite ses sources.",
+              service: 'docAssistant',
+            },
+            {
+              title: "Projets d'actes à partir de vos modèles",
+              text: 'Les informations du dossier reportées dans vos modèles, pour un premier jet à relire et à compléter.',
+              service: 'ai',
+            },
+            {
+              title: 'Espace client sécurisé',
+              text: "Pièces déposées par le client, état d'avancement du dossier et documents à signer, sans pièces jointes par e-mail.",
+              service: 'portals',
+            },
+            {
+              title: 'Données hébergées en France',
+              text: 'Serveurs en France, sauvegardes hors site et accès journalisés pour les outils qui manipulent vos dossiers.',
+              service: 'hosting',
+            },
+            {
+              title: 'Un site tenu à jour sans webmaster',
+              text: "Actualités juridiques et pages d'expertise publiées en le demandant à l'assistant, relues avant la mise en ligne.",
+              service: 'mcpAdmin',
+            },
+          ],
+        },
+        trust: {
+          title: 'Le secret professionnel avant tout',
+          text: "Le fournisseur d'IA est choisi avec un contrat qui exclut l'entraînement sur vos données, l'hébergement en Europe est retenu quand il le faut, et chaque accès est journalisé. L'IA prépare, le professionnel relit et signe. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: "L'IA peut-elle rédiger un acte à ma place ?",
+            answer:
+              'Elle prépare un premier jet à partir de vos modèles et des éléments du dossier. La rédaction finale, la vérification et la responsabilité restent celles du professionnel.',
+          },
+          {
+            question: 'Est-ce compatible avec le secret professionnel ?',
+            answer:
+              'Oui, si les outils sont choisis en conséquence : contrat sans entraînement sur les données, hébergement adapté, accès limités et journalisés. Ces choix sont faits avant le prototype.',
+          },
+          {
+            question: 'Faut-il changer de logiciel métier ?',
+            answer:
+              'Non. Les outils se branchent sur votre logiciel de gestion quand il le permet, ou travaillent à côté, sur les documents et la messagerie.',
+          },
+          {
+            question: "L'IA peut-elle se tromper dans une synthèse ?",
+            answer:
+              "Oui, c'est pourquoi chaque affirmation renvoie à la pièce d'où elle vient : la vérification se fait en un clic, et la synthèse reste un outil de travail, pas un avis.",
+          },
+        ],
+      },
+      consulting: {
+        name: 'Cabinets de conseil',
+        summary: 'Site en plusieurs langues, publications traduites, base de connaissances, extranet et outils de mission.',
+        link: "Voir les cas d'usage",
+        meta: {
+          title: 'IA et outils sur mesure pour cabinets de conseil',
+          description:
+            "Site multilingue, publications traduites par l'IA, base de connaissances interrogeable, extranet clients et tableaux de bord de mission.",
+        },
+        h1: 'Votre expertise dans toutes les langues, vos livrables enfin retrouvés.',
+        lead: 'Un site à tenir à jour en plusieurs langues, des études à traduire, des années de livrables que personne ne retrouve, des clients à qui transmettre documents et indicateurs : Acolad Développement accompagne les cabinets de conseil, comme Syndex pour son site Drupal en six langues.',
+        cta: 'Parler de votre cabinet',
+        pains: {
+          title: 'Ce qui prend du temps dans un cabinet de conseil',
+          items: [
+            { title: 'Le multilingue', text: 'Un site et des publications à proposer dans plusieurs langues, et à garder alignés.' },
+            {
+              title: 'La capitalisation',
+              text: 'Des années de missions et de livrables, difficiles à retrouver au moment de préparer une proposition.',
+            },
+            {
+              title: 'Les échanges avec les clients',
+              text: 'Documents, versions et livrables envoyés par e-mail, sans endroit de référence.',
+            },
+            { title: 'Les indicateurs de mission', text: 'Des tableaux reconstruits à la main pour chaque comité de pilotage.' },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Site multilingue',
+              text: "Le site et les actualités traduits par l'IA avec votre vocabulaire, relus et tenus à jour à chaque modification.",
+              service: 'translation',
+            },
+            {
+              title: 'Base de connaissances interrogeable',
+              text: '« Quelles missions ont porté sur ce sujet depuis 2020 ? » : un assistant qui cherche dans vos livrables et cite ses sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Extranet clients',
+              text: 'Livrables, documents de travail et comptes rendus partagés avec chaque client dans un espace sécurisé.',
+              service: 'portals',
+            },
+            {
+              title: 'Tableaux de bord de mission',
+              text: 'Les indicateurs de la mission calculés à partir des données du client et présentés à chaque comité.',
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Outils de diagnostic sur mesure',
+              text: "Questionnaires, calculateurs et grilles d'analyse développés pour votre méthode, utilisés en mission ou par vos clients.",
+              service: 'apps',
+            },
+            {
+              title: 'Publications traduites',
+              text: 'Études, notes et rapports traduits dans les langues de vos clients, avec votre glossaire.',
+              service: 'translation',
+            },
+          ],
+        },
+        references: {
+          title: 'Une référence multilingue',
+          items: [
+            {
+              project: 'syndex',
+              meta: 'via Fabernovel · Drupal 8 · six langues',
+              text: "Site Drupal 8 en six langues d'un cabinet au service des représentants des salariés.",
+            },
+          ],
+        },
+        trust: {
+          title: 'La confidentialité des missions',
+          text: "Les documents de vos clients ne servent pas à entraîner les modèles, chacun n'accède qu'aux missions qui le concernent, et chaque accès est journalisé. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: 'La traduction par IA suffit-elle pour des publications ?',
+            answer:
+              'Pour les contenus courants, oui, avec un glossaire. Les études et les rapports qui engagent le cabinet restent relus par un traducteur ou un consultant de la langue.',
+          },
+          {
+            question: 'Peut-on retrouver des livrables anciens ?',
+            answer:
+              "Oui, s'ils sont accessibles : documents partagés, GED ou archives. L'assistant les indexe et respecte les droits d'accès de chacun.",
+          },
+          {
+            question: 'Faut-il refaire le site ?',
+            answer:
+              "Pas forcément. La traduction et l'administration via MCP se branchent sur le site actuel ; si une [migration](page:migration) s'impose, le site garde ses contenus, son design et ses adresses.",
+          },
+          {
+            question: 'Par où commencer ?',
+            answer: "Par le multilingue ou la base de connaissances, selon ce qui coûte le plus de temps aujourd'hui.",
+          },
+        ],
+      },
+      training: {
+        name: 'Organismes de formation',
+        summary: 'Inscriptions, conventions, attestations et preuves Qualiopi gérées dans un outil à vos règles.',
+        link: "Voir les cas d'usage",
+        meta: {
+          title: 'Outil sur mesure et IA pour organisme de formation',
+          description:
+            "Inscriptions, conventions, convocations, attestations et indicateurs Qualiopi : un outil sur mesure et l'IA pour alléger l'administratif des formations.",
+        },
+        h1: "Moins d'administratif par session, des preuves Qualiopi prêtes pour l'audit.",
+        lead: "Conventions, convocations, feuilles d'émargement, attestations, questionnaires de satisfaction : chaque session produit les mêmes documents, et chaque audit Qualiopi demande d'en apporter la preuve. Acolad Développement développe l'outil qui les génère à partir de vos données, et branche l'IA là où elle fait gagner du temps.",
+        cta: 'Parler de votre organisme',
+        pains: {
+          title: 'Ce qui prend du temps dans un organisme de formation',
+          items: [
+            {
+              title: 'Les documents de chaque session',
+              text: 'Conventions, convocations, émargements et attestations à préparer, envoyer et archiver, stagiaire par stagiaire.',
+            },
+            {
+              title: 'Les preuves Qualiopi',
+              text: 'Des éléments à rassembler pour chaque indicateur du référentiel, souvent dispersés dans plusieurs outils.',
+            },
+            {
+              title: 'Les questionnaires',
+              text: 'Évaluations à chaud et à froid à envoyer, relancer et analyser pour améliorer les formations.',
+            },
+            {
+              title: "Les outils facturés à l'usage",
+              text: 'Un logiciel de gestion facturé par stagiaire ou par session, dont une partie seulement sert.',
+            },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Inscriptions et espace stagiaire',
+              text: 'Inscription en ligne, documents à fournir, convocations et supports dans un espace dédié à chaque stagiaire.',
+              service: 'portals',
+            },
+            {
+              title: 'Documents générés automatiquement',
+              text: 'Conventions, convocations, attestations et certificats produits à partir de la session, prêts à signer et à envoyer.',
+              service: 'apps',
+            },
+            {
+              title: 'Tableau de bord Qualiopi',
+              text: "Chaque indicateur relié aux preuves déjà produites par l'outil, pour préparer un audit sans tout rechercher.",
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Questionnaires analysés',
+              text: "Réponses libres des stagiaires lues et classées par l'IA, avec une synthèse des points à améliorer par formation.",
+              service: 'ai',
+            },
+            {
+              title: 'Assistant sur vos supports',
+              text: 'Stagiaires ou formateurs interrogent vos supports de cours et vos procédures, avec les sources citées.',
+              service: 'docAssistant',
+            },
+            {
+              title: "Un outil à la place d'un abonnement",
+              text: "Un logiciel de gestion facturé à l'usage, remplacé par un outil limité à votre façon de travailler.",
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Les données des stagiaires protégées',
+          text: "Hébergement en France, droits d'accès par profil, et données personnelles écartées de l'IA quand elles ne sont pas nécessaires. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: "L'outil garantit-il la certification Qualiopi ?",
+            answer:
+              "Non : la certification dépend de vos pratiques et de l'audit. L'outil aide à produire et à retrouver les preuves attendues pour chaque indicateur.",
+          },
+          {
+            question: 'Peut-on reprendre les données actuelles ?',
+            answer:
+              'Oui : stagiaires, sessions, formateurs et historiques sont repris depuis votre outil ou vos tableurs, et vérifiés avant la bascule.',
+          },
+          {
+            question: 'Et la signature électronique ?',
+            answer:
+              "Elle s'intègre par un service spécialisé : conventions et émargements signés en ligne, rattachés à la session.",
+          },
+          {
+            question: 'Par où commencer ?',
+            answer:
+              "Par les documents de session, souvent le plus gros gain de temps. Le tableau de bord Qualiopi s'appuie ensuite sur ce qu'ils produisent.",
+          },
+        ],
+      },
+      realEstate: {
+        name: 'Immobilier et gestion locative',
+        summary: 'Annonces rédigées et traduites, demandes triées, espace propriétaires et réponses aux locataires.',
+        link: "Voir les cas d'usage",
+        meta: {
+          title: 'IA et outils sur mesure pour agences immobilières',
+          description:
+            "Annonces rédigées et traduites par l'IA, demandes triées, site mis à jour en une demande, espace propriétaires : pour agences et gestionnaires.",
+        },
+        h1: 'Des annonces prêtes en quelques minutes, des demandes triées avant de les lire.',
+        lead: "Annonces à rédiger pour chaque bien, à traduire pour la clientèle étrangère, dizaines de demandes à qualifier, questions des locataires sur le bail : une agence ou un gestionnaire passe beaucoup de temps à écrire et à répondre. Acolad Développement branche l'IA sur ces tâches et développe les outils qui manquent.",
+        cta: 'Parler de votre agence',
+        pains: {
+          title: 'Ce qui prend du temps dans une agence',
+          items: [
+            { title: 'Les annonces', text: 'Descriptions à rédiger pour chaque bien, puis à adapter pour chaque portail et chaque langue.' },
+            {
+              title: 'Les demandes entrantes',
+              text: 'Contacts des portails, e-mails et appels à qualifier : budget, secteur, délai, financement.',
+            },
+            {
+              title: 'Les questions des locataires',
+              text: "Charges, préavis, travaux, assurance : des réponses qui sont dans le bail ou le règlement, mais qu'il faut retrouver.",
+            },
+            {
+              title: 'Le compte rendu aux propriétaires',
+              text: 'Loyers, travaux, relances et documents à transmettre régulièrement à chaque propriétaire.',
+            },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Annonces rédigées',
+              text: 'À partir de la fiche du bien et de vos notes de visite, une annonce dans votre style, à relire avant publication.',
+              service: 'ai',
+            },
+            {
+              title: 'Annonces traduites',
+              text: 'Les annonces et les pages du site traduites pour la clientèle étrangère, tenues à jour à chaque modification.',
+              service: 'translation',
+            },
+            {
+              title: 'Demandes qualifiées',
+              text: "Chaque demande lue par l'IA : budget, secteur, critères et délai extraits, réponse préparée, contact transmis au bon négociateur.",
+              service: 'ai',
+            },
+            {
+              title: "Site d'agence mis à jour en une demande",
+              text: "Nouveaux biens, biens vendus, actualités : publiés en le demandant à l'assistant, relus avant la mise en ligne.",
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Espace propriétaires',
+              text: 'Comptes rendus de gestion, quittances, travaux et documents dans un espace en ligne, sans envois un par un.',
+              service: 'portals',
+            },
+            {
+              title: 'Réponses aux locataires',
+              text: 'Un assistant qui répond à partir du bail, du règlement de copropriété et de vos procédures, en citant ses sources.',
+              service: 'docAssistant',
+            },
+          ],
+        },
+        trust: {
+          title: 'Les données de vos clients protégées',
+          text: "Hébergement en France, accès limités, et données personnelles écartées de l'IA quand elles ne sont pas nécessaires. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: 'Les annonces générées sont-elles conformes ?',
+            answer:
+              "Les mentions obligatoires (diagnostics, honoraires, prix) viennent de la fiche du bien, pas de l'IA. L'annonce est relue avant publication.",
+          },
+          {
+            question: 'Faut-il changer de logiciel de transaction ?',
+            answer:
+              'Non. Les outils se branchent sur votre logiciel quand il a une API ou un export ; sinon, ils travaillent à côté, sur la messagerie et les documents.',
+          },
+          {
+            question: 'Quelles langues pour les annonces ?',
+            answer:
+              'Toutes les grandes langues. La traduction reprend votre vocabulaire et reste relue pour les annonces mises en avant.',
+          },
+          {
+            question: 'Par où commencer ?',
+            answer:
+              'Par la rédaction des annonces ou le tri des demandes : deux tâches quotidiennes où le gain se mesure dès la première semaine.',
+          },
+        ],
+      },
+      construction: {
+        name: 'Artisans et entreprises du BTP',
+        summary: 'Devis préparés à partir de photos et de métrés, comptes rendus de chantier dictés, suivi des chantiers.',
+        link: "Voir les cas d'usage",
+        meta: {
+          title: 'IA et outils sur mesure pour artisans du BTP',
+          description:
+            "Devis préparés à partir de photos et de métrés, comptes rendus de chantier dictés, suivi des chantiers et espace client : l'IA et le sur mesure pour le BTP.",
+        },
+        h1: 'Moins de soirées sur les devis, des comptes rendus faits sur le chantier.',
+        lead: "Devis à chiffrer le soir, comptes rendus à rédiger après la journée, photos à classer, clients à tenir informés : l'administratif d'une entreprise du bâtiment se fait souvent après le travail. Acolad Développement branche l'IA sur ces tâches et développe l'outil adapté à vos chantiers.",
+        cta: 'Parler de votre entreprise',
+        pains: {
+          title: 'Ce qui prend du temps dans une entreprise du bâtiment',
+          items: [
+            { title: 'Les devis', text: 'Métrés, quantités et prix à reprendre pour chaque devis, souvent le soir ou le week-end.' },
+            {
+              title: 'Les comptes rendus',
+              text: 'Réunions de chantier, réserves et décisions à rédiger et à diffuser après coup.',
+            },
+            {
+              title: 'Le suivi des chantiers',
+              text: 'Planning, équipes, commandes de matériaux et photos dispersés entre téléphones, carnets et tableurs.',
+            },
+            {
+              title: 'Les clients',
+              text: 'Des appels pour savoir où en est le chantier, des documents à renvoyer plusieurs fois.',
+            },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Devis préparés à partir de photos',
+              text: 'Photos, notes vocales et métrés transformés en brouillon de devis à partir de votre bibliothèque de prix, à vérifier avant envoi.',
+              service: 'ai',
+            },
+            {
+              title: 'Comptes rendus dictés',
+              text: 'Un message vocal sur le chantier devient un compte rendu structuré, avec les réserves et les actions, envoyé aux bonnes personnes.',
+              service: 'ai',
+            },
+            {
+              title: 'Suivi de chantier',
+              text: 'Planning, équipes, commandes, photos et réserves dans un même outil, utilisable sur téléphone.',
+              service: 'apps',
+            },
+            {
+              title: 'Espace client',
+              text: 'Avancement, photos, documents et factures du chantier dans un espace en ligne pour chaque client.',
+              service: 'portals',
+            },
+            {
+              title: 'Bibliothèque de prix modifiée sans développeur',
+              text: 'Nouveaux tarifs fournisseurs, nouveaux ouvrages : demandés en langage naturel, testés en préproduction, en ligne quand vous validez.',
+              service: 'aiChanges',
+            },
+            {
+              title: "Un outil à la place d'un abonnement",
+              text: 'Un logiciel de devis et de facturation facturé par utilisateur, remplacé par un outil limité à votre métier.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Vos prix et vos chantiers restent chez vous',
+          text: "L'outil est hébergé en France, le code vous appartient, et les prix d'un devis viennent de votre bibliothèque, pas d'une estimation de l'IA. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: "L'IA peut-elle chiffrer un chantier sur photo ?",
+            answer:
+              'Elle aide à préparer le devis : repérer les ouvrages, reprendre vos notes et vos métrés. Les quantités se vérifient sur place et les prix viennent de votre bibliothèque ; le devis est toujours relu avant envoi.',
+          },
+          {
+            question: 'Mes équipes devront-elles apprendre un nouvel outil ?',
+            answer:
+              'Le moins possible : un message vocal ou une photo suffit pour la plupart des usages, et les écrans sont limités à ce qui sert sur le chantier.',
+          },
+          {
+            question: 'Faut-il une connexion sur le chantier ?',
+            answer:
+              "L'outil fonctionne sur téléphone ; les saisies faites hors connexion peuvent partir au retour du réseau, si c'est prévu dès le cadrage.",
+          },
+          {
+            question: 'Peut-on commencer petit ?',
+            answer:
+              'Oui, par les comptes rendus dictés ou les devis, puis le suivi de chantier. Chaque lot est utilisable seul.',
+          },
+        ],
+      },
+      publicSector: {
+        name: 'Collectivités et établissements publics',
+        summary: 'Sites Drupal migrés et maintenus, accessibilité RGAA, multilingue, publication simplifiée pour les services.',
+        link: "Voir les cas d'usage",
+        meta: {
+          title: 'Sites web pour collectivités et établissements publics',
+          description:
+            'Migration et maintenance de sites Drupal, accessibilité RGAA, sites multilingues et hébergement en France pour collectivités et établissements publics.',
+        },
+        h1: 'Des sites publics accessibles, à jour, et simples à faire vivre.',
+        lead: "Un site Drupal en fin de vie, une conformité RGAA à atteindre, des contenus à proposer en plusieurs langues, des services qui veulent publier sans passer par le webmaster : Acolad Développement accompagne les acteurs publics depuis 2014, en direct ou pour le compte d'agences, notamment sur les sites de la ville d'Issy-les-Moulineaux, de l'université Paris-Saclay et du CNRS.",
+        cta: 'Parler de votre site',
+        pains: {
+          title: 'Ce qui pèse sur un site public',
+          items: [
+            {
+              title: 'La fin de vie de Drupal',
+              text: 'Une version qui ne reçoit plus de correctifs de sécurité, et une migration à planifier avec un budget contraint.',
+            },
+            {
+              title: "L'accessibilité",
+              text: "Une obligation légale de conformité au RGAA, une déclaration d'accessibilité à publier et des contenus à corriger.",
+            },
+            {
+              title: 'Le multilingue',
+              text: 'Des pages à proposer en plusieurs langues pour les publics étrangers, et à tenir à jour.',
+            },
+            {
+              title: 'La publication',
+              text: "Des services qui dépendent d'un webmaster pour chaque actualité ou chaque mise à jour.",
+            },
+          ],
+        },
+        useCases: {
+          title: "Ce que l'IA et le sur mesure peuvent prendre en charge",
+          items: [
+            {
+              title: 'Migration Drupal',
+              text: 'Drupal 7 à 10 migré vers Drupal 11 ou vers des outils plus légers, contenus et adresses repris, par un développeur certifié Acquia.',
+              service: 'drupal',
+            },
+            {
+              title: 'Mise en conformité RGAA',
+              text: 'Audit, corrections du thème et des gabarits, puis maintenance pour que les nouvelles pages restent conformes.',
+              service: 'tma',
+            },
+            {
+              title: 'Site multilingue',
+              text: "Pages, actualités et démarches traduites par l'IA avec votre vocabulaire, relues, et retraduites à chaque modification.",
+              service: 'translation',
+            },
+            {
+              title: 'Publication par les services',
+              text: "Les agents publient une actualité ou mettent à jour une page en le demandant à l'assistant, avec relecture avant la mise en ligne.",
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Portails usagers',
+              text: 'Démarches, dépôts de dossiers et suivi des demandes dans un espace en ligne accessible.',
+              service: 'portals',
+            },
+            {
+              title: 'Hébergement en France',
+              text: 'Serveurs en France, sauvegardes hors site, supervision et mises à jour de sécurité.',
+              service: 'hosting',
+            },
+          ],
+        },
+        references: {
+          title: 'Des sites publics en production',
+          items: [
+            {
+              project: 'issy',
+              meta: 'via OWS · Drupal, TypeScript, RGAA',
+              text: "Pilotage technique et développement du site de la ville, selon les critères d'accessibilité RGAA.",
+            },
+            {
+              project: 'parisSaclay',
+              meta: 'Drupal · bilingue',
+              text: "Site institutionnel bilingue de l'université : actualités, formation, recherche et vie de campus.",
+            },
+            {
+              project: 'cnrs',
+              meta: '2020 – 2021 · via OWS · Drupal',
+              text: 'Pilotage technique et développement de la plateforme photo et vidéo du CNRS.',
+            },
+          ],
+        },
+        trust: {
+          title: 'Des données publiques hébergées en France',
+          text: "Hébergement en France, accès journalisés, contrat de sous-traitance conforme au RGPD, et IA utilisée seulement là où elle est encadrée. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        faq: [
+          {
+            question: 'Faut-il rester sur Drupal ?',
+            answer:
+              'Pas forcément. La [migration Drupal](page:drupal) compare la montée vers Drupal 11 et le passage à des outils plus légers, avec leur coût sur plusieurs années.',
+          },
+          {
+            question: "Le RGAA s'applique-t-il à tous les sites publics ?",
+            answer:
+              "Les services publics et les collectivités y sont soumis, comme certaines entreprises. L'audit indique le taux de conformité actuel et les corrections prioritaires.",
+          },
+          {
+            question: "L'IA est-elle compatible avec un service public ?",
+            answer:
+              "Oui, si elle est encadrée : données personnelles écartées, hébergement adapté, relecture humaine avant publication, et information des usagers quand ils échangent avec une IA.",
+          },
+          {
+            question: 'Pouvez-vous travailler avec une agence ?',
+            answer:
+              "Oui, c'est le cas de plusieurs références : Acolad Développement intervient en direct ou pour le compte d'agences partenaires.",
           },
         ],
       },

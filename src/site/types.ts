@@ -140,6 +140,8 @@ export interface Sector {
   pains: { title: string; items: TitledText[] };
   /** The services each use case leads to must be in `sectorServices` (routes.ts). */
   useCases: { title: string; items: UseCase[] };
+  /** Projects already delivered for this trade, when there are some. */
+  references?: { title: string; items: ProjectCard[] };
   /** `text` is a rich string. */
   trust: { title: string; text: string };
   faq: Question[];
@@ -194,7 +196,7 @@ export interface SiteContent {
   /** Menu labels of the pages that are not services. */
   /** `services` labels the button that opens the list of services. */
   /** `sectors`, `guides` and `security` also name those pages in breadcrumbs and in the footer. */
-  nav: Record<'services' | 'sectors' | 'guides' | 'security' | 'work' | 'about' | 'contact', string>;
+  nav: Record<'services' | 'sectors' | 'sectorsAll' | 'guides' | 'security' | 'work' | 'about' | 'contact', string>;
   projects: Record<ProjectId, { name: string; alt: string }>;
   cta: { title: string; text: string; button: string };
   footer: {

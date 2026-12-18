@@ -21,6 +21,7 @@ export const en: SiteContent = {
   nav: {
     services: 'Services',
     sectors: 'Industries',
+    sectorsAll: 'All industries',
     guides: 'Guides',
     security: 'Security and data',
     work: 'Work',
@@ -1698,7 +1699,7 @@ export const en: SiteContent = {
     meta: {
       title: 'Industries: AI and bespoke tools by line of business',
       description:
-        'What AI, automation and bespoke tools change in practice for accounting firms, cutting workshops and other trades.',
+        'What AI and bespoke tools change for law, accounting and consulting firms, training providers, estate agencies, builders, workshops and public bodies.',
     },
     eyebrow: 'Industries',
     h1: 'AI and bespoke tools, applied to your trade.',
@@ -1897,6 +1898,593 @@ export const en: SiteContent = {
           {
             question: 'Is it possible to start small?',
             answer: 'Yes, with quote calculation or request sorting, then order tracking. Each stage can be used on its own.',
+          },
+        ],
+      },
+      lawyers: {
+        name: 'Law firms and notaries',
+        summary: 'Case files summarised, records searched and drafts built from your templates, under professional secrecy.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI for law firms and notary offices',
+          description:
+            'Case files summarised, records searched, drafts built from your templates: AI for lawyers and notaries, under professional secrecy.',
+        },
+        h1: 'Less time on the documents, more time on advice.',
+        lead: 'Case files hundreds of pages long, searches through old deeds, first drafts that start from the same templates: part of the work of a firm or a notary office is reading and formatting. Acolad Développement puts AI to work on it, with safeguards suited to professional secrecy. Review and decisions stay yours.',
+        cta: 'Talk about your firm',
+        pains: {
+          title: 'What takes time in a firm or a notary office',
+          items: [
+            {
+              title: 'Reading the documents',
+              text: "Submissions, contracts, correspondence and the other side's exhibits to read, summarise and file before the real work starts.",
+            },
+            {
+              title: 'Searching the records',
+              text: 'Finding a clause, a precedent or a similar deed in years of archives.',
+            },
+            {
+              title: 'First drafts',
+              text: 'Deeds, letters and submissions that always start from the same templates, adapted to the case.',
+            },
+            {
+              title: 'Client requests',
+              text: 'Appointments, documents to provide, progress updates: exchanges that interrupt substantive work.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Case file summaries',
+              text: 'A case file summarised in a few pages, with the timeline of events and a reference to every document cited.',
+              service: 'ai',
+            },
+            {
+              title: 'Search across your records',
+              text: '"Find the commercial leases with a capped indexation clause": an assistant that searches your archives and cites its sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Drafts from your templates',
+              text: 'Information from the file carried into your templates, for a first draft to review and complete.',
+              service: 'ai',
+            },
+            {
+              title: 'Secure client area',
+              text: 'Documents uploaded by the client, case progress and papers to sign, with no attachments by e-mail.',
+              service: 'portals',
+            },
+            {
+              title: 'Data hosted in France',
+              text: 'Servers in France, off-site backups and logged access for the tools that handle your files.',
+              service: 'hosting',
+            },
+            {
+              title: 'A website kept current without a webmaster',
+              text: 'Legal news and expertise pages published by asking the assistant, reviewed before going live.',
+              service: 'mcpAdmin',
+            },
+          ],
+        },
+        trust: {
+          title: 'Professional secrecy first',
+          text: 'The AI provider is chosen with a contract that rules out training on your data, European hosting is used when needed, and every access is logged. AI prepares; the professional reviews and signs. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Can AI draft a deed for me?',
+            answer:
+              'It prepares a first draft from your templates and the case file. The final wording, the checks and the responsibility stay with the professional.',
+          },
+          {
+            question: 'Is it compatible with professional secrecy?',
+            answer:
+              'Yes, if the tools are chosen accordingly: a contract with no training on the data, suitable hosting, limited and logged access. These choices are made before the prototype.',
+          },
+          {
+            question: 'Do I need to change my practice software?',
+            answer:
+              'No. The tools plug into your practice management software when it allows it, or work alongside it, on documents and e-mail.',
+          },
+          {
+            question: 'Can AI get a summary wrong?',
+            answer:
+              'Yes, which is why every statement points to the document it comes from: checking takes one click, and the summary remains a working tool, not an opinion.',
+          },
+        ],
+      },
+      consulting: {
+        name: 'Consulting firms',
+        summary: 'A website in several languages, translated publications, a knowledge base, an extranet and engagement tools.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for consulting firms',
+          description:
+            'Multilingual website, publications translated by AI, a searchable knowledge base, a client extranet and engagement dashboards.',
+        },
+        h1: 'Your expertise in every language, your deliverables found again.',
+        lead: 'A website to keep current in several languages, studies to translate, years of deliverables nobody can find, clients to share documents and figures with: Acolad Développement works with consulting firms, as with Syndex for its Drupal website in six languages.',
+        cta: 'Talk about your firm',
+        pains: {
+          title: 'What takes time in a consulting firm',
+          items: [
+            { title: 'Multiple languages', text: 'A website and publications to offer in several languages, and to keep aligned.' },
+            {
+              title: 'Knowledge capture',
+              text: 'Years of engagements and deliverables, hard to find when preparing a proposal.',
+            },
+            {
+              title: 'Exchanges with clients',
+              text: 'Documents, versions and deliverables sent by e-mail, with no single place of reference.',
+            },
+            { title: 'Engagement figures', text: 'Tables rebuilt by hand for every steering committee.' },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Multilingual website',
+              text: 'The website and news translated by AI with your vocabulary, reviewed and kept current with every change.',
+              service: 'translation',
+            },
+            {
+              title: 'Searchable knowledge base',
+              text: '"Which engagements covered this topic since 2020?": an assistant that searches your deliverables and cites its sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Client extranet',
+              text: 'Deliverables, working documents and minutes shared with each client in a secure area.',
+              service: 'portals',
+            },
+            {
+              title: 'Engagement dashboards',
+              text: "The engagement's figures computed from the client's data and presented at every committee.",
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Bespoke diagnostic tools',
+              text: 'Questionnaires, calculators and analysis grids built for your method, used on engagements or by your clients.',
+              service: 'apps',
+            },
+            {
+              title: 'Translated publications',
+              text: "Studies, notes and reports translated into your clients' languages, with your glossary.",
+              service: 'translation',
+            },
+          ],
+        },
+        references: {
+          title: 'A multilingual reference',
+          items: [
+            {
+              project: 'syndex',
+              meta: 'via Fabernovel · Drupal 8 · six languages',
+              text: 'Drupal 8 website in six languages for a firm serving employee representatives.',
+            },
+          ],
+        },
+        trust: {
+          title: 'Confidential engagements',
+          text: "Your clients' documents are not used to train models, everyone only sees the engagements they work on, and every access is logged. The details are on the [security and data](page:security) page.",
+        },
+        faq: [
+          {
+            question: 'Is AI translation enough for publications?',
+            answer:
+              'For everyday content, yes, with a glossary. Studies and reports that commit the firm are still reviewed by a translator or a consultant who speaks the language.',
+          },
+          {
+            question: 'Can old deliverables be found?',
+            answer:
+              "Yes, if they are reachable: shared drives, a document management system or archives. The assistant indexes them and respects everyone's access rights.",
+          },
+          {
+            question: 'Does the website need rebuilding?',
+            answer:
+              'Not necessarily. Translation and MCP administration plug into the current website; if a [migration](page:migration) is needed, the website keeps its content, design and addresses.',
+          },
+          {
+            question: 'Where to start?',
+            answer: 'With the languages or the knowledge base, depending on which costs the most time today.',
+          },
+        ],
+      },
+      training: {
+        name: 'Training providers',
+        summary: 'Enrolments, agreements, certificates and Qualiopi evidence handled in a tool built around your rules.',
+        link: 'See the use cases',
+        meta: {
+          title: 'Bespoke tool and AI for training providers',
+          description:
+            'Enrolments, agreements, notices, certificates and Qualiopi indicators: a bespoke tool and AI to lighten the paperwork of every course.',
+        },
+        h1: 'Less paperwork per session, Qualiopi evidence ready for the audit.',
+        lead: 'Agreements, notices, attendance sheets, certificates, satisfaction surveys: every session produces the same documents, and every Qualiopi audit asks for proof of them. Acolad Développement builds the tool that generates them from your data, and plugs AI in where it saves time.',
+        cta: 'Talk about your organisation',
+        pains: {
+          title: 'What takes time for a training provider',
+          items: [
+            {
+              title: 'The documents of each session',
+              text: 'Agreements, notices, attendance sheets and certificates to prepare, send and file, trainee by trainee.',
+            },
+            {
+              title: 'Qualiopi evidence',
+              text: 'Proof to gather for every indicator of the framework, often spread across several tools.',
+            },
+            {
+              title: 'Surveys',
+              text: 'Immediate and follow-up evaluations to send, chase and analyse to improve the courses.',
+            },
+            {
+              title: 'Pay-per-use software',
+              text: 'Management software billed per trainee or per session, only part of which is used.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Enrolments and trainee area',
+              text: 'Online enrolment, documents to provide, notices and course material in an area for each trainee.',
+              service: 'portals',
+            },
+            {
+              title: 'Documents generated automatically',
+              text: 'Agreements, notices, certificates and attestations produced from the session, ready to sign and send.',
+              service: 'apps',
+            },
+            {
+              title: 'Qualiopi dashboard',
+              text: 'Each indicator linked to the evidence the tool already produces, to prepare an audit without searching for everything.',
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Surveys analysed',
+              text: "Trainees' free-text answers read and sorted by AI, with a summary of what to improve per course.",
+              service: 'ai',
+            },
+            {
+              title: 'Assistant on your course material',
+              text: 'Trainees or trainers ask questions of your course material and procedures, with the sources cited.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'A tool instead of a subscription',
+              text: 'Management software billed per use, replaced by a tool limited to the way you work.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Trainee data protected',
+          text: 'Hosting in France, access rights by profile, and personal data kept away from AI when it is not needed. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Does the tool guarantee Qualiopi certification?',
+            answer:
+              'No: certification depends on your practices and on the audit. The tool helps produce and find the evidence expected for each indicator.',
+          },
+          {
+            question: 'Can the current data be carried over?',
+            answer:
+              'Yes: trainees, sessions, trainers and history are carried over from your tool or spreadsheets, and checked before the switch.',
+          },
+          {
+            question: 'What about electronic signatures?',
+            answer:
+              'They are added through a dedicated service: agreements and attendance sheets signed online, attached to the session.',
+          },
+          {
+            question: 'Where to start?',
+            answer:
+              'With the session documents, often the biggest time saver. The Qualiopi dashboard then builds on what they produce.',
+          },
+        ],
+      },
+      realEstate: {
+        name: 'Real estate and lettings',
+        summary: 'Listings written and translated, enquiries sorted, an owner area and answers for tenants.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for estate agencies',
+          description:
+            'Listings written and translated by AI, enquiries sorted, a website updated on request, an owner area: for estate and letting agencies.',
+        },
+        h1: 'Listings ready in minutes, enquiries sorted before you read them.',
+        lead: 'Listings to write for every property and to translate for foreign buyers, dozens of enquiries to qualify, tenants asking about the lease: an agency or a property manager spends a lot of time writing and answering. Acolad Développement plugs AI into these tasks and builds the tools that are missing.',
+        cta: 'Talk about your agency',
+        pains: {
+          title: 'What takes time in an agency',
+          items: [
+            { title: 'Listings', text: 'Descriptions to write for every property, then to adapt for each portal and each language.' },
+            {
+              title: 'Incoming enquiries',
+              text: 'Portal contacts, e-mails and calls to qualify: budget, area, timing, financing.',
+            },
+            {
+              title: "Tenants' questions",
+              text: 'Charges, notice, repairs, insurance: the answers are in the lease or the building rules, but they have to be found.',
+            },
+            {
+              title: 'Reporting to owners',
+              text: 'Rents, works, reminders and documents to send regularly to each owner.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Listings written',
+              text: 'From the property sheet and your viewing notes, a listing in your style, to review before publication.',
+              service: 'ai',
+            },
+            {
+              title: 'Listings translated',
+              text: "Listings and the website's pages translated for foreign buyers, kept current with every change.",
+              service: 'translation',
+            },
+            {
+              title: 'Enquiries qualified',
+              text: 'Every enquiry read by AI: budget, area, criteria and timing extracted, a reply prepared, the contact passed to the right agent.',
+              service: 'ai',
+            },
+            {
+              title: 'Agency website updated on request',
+              text: 'New properties, sold properties, news: published by asking the assistant, reviewed before going live.',
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Owner area',
+              text: 'Management reports, rent receipts, works and documents in an online area, without sending them one by one.',
+              service: 'portals',
+            },
+            {
+              title: 'Answers for tenants',
+              text: 'An assistant that answers from the lease, the building rules and your procedures, citing its sources.',
+              service: 'docAssistant',
+            },
+          ],
+        },
+        trust: {
+          title: "Your clients' data protected",
+          text: 'Hosting in France, limited access, and personal data kept away from AI when it is not needed. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Are generated listings compliant?',
+            answer:
+              'Mandatory information (energy ratings, fees, price) comes from the property sheet, not from AI. The listing is reviewed before publication.',
+          },
+          {
+            question: 'Do I need to change my agency software?',
+            answer:
+              'No. The tools plug into your software when it has an API or an export; otherwise they work alongside it, on e-mail and documents.',
+          },
+          {
+            question: 'Which languages for listings?',
+            answer:
+              'All major languages. The translation uses your vocabulary and is reviewed for featured listings.',
+          },
+          {
+            question: 'Where to start?',
+            answer:
+              'With writing listings or sorting enquiries: two daily tasks where the time saved shows in the first week.',
+          },
+        ],
+      },
+      construction: {
+        name: 'Builders and trades',
+        summary: 'Quotes prepared from photos and measurements, dictated site reports, job tracking.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for builders and trades',
+          description:
+            'Quotes prepared from photos and measurements, dictated site reports, job tracking and a client area: AI and bespoke tools for construction.',
+        },
+        h1: 'Fewer evenings on quotes, site reports done on site.',
+        lead: 'Quotes priced in the evening, reports written after the day, photos to file, clients to keep informed: the paperwork of a building business often happens after work. Acolad Développement plugs AI into these tasks and builds the tool suited to your jobs.',
+        cta: 'Talk about your business',
+        pains: {
+          title: 'What takes time in a building business',
+          items: [
+            { title: 'Quotes', text: 'Measurements, quantities and prices to go over for every quote, often in the evening or at weekends.' },
+            {
+              title: 'Site reports',
+              text: 'Site meetings, snags and decisions to write up and send afterwards.',
+            },
+            {
+              title: 'Job tracking',
+              text: 'Schedule, crews, material orders and photos spread across phones, notebooks and spreadsheets.',
+            },
+            {
+              title: 'Clients',
+              text: 'Calls to ask how the job is going, documents to send more than once.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Quotes prepared from photos',
+              text: 'Photos, voice notes and measurements turned into a draft quote from your price list, to check before sending.',
+              service: 'ai',
+            },
+            {
+              title: 'Dictated site reports',
+              text: 'A voice message on site becomes a structured report, with snags and actions, sent to the right people.',
+              service: 'ai',
+            },
+            {
+              title: 'Job tracking',
+              text: 'Schedule, crews, orders, photos and snags in one tool, usable on a phone.',
+              service: 'apps',
+            },
+            {
+              title: 'Client area',
+              text: "The job's progress, photos, documents and invoices in an online area for each client.",
+              service: 'portals',
+            },
+            {
+              title: 'Price list changed without a developer',
+              text: 'New supplier prices, new items: asked for in plain language, tested in staging, live when you approve.',
+              service: 'aiChanges',
+            },
+            {
+              title: 'A tool instead of a subscription',
+              text: 'Quoting and invoicing software billed per user, replaced by a tool limited to your trade.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Your prices and jobs stay yours',
+          text: "The tool is hosted in France, the code belongs to you, and a quote's prices come from your price list, not from an AI estimate. The details are on the [security and data](page:security) page.",
+        },
+        faq: [
+          {
+            question: 'Can AI price a job from a photo?',
+            answer:
+              'It helps prepare the quote: spotting the items, picking up your notes and measurements. Quantities are checked on site and prices come from your price list; the quote is always reviewed before sending.',
+          },
+          {
+            question: 'Will my crews have to learn a new tool?',
+            answer:
+              'As little as possible: a voice message or a photo is enough for most uses, and the screens are limited to what is useful on site.',
+          },
+          {
+            question: 'Is a connection needed on site?',
+            answer:
+              'The tool works on a phone; entries made offline can be sent once the network is back, if this is planned from the start.',
+          },
+          {
+            question: 'Is it possible to start small?',
+            answer:
+              'Yes, with dictated reports or quotes, then job tracking. Each stage is usable on its own.',
+          },
+        ],
+      },
+      publicSector: {
+        name: 'Local authorities and public bodies',
+        summary: 'Drupal websites migrated and maintained, RGAA accessibility, multiple languages, easier publishing for departments.',
+        link: 'See the use cases',
+        meta: {
+          title: 'Websites for local authorities and public bodies',
+          description:
+            'Drupal website migration and maintenance, RGAA accessibility, multilingual websites and hosting in France for local authorities and public bodies.',
+        },
+        h1: 'Public websites that are accessible, up to date and easy to run.',
+        lead: 'A Drupal website at end of life, RGAA compliance to reach, content to offer in several languages, departments that want to publish without going through the webmaster: Acolad Développement has worked with public bodies since 2014, directly or on behalf of agencies, including on the websites of the city of Issy-les-Moulineaux, Université Paris-Saclay and the CNRS.',
+        cta: 'Talk about your website',
+        pains: {
+          title: 'What weighs on a public website',
+          items: [
+            {
+              title: "Drupal's end of life",
+              text: 'A version that no longer gets security fixes, and a migration to plan on a tight budget.',
+            },
+            {
+              title: 'Accessibility',
+              text: 'A legal duty to comply with the RGAA, an accessibility statement to publish and content to fix.',
+            },
+            {
+              title: 'Multiple languages',
+              text: 'Pages to offer in several languages for foreign audiences, and to keep current.',
+            },
+            {
+              title: 'Publishing',
+              text: 'Departments that depend on a webmaster for every news item or update.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Drupal migration',
+              text: 'Drupal 7 to 10 migrated to Drupal 11 or to lighter tools, content and addresses carried over, by an Acquia-certified developer.',
+              service: 'drupal',
+            },
+            {
+              title: 'RGAA compliance',
+              text: 'Audit, fixes to the theme and templates, then maintenance so new pages stay compliant.',
+              service: 'tma',
+            },
+            {
+              title: 'Multilingual website',
+              text: 'Pages, news and procedures translated by AI with your vocabulary, reviewed, and translated again with every change.',
+              service: 'translation',
+            },
+            {
+              title: 'Publishing by departments',
+              text: 'Staff publish a news item or update a page by asking the assistant, with a review before going live.',
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Citizen portals',
+              text: 'Procedures, applications and request tracking in an accessible online area.',
+              service: 'portals',
+            },
+            {
+              title: 'Hosting in France',
+              text: 'Servers in France, off-site backups, monitoring and security updates.',
+              service: 'hosting',
+            },
+          ],
+        },
+        references: {
+          title: 'Public websites in production',
+          items: [
+            {
+              project: 'issy',
+              meta: 'via OWS · Drupal, TypeScript, RGAA',
+              text: "Technical lead and development of the city's website, to RGAA accessibility criteria.",
+            },
+            {
+              project: 'parisSaclay',
+              meta: 'Drupal · bilingual',
+              text: "The university's bilingual institutional website: news, courses, research and campus life.",
+            },
+            {
+              project: 'cnrs',
+              meta: '2020 – 2021 · via OWS · Drupal',
+              text: "Technical lead and development of CNRS's photo and video platform.",
+            },
+          ],
+        },
+        trust: {
+          title: 'Public data hosted in France',
+          text: 'Hosting in France, logged access, a GDPR-compliant processing agreement, and AI used only where it is supervised. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Should the website stay on Drupal?',
+            answer:
+              'Not necessarily. The [Drupal migration](page:drupal) page compares moving up to Drupal 11 with switching to lighter tools, and their cost over several years.',
+          },
+          {
+            question: 'Does the RGAA apply to every public website?',
+            answer:
+              'Public services and local authorities are subject to it, as are some companies. The audit gives the current compliance rate and the priority fixes.',
+          },
+          {
+            question: 'Is AI compatible with a public service?',
+            answer:
+              'Yes, if it is supervised: personal data kept out, suitable hosting, human review before publication, and users told when they are talking to an AI.',
+          },
+          {
+            question: 'Can you work with an agency?',
+            answer:
+              'Yes, as on several references: Acolad Développement works directly or on behalf of partner agencies.',
           },
         ],
       },

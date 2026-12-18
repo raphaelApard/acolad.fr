@@ -60,7 +60,16 @@ export function subServices(id: ServiceId): ServiceId[] {
 }
 
 // Trades with a page of their own: what automation and bespoke tools change for them.
-export const sectorIds = ['accounting', 'cutting'] as const;
+export const sectorIds = [
+  'accounting',
+  'lawyers',
+  'consulting',
+  'training',
+  'realEstate',
+  'construction',
+  'cutting',
+  'publicSector',
+] as const;
 export type SectorId = (typeof sectorIds)[number];
 
 /**
@@ -69,7 +78,13 @@ export type SectorId = (typeof sectorIds)[number];
  */
 export const sectorServices: Record<SectorId, ServiceId[]> = {
   accounting: ['ai', 'docAssistant', 'mcpAdmin', 'portals', 'replacement'],
+  lawyers: ['ai', 'docAssistant', 'portals', 'hosting', 'mcpAdmin'],
+  consulting: ['translation', 'docAssistant', 'portals', 'dataPlatforms', 'apps'],
+  training: ['portals', 'apps', 'dataPlatforms', 'ai', 'docAssistant', 'replacement'],
+  realEstate: ['ai', 'translation', 'mcpAdmin', 'portals', 'docAssistant'],
+  construction: ['ai', 'apps', 'portals', 'aiChanges', 'replacement'],
   cutting: ['apps', 'ai', 'aiChanges', 'replacement', 'translation'],
+  publicSector: ['drupal', 'tma', 'translation', 'mcpAdmin', 'portals', 'hosting'],
 };
 
 // Articles that answer a question asked before buying, each leading to the services it is about.
@@ -128,7 +143,13 @@ const paths: Record<PageId, Record<Lang, string>> = {
   goLive: { fr: 'hebergement/mise-en-production-ia', en: 'hosting/ai-built-app-go-live' },
   sectors: { fr: 'metiers', en: 'industries' },
   accounting: { fr: 'metiers/expert-comptable', en: 'industries/accounting-firms' },
+  lawyers: { fr: 'metiers/avocats-notaires', en: 'industries/law-firms-notaries' },
+  consulting: { fr: 'metiers/cabinet-conseil', en: 'industries/consulting-firms' },
+  training: { fr: 'metiers/organisme-formation', en: 'industries/training-providers' },
+  realEstate: { fr: 'metiers/immobilier', en: 'industries/real-estate' },
+  construction: { fr: 'metiers/artisans-btp', en: 'industries/construction-trades' },
   cutting: { fr: 'metiers/atelier-decoupe', en: 'industries/cutting-workshops' },
+  publicSector: { fr: 'metiers/collectivites', en: 'industries/public-sector' },
   guides: { fr: 'guides', en: 'guides' },
   guideMcp: { fr: 'guides/serveur-mcp', en: 'guides/mcp-server' },
   guideAiCost: { fr: 'guides/cout-ia-pme', en: 'guides/ai-cost-small-business' },

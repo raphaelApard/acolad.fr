@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../Arrow.astro';
 import Faq from '../Faq.astro';
 import LinkCards from '../LinkCards.astro';
+import ProjectCard from '../ProjectCard.astro';
 import { href, pageTitle, sectorServices, type SectorId, type SiteContent } from '../../site';
 import { serviceCard } from '../../site/cards';
 import { sectorGraph } from '../../site/jsonld';
@@ -35,7 +36,7 @@ const sector = site.sectors.items[id];
   <section class="section">
     <div class="container section-stack">
       <h2 class="title">{sector.pains.title}</h2>
-      <div class="grid" style="--grid-gap: 40px 48px">
+      <div class="grid" style="--grid-gap: 40px 48px; --grid-min: 220px">
         {
           sector.pains.items.map((item) => (
             <div class="feature">
@@ -67,6 +68,22 @@ const sector = site.sectors.items[id];
       </div>
     </div>
   </section>
+
+  {
+    sector.references && (
+      <section class="section">
+        <div class="container section-stack">
+          <h2 class="title">{sector.references.title}</h2>
+          <div
+            class:list={['grid', { 'grid--single': sector.references.items.length === 1 }]}
+            style={sector.references.items.length === 3 ? undefined : '--grid-min: 320px; --grid-gap: 32px'}
+          >
+            {sector.references.items.map((card) => <ProjectCard site={site} card={card} wide={sector.references!.items.length < 3} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <LinkCards title={site.sectors.servicesTitle} cards={sectorServices[id].map((service) => serviceCard(site, service))} />
 

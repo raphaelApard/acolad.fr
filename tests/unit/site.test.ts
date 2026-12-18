@@ -138,7 +138,7 @@ describe('site content (src/site)', () => {
   it('lists trades and guides back on the services they lead to', () => {
     for (const id of sectorIds) for (const service of sectorServices[id]) expect(sectorsOf(service)).toContain(id);
     for (const id of guideIds) for (const service of guideServices[id]) expect(guidesOf(service)).toContain(id);
-    expect(sectorsOf('tma')).toEqual([]);
+    expect(sectorsOf('goLive')).toEqual([]);
   });
 
   it('dates every guide with a real day', () => {
