@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../Arrow.astro';
+import Faq from '../Faq.astro';
+import LinkCards from '../LinkCards.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { href, pageTitle, sectorServices, type SectorId, type SiteContent } from '../../site';
+import { serviceCard } from '../../site/cards';
+import { sectorGraph } from '../../site/jsonld';
+import { rich } from '../../site/rich';
+
+interface Props {
+  site: SiteContent;
+  id: SectorId;
+}
+
+const { site, id } = Astro.props;
+const { lang, ui } = site;
+const sector = site.sectors.items[id];
+---
+
+<Base site={site} page={id} title={pageTitle(site, sector.meta)} description={sector.meta.description} jsonLd={sectorGraph(site, id, Astro.site!)}>
+  <section class="section--hero section--bordered service-hero">
+    <div class="container">
+      <div class="copy stack">
+        <p class="eyebrow"><a href={href('sectors', lang)}>{site.nav.sectors}</a> · {sector.name}</p>
+        <h1 class="display">{sector.h1}</h1>
+        <p class="lead">{sector.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={href('contact', lang)}>{sector.cta}<Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-stack">
+      <h2 class="title">{sector.pains.title}</h2>
+      <div class="grid" style="--grid-gap: 40px 48px; --grid-min: 220px">
+        {
+          sector.pains.items.map((item) => (
+            <div class="feature">
+              <h3>{item.title}</h3>
+              <p class="small">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container section-stack">
+      <h2 class="title">{sector.useCases.title}</h2>
+      <div class="grid" style="--grid-min: 320px">
+        {
+          sector.useCases.items.map((item) => (
+            <article class="card" style="gap: 14px">
+              <h3 class="card-title card-title--sm">{item.title}</h3>
+              <p class="small">{item.text}</p>
+              <a class="arrow-link" href={href(item.service, lang)}>
+                {site.services[item.service].card.title}
+                <Arrow />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    sector.references && (
+      <section class="section">
+        <div class="container section-stack">
+          <h2 class="title">{sector.references.title}</h2>
+          <div
+            class:list={['grid', { 'grid--single': sector.references.items.length === 1 }]}
+            style={sector.references.items.length === 3 ? undefined : '--grid-min: 320px; --grid-gap: 32px'}
+          >
+            {sector.references.items.map((card) => <ProjectCard site={site} card={card} wide={sector.references!.items.length < 3} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <LinkCards title={site.sectors.servicesTitle} cards={sectorServices[id].map((service) => serviceCard(site, service))} />
+
+  <section class="section section--dark">
+    <div class="container stack" style="--stack-gap: 20px; max-width: 820px; margin-inline: auto">
+      <h2 class="title">{sector.trust.title}</h2>
+      <p class="body" set:html={rich(sector.trust.text, lang)} />
+    </div>
+  </section>
+
+  <Faq title={ui.faqTitle} faq={sector.faq} lang={lang} />
+</Base>

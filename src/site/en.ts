@@ -18,7 +18,16 @@ export const en: SiteContent = {
     processEyebrow: 'Process',
     servicePrefix: 'Service',
   },
-  nav: { services: 'Services', work: 'Work', about: 'About', contact: 'Contact' },
+  nav: {
+    services: 'Services',
+    sectors: 'Industries',
+    sectorsAll: 'All industries',
+    guides: 'Guides',
+    security: 'Security and data',
+    work: 'Work',
+    about: 'About',
+    contact: 'Contact',
+  },
   projects: {
     ovhcloud: { name: 'Mission OVHcloud', alt: 'Screenshot of the OVHcloud website' },
     docteurConso: { name: 'Docteur Conso', alt: 'Screenshot of the new Docteur Conso platform' },
@@ -41,6 +50,7 @@ export const en: SiteContent = {
     servicesTitle: 'Services',
     companyTitle: 'Company',
     contactTitle: 'Contact',
+    resourcesTitle: 'Resources',
     location: 'Toulouse and Revel (Haute-Garonne, France)',
     copyright: 'Acolad Développement SASU',
     note: 'Static site, no advertising cookies',
@@ -191,6 +201,7 @@ export const en: SiteContent = {
           text: 'Interfaces built to RGAA criteria (French accessibility standard) and monitored on Core Web Vitals.',
         },
       ],
+      subServicesTitle: 'Three kinds of projects',
       process: {
         title: 'A project split into stages you can see and test.',
         steps: [
@@ -408,7 +419,7 @@ export const en: SiteContent = {
         {
           question: 'What does managing a site through MCP mean?',
           answer:
-            'An MCP (Model Context Protocol) server lets an AI assistant such as Claude act on your site: create a page, edit a text, add an image. It defines exactly what the AI is allowed to do, and every change is reviewed before it goes live. See also [AI and automation](page:ai).',
+            'An MCP (Model Context Protocol) server lets an AI assistant such as Claude act on your site: create a page, edit a text, add an image. It defines exactly what the AI is allowed to do, and every change is reviewed before it goes live. See [website administration via MCP](page:mcpAdmin).',
         },
         {
           question: 'Can a classic admin interface be kept?',
@@ -791,7 +802,7 @@ export const en: SiteContent = {
           text: 'Caching, compression and Apache or Nginx configuration tuned to your application.',
         },
       ],
-      subServicesTitle: 'Maintenance and migration',
+      subServicesTitle: 'Going live, maintenance and migration',
       process: {
         title: 'A prepared migration, a planned switchover.',
         steps: [
@@ -921,6 +932,7 @@ export const en: SiteContent = {
           text: 'Limited permissions, logging, personal data protection, cost tracking and capping.',
         },
       ],
+      subServicesTitle: 'Three uses ready to plug in',
       process: {
         title: 'A prototype on your tools before any commitment.',
         steps: [
@@ -970,15 +982,1814 @@ export const en: SiteContent = {
         {
           question: 'Is the data used to train the models?',
           answer:
-            'That depends on the provider and the contract. The model and its hosting are chosen with this constraint in mind, and personal data is excluded or anonymised where necessary.',
+            'That depends on the provider and the contract. The model and its hosting are chosen with this constraint in mind, and personal data is excluded or anonymised where necessary. See the [security and data](page:security) page.',
         },
         {
           question: 'How much does AI cost to run?',
           answer:
-            'The cost depends on the volume of requests and the model. It is estimated during the prototype, then tracked and capped in production.',
+            'The cost depends on the volume of requests and the model. It is estimated during the prototype, then tracked and capped in production. Orders of magnitude are given in the guide [how much AI costs a small business](page:guideAiCost).',
         },
       ],
     },
+    translation: {
+      name: 'AI website translation',
+      navLabel: 'AI translation',
+      navText: 'Your site translated by AI, kept up to date with every change.',
+      card: {
+        title: 'AI website translation',
+        text: 'The content of your site translated by AI into the languages of your customers, with your own vocabulary, and translated again with every change.',
+        points: ['Pages, news, menus and metadata', 'Your brand glossary and tone', 'Review before publishing'],
+        link: 'Discover AI translation',
+      },
+      contactOption: 'Translate a site with AI',
+      meta: {
+        title: 'AI website translation, reviewed and kept up to date',
+        description:
+          'AI translation of your website content: pages, news, multilingual SEO, brand glossary, review and a new translation with every change.',
+      },
+      eyebrow: 'AI translation',
+      h1: 'Your site in the language of your customers, translated by AI and kept up to date.',
+      lead: 'A classic translation is expensive and goes out of date as soon as the original text changes. Acolad Développement connects AI to your site: every page, news item or product sheet is translated with your vocabulary, reviewed if you wish, then translated again automatically whenever it changes.',
+      cta: 'Translate your site',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'All the content',
+          text: 'Pages, news, product sheets, menus, forms, image alternative texts, titles and descriptions for search engines.',
+        },
+        {
+          title: 'Your vocabulary',
+          text: 'A glossary of the terms of your trade, the words never to translate and the tone of your brand, applied to every translation.',
+        },
+        {
+          title: 'Kept up to date',
+          text: 'When a text changes in the original language, its translation is redone and flagged for review: no more versions drifting apart.',
+        },
+        {
+          title: 'Review',
+          text: 'Direct publishing for everyday content, review by you or by a translator of your choice for the pages that commit you.',
+        },
+        {
+          title: 'Multilingual SEO',
+          text: 'One address per language, hreflang tags, sitemap and translated metadata, to be found in every country.',
+        },
+        {
+          title: 'On your current tool',
+          text: 'Drupal, WordPress, static site or business application: translation plugs into what exists, without a redesign.',
+        },
+      ],
+      process: {
+        title: 'One language tried on your pages before translating the whole site.',
+        steps: [
+          { title: 'Inventory', text: 'Content to translate, target languages, volume and how often it changes.' },
+          {
+            title: 'Trial',
+            text: 'A selection of pages translated with your glossary, to judge the quality and estimate the cost.',
+          },
+          {
+            title: 'Set-up',
+            text: 'Translation connected to your site, review workflow, addresses and tags for each language.',
+          },
+          { title: 'Follow-up', text: 'Glossary enriched with every correction, cost monitored and capped.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'References',
+        title: 'Multilingual sites in production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'syndex',
+            meta: 'via Fabernovel · Drupal 8 · six languages',
+            text: 'Drupal 8 site in six languages for a firm serving employee representatives.',
+          },
+          {
+            project: 'parisSaclay',
+            meta: 'Drupal · bilingual',
+            text: 'Bilingual institutional website of the university: news, education, research and campus life.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Is AI translation reliable?',
+          answer:
+            'Current models translate everyday texts well, especially with a glossary. Legal, sales or highly technical pages are still reviewed before publishing: that is what the review workflow is for.',
+        },
+        {
+          question: 'How much does translation cost?',
+          answer:
+            'AI costs a few cents per page. The trial gives the real cost for your site; the calculation is detailed in the guide [how much AI costs a small business](page:guideAiCost).',
+        },
+        {
+          question: 'Which languages?',
+          answer:
+            'All major languages, including those written right to left. Quality is best for the most widely used languages: the trial checks it on yours.',
+        },
+        {
+          question: 'What about search rankings?',
+          answer:
+            'Each language has its own addresses, translated metadata and hreflang tags that tell search engines which version to show to whom.',
+        },
+        {
+          question: 'Can a translation be corrected by hand?',
+          answer: 'Yes. A manual correction is kept and added to the glossary, so the mistake does not come back.',
+        },
+      ],
+    },
+    mcpAdmin: {
+      name: 'Website administration via MCP',
+      navLabel: 'Administration via MCP',
+      navText: 'Your site changed by asking AI.',
+      card: {
+        title: 'Administration via MCP',
+        text: 'Publish a news item, change a price or replace a photo by asking Claude or another assistant, without opening a back office.',
+        points: ['Limited rights, defined with you', 'Draft reviewed before publishing', 'Drupal, WordPress, static site or application'],
+        link: 'Discover administration via MCP',
+      },
+      contactOption: 'Run a site via MCP',
+      meta: {
+        title: 'Run your website in plain language with an MCP server',
+        description:
+          'Bespoke MCP server to run your website from Claude or another assistant: pages, news, media, with limited rights and review before publishing.',
+      },
+      eyebrow: 'Administration via MCP',
+      h1: 'Run your site by asking, without a back office.',
+      lead: '“Add a news item about the March trade fair”, “set the training price to €450”, “replace the photo on the home page”: an MCP server lets Claude or another assistant act on your site, with only the rights you give it. No more menus to search, no tool to learn.',
+      cta: 'Review your site',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Content and media',
+          text: 'Create and edit pages, news, product sheets, images and documents, in every language of the site.',
+        },
+        {
+          title: 'Limited rights',
+          text: 'The MCP server exposes a closed list of actions: read, prepare a draft, publish. Nothing else is possible, even when asked.',
+        },
+        {
+          title: 'Draft before publishing',
+          text: 'Every change is prepared as a draft and shown before it goes live, except for the actions you allow to publish directly.',
+        },
+        {
+          title: 'History and rollback',
+          text: 'Every action is logged with its author; a previous version is restored with one request.',
+        },
+        {
+          title: 'On your current site',
+          text: 'Drupal and WordPress through their APIs, a static site through its Git repository, a business application through its own: no need to rebuild the site.',
+        },
+        {
+          title: 'Back office as a complement',
+          text: 'For repetitive tasks, a bespoke screen can live alongside the MCP server.',
+        },
+      ],
+      process: {
+        title: 'Rights defined with you before the first trial.',
+        steps: [
+          { title: 'Inventory', text: 'The changes you make often, who makes them, and which must stay reviewed.' },
+          { title: 'MCP server', text: 'Actions, rights and log built for your site, tested on a copy.' },
+          { title: 'Connection', text: 'The server connected to the assistant you already use, with one access per person.' },
+          { title: 'Follow-up', text: 'Actions added as needs arise, log reviewed, rights adjusted.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Example requests',
+        title: 'What you can ask',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: '“Publish the trade fair news with the attached photo”',
+            text: 'The assistant creates the news item, resizes the image, writes its alternative text and shows you the draft.',
+          },
+          {
+            title: '“Put the summer opening hours on every page”',
+            text: 'The pages concerned are found, changed as drafts and listed for approval.',
+          },
+          {
+            title: '“Which pages have not changed in a year?”',
+            text: 'The MCP server also reads: an inventory of the site in one question, to decide what to refresh.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Which assistant should I use?',
+          answer:
+            'Claude or any MCP-compatible assistant. The protocol is an open standard: the server stays the same if you change assistant. The guide [what is an MCP server](page:guideMcp) explains how it works.',
+        },
+        {
+          question: 'Can AI break the site?',
+          answer:
+            'It can only do what the MCP server allows. The layout stays managed by the site, publications go through a draft and everything can be restored. The safeguards are detailed on the [security and data](page:security) page.',
+        },
+        {
+          question: 'Do I need to change site?',
+          answer:
+            'Not necessarily. Drupal and WordPress expose APIs the MCP server relies on. And if a [migration](page:migration) is needed, you keep the same site, with its content, design and addresses: only the technology changes, for a faster site that is easier to maintain.',
+        },
+        {
+          question: 'Can several people use it?',
+          answer: 'Yes, each with their own access and rights: one person prepares, another publishes.',
+        },
+      ],
+    },
+    aiChanges: {
+      name: 'AI-driven application changes',
+      navLabel: 'AI-driven changes',
+      navText: 'Your tool changed on request, approved in staging.',
+      card: {
+        title: 'Change your application without coding',
+        text: 'You describe the change to Claude Code or Codex, it is deployed to staging, you test it, then you decide whether it goes to production.',
+        points: ['Requests in plain language', 'Staging for every change', 'Go / no-go before production'],
+        link: 'Discover AI-driven changes',
+      },
+      contactOption: 'Change an application yourself with AI',
+      meta: {
+        title: 'Change your application without coding, with AI',
+        description:
+          'Change your application by asking Claude Code or Codex: deployed to staging, approved by you, then a go / no-go before production.',
+      },
+      eyebrow: 'AI-driven changes',
+      h1: 'Change your tool by asking, approve it in staging, decide when it goes live.',
+      lead: 'Add a column, change a calculation rule, create an export: these small changes no longer need to wait for a developer. With a GitHub account and a Claude or ChatGPT subscription, you ask for the change in plain language; it is tested and deployed to staging, then goes to production only when you say go.',
+      cta: 'Set up the workflow',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Requests in plain language',
+          text: 'You describe the need to Claude Code or Codex, from the browser. The agent prepares the change separately, without touching production.',
+        },
+        {
+          title: 'Automated tests',
+          text: 'Every change runs the application’s tests. If a test fails, it goes no further.',
+        },
+        {
+          title: 'Staging',
+          text: 'The change is deployed to a staging address, with test data, so you can try it as a user would.',
+        },
+        {
+          title: 'Go / no-go',
+          text: 'You approve: the change goes to production. You decline: nothing changes, and you can ask for a fix.',
+        },
+        {
+          title: 'Review when it matters',
+          text: 'Sensitive changes (rights, personal data, payments, database structure) are reviewed by Acolad Développement before the go.',
+        },
+        {
+          title: 'Rollback',
+          text: 'Every release can be undone: the previous version is redeployed in a few minutes.',
+        },
+      ],
+      process: {
+        title: 'A workflow set up once, used for every change.',
+        steps: [
+          {
+            title: 'Set-up',
+            text: 'GitHub repository in your name, project rules for the agent, tests, staging and automated deployment.',
+          },
+          {
+            title: 'Request',
+            text: 'You describe the change to Claude Code or Codex; the agent codes, runs the tests and proposes the change.',
+          },
+          { title: 'Staging', text: 'The change is deployed to staging automatically, where you test it.' },
+          { title: 'Go / no-go', text: 'Approved, it goes to production; declined, it is fixed or dropped.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'What it suits',
+        title: 'Changes to ask for yourself',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          { title: 'Forms and screens', text: 'Add a field, a column or a filter, change a label or a sort order.' },
+          { title: 'Rules and calculations', text: 'Change a price scale, an alert threshold or a validation rule.' },
+          { title: 'Exports and documents', text: 'Create an export, add information to a quote or a generated PDF.' },
+        ],
+      },
+      faq: [
+        {
+          question: 'Do I need to know how to code?',
+          answer:
+            'No. You need to describe what you want and test the result in staging. The code, the tests and the deployment are handled by the agent and by the workflow in place.',
+        },
+        {
+          question: 'What if the AI gets it wrong?',
+          answer:
+            'The change stays in staging until you approve it, tests block known regressions, and every release can be undone. The safeguards are detailed on the [security and data](page:security) page.',
+        },
+        {
+          question: 'Which subscriptions are needed?',
+          answer:
+            'A GitHub account and a Claude subscription (for Claude Code) or ChatGPT subscription (for Codex), in your name. Setting up and following the workflow is quoted separately.',
+        },
+        {
+          question: 'Which changes are better left to a developer?',
+          answer:
+            'Architecture changes, data migrations and anything touching security or payments. They go through [application maintenance](page:tma), with the same staging workflow.',
+        },
+        {
+          question: 'What about an application I built myself with AI?',
+          answer:
+            'The same workflow is set up after a code audit: see [going live with an application built with AI](page:goLive).',
+        },
+      ],
+    },
+    goLive: {
+      name: 'Going live with AI-built applications',
+      navLabel: 'Going live with AI-built apps',
+      navText: 'The application you built with AI, put online properly.',
+      card: {
+        title: 'Going live with AI-built apps',
+        text: 'Built your application with Claude Code, Codex, Lovable or Bolt? It is audited, secured, hosted, and given a staging / production workflow so you can keep changing it.',
+        points: ['Security audit of the generated code', 'Hosted in France, backed up', 'Staging, approval, go / no-go'],
+        link: 'Discover going live',
+      },
+      contactOption: 'Take an AI-built application to production',
+      meta: {
+        title: 'Take an application built with AI to production',
+        description:
+          'Your application built with Claude Code, Codex, Lovable or Bolt audited, secured, hosted in France, with staging and a go / no-go before production.',
+      },
+      eyebrow: 'Going live with AI-built apps',
+      h1: 'Your application built with AI, ready for real users.',
+      lead: 'A prototype that works on your screen is not yet an application in production: accounts and rights, personal data, backups, load, updates. Acolad Développement audits the generated code, fixes what needs fixing, hosts it, and sets up the workflow that lets you keep changing it with AI without putting production at risk.',
+      cta: 'Have your application audited',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Audit of the generated code',
+          text: 'Security (authentication, rights, injections, exposed secrets), quality, dependencies and performance: a prioritised report, in plain language.',
+        },
+        {
+          title: 'Fixes',
+          text: 'Flaws and weak spots fixed before going live, with tests that keep them from coming back.',
+        },
+        {
+          title: 'Hosting',
+          text: 'Server in France, database backed up off site, HTTPS and monitoring, or staying on the platform where the application was built.',
+        },
+        {
+          title: 'Staging and production',
+          text: 'Two separate environments, each with its own data: trying on one side, users working on the other.',
+        },
+        {
+          title: 'Release workflow',
+          text: 'Git repository, automated tests and deployment: every change goes through staging and waits for your go.',
+        },
+        {
+          title: 'Support',
+          text: 'Project rules written for the AI agent, review of sensitive changes, and someone to call when the AI gets stuck.',
+        },
+      ],
+      process: {
+        title: 'From an application that works on your machine to one in production.',
+        steps: [
+          {
+            title: 'Audit',
+            text: 'Reading the code, dependencies and configuration; the fixes needed before going live, quoted.',
+          },
+          { title: 'Upgrade', text: 'Flaws fixed, secrets moved out of the code, tests added on critical paths.' },
+          { title: 'Go-live', text: 'Staging and production set up, data moved over, domain name connected.' },
+          {
+            title: 'Ongoing workflow',
+            text: 'You keep asking AI for changes; they go through staging, then through your go / no-go.',
+          },
+        ],
+      },
+      showcase: {
+        eyebrow: 'The workflow',
+        title: 'Every change follows the same path',
+        kind: 'cards',
+        numbered: true,
+        items: [
+          {
+            title: 'Request',
+            text: 'You describe the change to Claude Code, Codex or the tool that built the application. It is prepared separately, never directly in production.',
+          },
+          {
+            title: 'Tests and staging',
+            text: 'The automated tests pass, then the change is deployed to staging, where you try it.',
+          },
+          {
+            title: 'Go / no-go',
+            text: 'Approved, it goes to production; declined, it stays aside. A release can be undone in a few minutes.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'My application was built with Lovable or Bolt: is that possible?',
+          answer:
+            'Yes, as long as the code can be retrieved, by export or through GitHub. The application is then hosted outside the platform, or stays there if that is simpler.',
+        },
+        {
+          question: 'Does everything need rewriting?',
+          answer:
+            'Rarely. Code generated by AI often works but is fragile in places: the audit says exactly what must be reworked before opening the application to users.',
+        },
+        {
+          question: 'How much does going live cost?',
+          answer:
+            'The audit is quoted in advance according to the size of the application, the fixes afterwards. Hosting follows the [hosting plans](page:hosting).',
+        },
+        {
+          question: 'Can I keep changing my application myself?',
+          answer:
+            'Yes, that is the point of the workflow: you stay in control, and staging protects production. The same workflow exists for [applications built by Acolad Développement](page:aiChanges).',
+        },
+        {
+          question: 'Is my data safe?',
+          answer: 'The points checked and the safeguards in place are detailed on the [security and data](page:security) page.',
+        },
+      ],
+    },
+    docAssistant: {
+      name: 'Assistant on your documents',
+      navLabel: 'Document assistant',
+      navText: 'Answers from your documents, with their sources.',
+      card: {
+        title: 'Assistant on your documents',
+        text: 'An assistant that answers questions from your teams or customers using your documents and databases, citing its sources.',
+        points: ['Procedures, contracts, data sheets, knowledge bases', 'Sourced, checkable answers', 'Access rights respected'],
+        link: 'Discover the document assistant',
+      },
+      contactOption: 'Build an assistant on your documents',
+      meta: {
+        title: 'AI assistant on your documents, with its sources',
+        description:
+          'An AI assistant that answers from your documents, procedures and internal databases, cites its sources and respects everyone’s access rights.',
+      },
+      eyebrow: 'Document assistant',
+      h1: 'An assistant that knows your documents, and cites its sources.',
+      lead: 'Internal procedures, contracts, technical sheets, past exchanges: the answer exists somewhere, but nobody knows where. Acolad Développement sets up an assistant that searches your documents, answers in plain language and shows where each answer comes from.',
+      cta: 'Review your documents',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Your sources',
+          text: 'Shared documents, document management, wiki, website, database or business application, updated automatically when they change.',
+        },
+        {
+          title: 'Sourced answers',
+          text: 'Every answer links to the passages used, to check in one click. With no source, the assistant says so rather than inventing.',
+        },
+        {
+          title: 'Rights respected',
+          text: 'Everyone only gets answers from the documents they are allowed to read.',
+        },
+        {
+          title: 'Where you work',
+          text: 'In Claude through an MCP server, on your intranet, in a business application or on your website for your customers.',
+        },
+        {
+          title: 'Measured quality',
+          text: 'A set of reference questions replayed at every change, to check that answers stay right.',
+        },
+        {
+          title: 'Protected data',
+          text: 'Hosting chosen for the sensitivity of the documents, a contract without training on your data, logged access.',
+        },
+      ],
+      process: {
+        title: 'Answers checked on your real questions before going live.',
+        steps: [
+          { title: 'Inventory', text: 'The useful documents, their formats, who can access them and the questions that come up.' },
+          { title: 'Prototype', text: 'The assistant connected to a sample, tested on a list of real questions.' },
+          { title: 'Go-live', text: 'All sources indexed, rights applied, assistant available where you work.' },
+          { title: 'Follow-up', text: 'Unanswered questions analysed, sources completed, quality measured over time.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Use cases',
+        title: 'Three questions settled in seconds',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: 'Internal procedures',
+            text: '“How do I handle a credit note on an invoice already paid?”: the procedure, summarised, with a link to the document.',
+          },
+          {
+            title: 'Customer support',
+            text: 'Your customers’ frequent questions handled on your website, from your documentation, with a hand-over to a person.',
+          },
+          {
+            title: 'Case files',
+            text: '“What was agreed with this customer in 2024?”: the exchanges and documents of the file found and summarised.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'How is it different from a chatbot?',
+          answer:
+            'It only answers from your documents and cites its sources. When the information is not there, it says so instead of inventing an answer.',
+        },
+        {
+          question: 'Which document formats?',
+          answer:
+            'PDF, Word, Excel, web pages, emails, content from document management or a database. Scanned documents go through text recognition.',
+        },
+        {
+          question: 'Are my documents sent to an AI provider?',
+          answer:
+            'Only the passages useful to a question are, under a contract that rules out training. The details are on the [security and data](page:security) page.',
+        },
+        {
+          question: 'Can it be connected to Claude?',
+          answer:
+            'Yes, through an [MCP server](page:guideMcp): your teams query the documents from the assistant they already use.',
+        },
+      ],
+    },
+    portals: {
+      name: 'Client portals and extranets',
+      navLabel: 'Portals and extranets',
+      navText: 'An online space for your customers or partners.',
+      card: {
+        title: 'Client portals and extranets',
+        text: 'A secure space where your customers, partners or members upload documents, follow their files and exchange with you.',
+        points: ['Accounts, roles and fine-grained rights', 'Document upload and sharing', 'Request and case tracking'],
+        link: 'Discover portals',
+      },
+      contactOption: 'Build a client portal or an extranet',
+      meta: {
+        title: 'Bespoke client portal and extranet',
+        description:
+          'Bespoke client portals and extranets: accounts and rights, document upload, case tracking, connected to your tools.',
+      },
+      eyebrow: 'Portals and extranets',
+      h1: 'An online space for your customers, with no emails getting lost.',
+      lead: 'Documents sent by email, statuses asked for by phone, files shared without control: a portal brings together in one place what you exchange with your customers, partners or members. Acolad Développement designs it around your files and connects it to your tools.',
+      cta: 'Describe your portal',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Accounts and rights',
+          text: 'Secure sign-in, roles by profile, and for each person access to their own files only.',
+        },
+        {
+          title: 'Documents',
+          text: 'Upload, filing, versions and signatures, with reminders when a document is missing.',
+        },
+        {
+          title: 'Case tracking',
+          text: 'Statuses, steps, deadlines and history visible to the customer, without having to call.',
+        },
+        {
+          title: 'Messages and notifications',
+          text: 'Exchanges attached to the file, email alerts at the right moments.',
+        },
+        {
+          title: 'Connected to your tools',
+          text: 'CRM, management software, accounting or document management: data flows without re-entry.',
+        },
+        {
+          title: 'Accessible',
+          text: 'Interfaces that meet the RGAA criteria, usable on a phone as well as a computer.',
+        },
+      ],
+      process: {
+        title: 'A portal opened to a few customers before opening it to all.',
+        steps: [
+          { title: 'Scoping', text: 'The profiles, the files, the documents exchanged and the tools to connect.' },
+          { title: 'Mock-ups', text: 'The key screens approved with a few users before development.' },
+          { title: 'Pilot', text: 'The portal opened to a small group of customers, adjusted from their feedback.' },
+          { title: 'Opening', text: 'Accounts created, data moved over, then maintenance and changes.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'References',
+        title: 'Platforms with advanced rights in production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Platform of the national wastewater monitoring network: spaces and advanced rights for partner laboratories.',
+          },
+          {
+            project: 'cnrs',
+            meta: '2020 – 2021 · Drupal, PHP, RGAA',
+            text: 'CNRS photo and video platform: bespoke roles and rights for the editorial teams.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Why not a simple file-sharing tool?',
+          answer:
+            'It is enough to exchange files. A portal adds what is specific to your business: the steps of your files, the documents expected, the reminders and the link with your tools.',
+        },
+        {
+          question: 'Will my customers have to remember a password?',
+          answer:
+            'Not necessarily: sign-in by a link sent by email, with a Google or Microsoft account, or with a classic login, depending on your customers.',
+        },
+        {
+          question: 'Are the documents safe?',
+          answer:
+            'Hosted in France, encrypted in transit, accessible according to each person’s rights, with an access log. See the [security and data](page:security) page.',
+        },
+        {
+          question: 'Can the portal change after going live?',
+          answer:
+            'Yes, through [application maintenance](page:tma), or by asking AI for the changes yourself: see [AI-driven changes](page:aiChanges).',
+        },
+      ],
+    },
+    dataPlatforms: {
+      name: 'Data platforms and dashboards',
+      navLabel: 'Data and dashboards',
+      navText: 'Your data gathered, calculated and presented.',
+      card: {
+        title: 'Data platforms',
+        text: 'Your scattered data gathered in a platform that calculates it, presents it in dashboards and produces the recurring reports.',
+        points: ['Automated imports and checks', 'Indicators and dashboards', 'Reports generated and shared'],
+        link: 'Discover data platforms',
+      },
+      contactOption: 'Build a data platform',
+      meta: {
+        title: 'Bespoke data platform and dashboards',
+        description:
+          'Bespoke data platforms: automated imports, indicator calculation, dashboards and recurring reports, from your own sources.',
+      },
+      eyebrow: 'Data platforms',
+      h1: 'Your indicators calculated and up to date, without rebuilding a spreadsheet every month.',
+      lead: 'Exports to cross-check, fragile formulas, a report redone by hand every month: when data matters, a spreadsheet is no longer enough. Acolad Développement builds the platform that imports your data, calculates your indicators and presents them to those who need them.',
+      cta: 'Talk about your data',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Automated imports',
+          text: 'Files, APIs, databases or manual entry: your sources imported at regular intervals, checked and cleaned.',
+        },
+        {
+          title: 'Indicators',
+          text: 'Your calculation rules written once, tested and documented, instead of copied formulas.',
+        },
+        {
+          title: 'Dashboards',
+          text: 'Filterable charts and tables, suited to each profile: management, teams, partners.',
+        },
+        {
+          title: 'Reports',
+          text: 'Recurring reports generated automatically as PDF or online, with comments prepared by AI and reviewed.',
+        },
+        {
+          title: 'Rights and sharing',
+          text: 'Everyone sees the data that concerns them, outside partners included.',
+        },
+        {
+          title: 'History',
+          text: 'Data kept over time, to compare periods and follow trends.',
+        },
+      ],
+      process: {
+        title: 'One reliable indicator before adding others.',
+        steps: [
+          { title: 'Sources', text: 'The data available, its quality, its frequency and the indicators expected.' },
+          { title: 'First indicator', text: 'A complete chain, from import to dashboard, validated on your figures.' },
+          { title: 'Extension', text: 'The other indicators, reports and profiles added in stages.' },
+          { title: 'Follow-up', text: 'Import checks, alerts on anomalies, changes.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'References',
+        title: 'Data platforms in production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'docteurConso',
+            meta: '2026 · Next.js, React, PostgreSQL',
+            text: 'Rebuild of the sustainability indicators platform in Next.js and PostgreSQL.',
+          },
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Automated data processing and recurring reports for the national wastewater monitoring network.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Why not an off-the-shelf BI tool?',
+          answer:
+            'Sometimes that is the right answer, and scoping says so. A bespoke platform makes sense when the calculations are specific to your trade, when data must be entered or corrected, or when per-user licences weigh.',
+        },
+        {
+          question: 'Can Excel stay?',
+          answer: 'Yes, as a source or as an export. What matters is that calculations are no longer copied from one file to another.',
+        },
+        {
+          question: 'Can AI query the data?',
+          answer:
+            'Yes: an [MCP server](page:guideMcp) lets you ask questions in plain language, with answers calculated by the platform, not estimated by AI.',
+        },
+        {
+          question: 'Where is the data stored?',
+          answer: 'In France, in a backed-up PostgreSQL database, or with your own host. See [hosting](page:hosting).',
+        },
+      ],
+    },
+  },
+  sectors: {
+    meta: {
+      title: 'Industries: AI and bespoke tools by line of business',
+      description:
+        'What AI and bespoke tools change for law, accounting and consulting firms, training providers, estate agencies, builders, workshops and public bodies.',
+    },
+    eyebrow: 'Industries',
+    h1: 'AI and bespoke tools, applied to your trade.',
+    lead: 'The same building blocks (automation, MCP server, bespoke application) do not serve the same tasks from one trade to another. These pages start from your day-to-day work to show where they save time.',
+    listTitle: 'Trades covered',
+    other: {
+      title: 'Your trade is not on the list?',
+      text: 'These pages are examples, not a limit. Describe the tasks that take up your time: the reply says what [AI and automation](page:ai) or a [business application](page:apps) can change there, and what they will not.',
+      cta: 'Describe your business',
+    },
+    servicesTitle: 'The services involved',
+    relatedTitle: 'For your trade',
+    items: {
+      accounting: {
+        name: 'Accounting firms',
+        summary: 'Collecting documents, reminders, sorting emails and querying the firm’s tools in plain language.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and automation for accounting firms',
+          description:
+            'Automate document collection, reminders and email sorting in an accounting firm, with AI connected to your tools and a bespoke client portal.',
+        },
+        h1: 'Fewer reminders and less data entry, more time for advice.',
+        lead: 'Missing documents to chase, emails to sort, the same client questions every month: a large part of a firm’s time goes into tasks AI can prepare. Acolad Développement connects it to your tools, with safeguards suited to professional secrecy.',
+        cta: 'Talk about your firm',
+        pains: {
+          title: 'What takes time in a firm',
+          items: [
+            {
+              title: 'Collecting documents',
+              text: 'Statements, invoices and receipts to chase, client by client, at every closing and every filing.',
+            },
+            {
+              title: 'The inbox',
+              text: 'Dozens of messages a day to read, file, forward to the right colleague or handle.',
+            },
+            {
+              title: 'Recurring questions',
+              text: 'The same client requests, whose answer is in your procedures or in the file.',
+            },
+            {
+              title: 'Tools that do not talk to each other',
+              text: 'Accounting software, document management, email and tracking spreadsheets, with data re-entered between them.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Automatic document reminders',
+              text: 'Missing documents spotted for each file, personalised reminders sent and tracked, received documents filed.',
+              service: 'ai',
+            },
+            {
+              title: 'Incoming emails sorted',
+              text: 'Each message read, filed by client and topic, summarised and forwarded, with a draft reply to approve.',
+              service: 'ai',
+            },
+            {
+              title: 'Answers to recurring questions',
+              text: 'An assistant that answers colleagues from the firm’s procedures and internal notes, citing its sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Website news published in one request',
+              text: 'Tax and payroll updates published on the firm’s website by asking the assistant, reviewed before going live.',
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Bespoke client portal',
+              text: 'Document upload, engagement tracking, documents to sign and deadlines, in a space with your branding.',
+              service: 'portals',
+            },
+            {
+              title: 'A tracking tool instead of a subscription',
+              text: 'The engagement-tracking spreadsheet or per-user software, replaced by a tool limited to what is used.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Professional secrecy first',
+          text: 'The AI provider is chosen with a contract that rules out training on your data, the AI’s access is limited and logged, and personal data is left out when it is not needed. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Is it compatible with professional secrecy?',
+            answer:
+              'Yes, if the tools are chosen accordingly: a contract that rules out using the data for training, hosting in Europe when required, limited and logged access. These choices are made before the prototype, not after.',
+          },
+          {
+            question: 'Do I need to change my accounting software?',
+            answer:
+              'No. Automation plugs into your current tools when they have an API or an export; otherwise it works alongside them, on email and documents.',
+          },
+          {
+            question: 'Where to start?',
+            answer:
+              'With the most repetitive task, often document reminders or sorting emails. A prototype on your real tools shows the gain before any commitment.',
+          },
+          {
+            question: 'How much does AI cost a firm?',
+            answer:
+              'The prototype is quoted in advance; AI in use costs from a few euros to a few dozen euros a month. The calculation is detailed in the guide [how much AI costs a small business](page:guideAiCost).',
+          },
+        ],
+      },
+      cutting: {
+        name: 'Cutting workshops',
+        summary: 'Quotes calculated from drawings, requests sorted, orders and machine schedules tracked in a bespoke tool.',
+        link: 'See the use cases',
+        meta: {
+          title: 'Bespoke software and AI for cutting workshops',
+          description:
+            'Laser, plasma, waterjet or CNC: quotes from DXF drawings, sorted requests, order tracking and machine scheduling in a bespoke tool.',
+        },
+        h1: 'Quotes in a few minutes, orders tracked without spreadsheets.',
+        lead: 'Drawings attached to emails, incomplete price requests, the machine schedule on a whiteboard: a cutting workshop spends a lot of time quoting and coordinating. Acolad Développement builds the tool that calculates quotes from drawings, and connects AI to incoming requests.',
+        cta: 'Talk about your workshop',
+        pains: {
+          title: 'What takes time in a workshop',
+          items: [
+            {
+              title: 'Quoting',
+              text: 'Opening each drawing, measuring cutting lengths, counting pierces, applying the material and thickness price scale.',
+            },
+            {
+              title: 'Incomplete requests',
+              text: 'Missing material, thickness, quantity or lead time, to chase before a quote is possible.',
+            },
+            {
+              title: 'Machine scheduling',
+              text: 'Orders, rush jobs and sheet changes to arbitrate, often from memory or in a shared spreadsheet.',
+            },
+            {
+              title: 'Customer follow-up',
+              text: '“Where is my order?”: calls and emails that interrupt the workshop.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Quote calculated from the drawing',
+              text: 'DXF file uploaded, cutting length and number of pierces calculated, price scale applied: a quote ready to approve in a few minutes.',
+              service: 'apps',
+            },
+            {
+              title: 'Incoming requests sorted',
+              text: 'Emails and forms read by AI: material, thickness, quantities and lead time extracted, missing information requested automatically.',
+              service: 'ai',
+            },
+            {
+              title: 'Orders and machine schedule',
+              text: 'Orders, statuses and the load of each machine in one tool, with a portal where customers follow their order.',
+              service: 'apps',
+            },
+            {
+              title: 'Price scales changed without a developer',
+              text: 'New material, new price, new export: asked for in plain language, tested in staging, live once you approve.',
+              service: 'aiChanges',
+            },
+            {
+              title: 'A tool instead of a heavy ERP',
+              text: 'An ERP or quoting software billed per seat, replaced by a tool limited to the way you work.',
+              service: 'replacement',
+            },
+            {
+              title: 'A site translated for export',
+              text: 'Materials, machine capabilities and the request form translated into the languages of your foreign customers.',
+              service: 'translation',
+            },
+          ],
+        },
+        trust: {
+          title: 'Your drawings and prices stay yours',
+          text: 'The tool is hosted in France, the code belongs to you, and AI only accesses the information each task needs. Quote calculation stays a calculation, not an AI estimate. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Does AI calculate the quotes?',
+            answer:
+              'No: cutting length and pierces are calculated by a program from the drawing, exactly and reproducibly. AI reads the requests, spots missing information and writes the replies.',
+          },
+          {
+            question: 'Which drawing formats?',
+            answer:
+              'DXF is read directly. DWG and 3D files (STEP) go through a conversion; a PDF or a photo of a sketch helps prepare the request, not quote it.',
+          },
+          {
+            question: 'What if the workshop also bends or finishes parts?',
+            answer: 'The tool follows your real operations (bending, tapping, finishing), with your own pricing rules.',
+          },
+          {
+            question: 'Is it possible to start small?',
+            answer: 'Yes, with quote calculation or request sorting, then order tracking. Each stage can be used on its own.',
+          },
+        ],
+      },
+      lawyers: {
+        name: 'Law firms and notaries',
+        summary: 'Case files summarised, records searched and drafts built from your templates, under professional secrecy.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI for law firms and notary offices',
+          description:
+            'Case files summarised, records searched, drafts built from your templates: AI for lawyers and notaries, under professional secrecy.',
+        },
+        h1: 'Less time on the documents, more time on advice.',
+        lead: 'Case files hundreds of pages long, searches through old deeds, first drafts that start from the same templates: part of the work of a firm or a notary office is reading and formatting. Acolad Développement puts AI to work on it, with safeguards suited to professional secrecy. Review and decisions stay yours.',
+        cta: 'Talk about your firm',
+        pains: {
+          title: 'What takes time in a firm or a notary office',
+          items: [
+            {
+              title: 'Reading the documents',
+              text: "Submissions, contracts, correspondence and the other side's exhibits to read, summarise and file before the real work starts.",
+            },
+            {
+              title: 'Searching the records',
+              text: 'Finding a clause, a precedent or a similar deed in years of archives.',
+            },
+            {
+              title: 'First drafts',
+              text: 'Deeds, letters and submissions that always start from the same templates, adapted to the case.',
+            },
+            {
+              title: 'Client requests',
+              text: 'Appointments, documents to provide, progress updates: exchanges that interrupt substantive work.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Case file summaries',
+              text: 'A case file summarised in a few pages, with the timeline of events and a reference to every document cited.',
+              service: 'ai',
+            },
+            {
+              title: 'Search across your records',
+              text: '"Find the commercial leases with a capped indexation clause": an assistant that searches your archives and cites its sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Drafts from your templates',
+              text: 'Information from the file carried into your templates, for a first draft to review and complete.',
+              service: 'ai',
+            },
+            {
+              title: 'Secure client area',
+              text: 'Documents uploaded by the client, case progress and papers to sign, with no attachments by e-mail.',
+              service: 'portals',
+            },
+            {
+              title: 'Data hosted in France',
+              text: 'Servers in France, off-site backups and logged access for the tools that handle your files.',
+              service: 'hosting',
+            },
+            {
+              title: 'A website kept current without a webmaster',
+              text: 'Legal news and expertise pages published by asking the assistant, reviewed before going live.',
+              service: 'mcpAdmin',
+            },
+          ],
+        },
+        trust: {
+          title: 'Professional secrecy first',
+          text: 'The AI provider is chosen with a contract that rules out training on your data, European hosting is used when needed, and every access is logged. AI prepares; the professional reviews and signs. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Can AI draft a deed for me?',
+            answer:
+              'It prepares a first draft from your templates and the case file. The final wording, the checks and the responsibility stay with the professional.',
+          },
+          {
+            question: 'Is it compatible with professional secrecy?',
+            answer:
+              'Yes, if the tools are chosen accordingly: a contract with no training on the data, suitable hosting, limited and logged access. These choices are made before the prototype.',
+          },
+          {
+            question: 'Do I need to change my practice software?',
+            answer:
+              'No. The tools plug into your practice management software when it allows it, or work alongside it, on documents and e-mail.',
+          },
+          {
+            question: 'Can AI get a summary wrong?',
+            answer:
+              'Yes, which is why every statement points to the document it comes from: checking takes one click, and the summary remains a working tool, not an opinion.',
+          },
+        ],
+      },
+      consulting: {
+        name: 'Consulting firms',
+        summary: 'A website in several languages, translated publications, a knowledge base, an extranet and engagement tools.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for consulting firms',
+          description:
+            'Multilingual website, publications translated by AI, a searchable knowledge base, a client extranet and engagement dashboards.',
+        },
+        h1: 'Your expertise in every language, your deliverables found again.',
+        lead: 'A website to keep current in several languages, studies to translate, years of deliverables nobody can find, clients to share documents and figures with: Acolad Développement works with consulting firms, as with Syndex for its Drupal website in six languages.',
+        cta: 'Talk about your firm',
+        pains: {
+          title: 'What takes time in a consulting firm',
+          items: [
+            { title: 'Multiple languages', text: 'A website and publications to offer in several languages, and to keep aligned.' },
+            {
+              title: 'Knowledge capture',
+              text: 'Years of engagements and deliverables, hard to find when preparing a proposal.',
+            },
+            {
+              title: 'Exchanges with clients',
+              text: 'Documents, versions and deliverables sent by e-mail, with no single place of reference.',
+            },
+            { title: 'Engagement figures', text: 'Tables rebuilt by hand for every steering committee.' },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Multilingual website',
+              text: 'The website and news translated by AI with your vocabulary, reviewed and kept current with every change.',
+              service: 'translation',
+            },
+            {
+              title: 'Searchable knowledge base',
+              text: '"Which engagements covered this topic since 2020?": an assistant that searches your deliverables and cites its sources.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'Client extranet',
+              text: 'Deliverables, working documents and minutes shared with each client in a secure area.',
+              service: 'portals',
+            },
+            {
+              title: 'Engagement dashboards',
+              text: "The engagement's figures computed from the client's data and presented at every committee.",
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Bespoke diagnostic tools',
+              text: 'Questionnaires, calculators and analysis grids built for your method, used on engagements or by your clients.',
+              service: 'apps',
+            },
+            {
+              title: 'Translated publications',
+              text: "Studies, notes and reports translated into your clients' languages, with your glossary.",
+              service: 'translation',
+            },
+          ],
+        },
+        references: {
+          title: 'A multilingual reference',
+          items: [
+            {
+              project: 'syndex',
+              meta: 'via Fabernovel · Drupal 8 · six languages',
+              text: 'Drupal 8 website in six languages for a firm serving employee representatives.',
+            },
+          ],
+        },
+        trust: {
+          title: 'Confidential engagements',
+          text: "Your clients' documents are not used to train models, everyone only sees the engagements they work on, and every access is logged. The details are on the [security and data](page:security) page.",
+        },
+        faq: [
+          {
+            question: 'Is AI translation enough for publications?',
+            answer:
+              'For everyday content, yes, with a glossary. Studies and reports that commit the firm are still reviewed by a translator or a consultant who speaks the language.',
+          },
+          {
+            question: 'Can old deliverables be found?',
+            answer:
+              "Yes, if they are reachable: shared drives, a document management system or archives. The assistant indexes them and respects everyone's access rights.",
+          },
+          {
+            question: 'Does the website need rebuilding?',
+            answer:
+              'Not necessarily. Translation and MCP administration plug into the current website; if a [migration](page:migration) is needed, the website keeps its content, design and addresses.',
+          },
+          {
+            question: 'Where to start?',
+            answer: 'With the languages or the knowledge base, depending on which costs the most time today.',
+          },
+        ],
+      },
+      training: {
+        name: 'Training providers',
+        summary: 'Enrolments, agreements, certificates and Qualiopi evidence handled in a tool built around your rules.',
+        link: 'See the use cases',
+        meta: {
+          title: 'Bespoke tool and AI for training providers',
+          description:
+            'Enrolments, agreements, notices, certificates and Qualiopi indicators: a bespoke tool and AI to lighten the paperwork of every course.',
+        },
+        h1: 'Less paperwork per session, Qualiopi evidence ready for the audit.',
+        lead: 'Agreements, notices, attendance sheets, certificates, satisfaction surveys: every session produces the same documents, and every Qualiopi audit asks for proof of them. Acolad Développement builds the tool that generates them from your data, and plugs AI in where it saves time.',
+        cta: 'Talk about your organisation',
+        pains: {
+          title: 'What takes time for a training provider',
+          items: [
+            {
+              title: 'The documents of each session',
+              text: 'Agreements, notices, attendance sheets and certificates to prepare, send and file, trainee by trainee.',
+            },
+            {
+              title: 'Qualiopi evidence',
+              text: 'Proof to gather for every indicator of the framework, often spread across several tools.',
+            },
+            {
+              title: 'Surveys',
+              text: 'Immediate and follow-up evaluations to send, chase and analyse to improve the courses.',
+            },
+            {
+              title: 'Pay-per-use software',
+              text: 'Management software billed per trainee or per session, only part of which is used.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Enrolments and trainee area',
+              text: 'Online enrolment, documents to provide, notices and course material in an area for each trainee.',
+              service: 'portals',
+            },
+            {
+              title: 'Documents generated automatically',
+              text: 'Agreements, notices, certificates and attestations produced from the session, ready to sign and send.',
+              service: 'apps',
+            },
+            {
+              title: 'Qualiopi dashboard',
+              text: 'Each indicator linked to the evidence the tool already produces, to prepare an audit without searching for everything.',
+              service: 'dataPlatforms',
+            },
+            {
+              title: 'Surveys analysed',
+              text: "Trainees' free-text answers read and sorted by AI, with a summary of what to improve per course.",
+              service: 'ai',
+            },
+            {
+              title: 'Assistant on your course material',
+              text: 'Trainees or trainers ask questions of your course material and procedures, with the sources cited.',
+              service: 'docAssistant',
+            },
+            {
+              title: 'A tool instead of a subscription',
+              text: 'Management software billed per use, replaced by a tool limited to the way you work.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Trainee data protected',
+          text: 'Hosting in France, access rights by profile, and personal data kept away from AI when it is not needed. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Does the tool guarantee Qualiopi certification?',
+            answer:
+              'No: certification depends on your practices and on the audit. The tool helps produce and find the evidence expected for each indicator.',
+          },
+          {
+            question: 'Can the current data be carried over?',
+            answer:
+              'Yes: trainees, sessions, trainers and history are carried over from your tool or spreadsheets, and checked before the switch.',
+          },
+          {
+            question: 'What about electronic signatures?',
+            answer:
+              'They are added through a dedicated service: agreements and attendance sheets signed online, attached to the session.',
+          },
+          {
+            question: 'Where to start?',
+            answer:
+              'With the session documents, often the biggest time saver. The Qualiopi dashboard then builds on what they produce.',
+          },
+        ],
+      },
+      realEstate: {
+        name: 'Real estate and lettings',
+        summary: 'Listings written and translated, enquiries sorted, an owner area and answers for tenants.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for estate agencies',
+          description:
+            'Listings written and translated by AI, enquiries sorted, a website updated on request, an owner area: for estate and letting agencies.',
+        },
+        h1: 'Listings ready in minutes, enquiries sorted before you read them.',
+        lead: 'Listings to write for every property and to translate for foreign buyers, dozens of enquiries to qualify, tenants asking about the lease: an agency or a property manager spends a lot of time writing and answering. Acolad Développement plugs AI into these tasks and builds the tools that are missing.',
+        cta: 'Talk about your agency',
+        pains: {
+          title: 'What takes time in an agency',
+          items: [
+            { title: 'Listings', text: 'Descriptions to write for every property, then to adapt for each portal and each language.' },
+            {
+              title: 'Incoming enquiries',
+              text: 'Portal contacts, e-mails and calls to qualify: budget, area, timing, financing.',
+            },
+            {
+              title: "Tenants' questions",
+              text: 'Charges, notice, repairs, insurance: the answers are in the lease or the building rules, but they have to be found.',
+            },
+            {
+              title: 'Reporting to owners',
+              text: 'Rents, works, reminders and documents to send regularly to each owner.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Listings written',
+              text: 'From the property sheet and your viewing notes, a listing in your style, to review before publication.',
+              service: 'ai',
+            },
+            {
+              title: 'Listings translated',
+              text: "Listings and the website's pages translated for foreign buyers, kept current with every change.",
+              service: 'translation',
+            },
+            {
+              title: 'Enquiries qualified',
+              text: 'Every enquiry read by AI: budget, area, criteria and timing extracted, a reply prepared, the contact passed to the right agent.',
+              service: 'ai',
+            },
+            {
+              title: 'Agency website updated on request',
+              text: 'New properties, sold properties, news: published by asking the assistant, reviewed before going live.',
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Owner area',
+              text: 'Management reports, rent receipts, works and documents in an online area, without sending them one by one.',
+              service: 'portals',
+            },
+            {
+              title: 'Answers for tenants',
+              text: 'An assistant that answers from the lease, the building rules and your procedures, citing its sources.',
+              service: 'docAssistant',
+            },
+          ],
+        },
+        trust: {
+          title: "Your clients' data protected",
+          text: 'Hosting in France, limited access, and personal data kept away from AI when it is not needed. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Are generated listings compliant?',
+            answer:
+              'Mandatory information (energy ratings, fees, price) comes from the property sheet, not from AI. The listing is reviewed before publication.',
+          },
+          {
+            question: 'Do I need to change my agency software?',
+            answer:
+              'No. The tools plug into your software when it has an API or an export; otherwise they work alongside it, on e-mail and documents.',
+          },
+          {
+            question: 'Which languages for listings?',
+            answer:
+              'All major languages. The translation uses your vocabulary and is reviewed for featured listings.',
+          },
+          {
+            question: 'Where to start?',
+            answer:
+              'With writing listings or sorting enquiries: two daily tasks where the time saved shows in the first week.',
+          },
+        ],
+      },
+      construction: {
+        name: 'Builders and trades',
+        summary: 'Quotes prepared from photos and measurements, dictated site reports, job tracking.',
+        link: 'See the use cases',
+        meta: {
+          title: 'AI and bespoke tools for builders and trades',
+          description:
+            'Quotes prepared from photos and measurements, dictated site reports, job tracking and a client area: AI and bespoke tools for construction.',
+        },
+        h1: 'Fewer evenings on quotes, site reports done on site.',
+        lead: 'Quotes priced in the evening, reports written after the day, photos to file, clients to keep informed: the paperwork of a building business often happens after work. Acolad Développement plugs AI into these tasks and builds the tool suited to your jobs.',
+        cta: 'Talk about your business',
+        pains: {
+          title: 'What takes time in a building business',
+          items: [
+            { title: 'Quotes', text: 'Measurements, quantities and prices to go over for every quote, often in the evening or at weekends.' },
+            {
+              title: 'Site reports',
+              text: 'Site meetings, snags and decisions to write up and send afterwards.',
+            },
+            {
+              title: 'Job tracking',
+              text: 'Schedule, crews, material orders and photos spread across phones, notebooks and spreadsheets.',
+            },
+            {
+              title: 'Clients',
+              text: 'Calls to ask how the job is going, documents to send more than once.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Quotes prepared from photos',
+              text: 'Photos, voice notes and measurements turned into a draft quote from your price list, to check before sending.',
+              service: 'ai',
+            },
+            {
+              title: 'Dictated site reports',
+              text: 'A voice message on site becomes a structured report, with snags and actions, sent to the right people.',
+              service: 'ai',
+            },
+            {
+              title: 'Job tracking',
+              text: 'Schedule, crews, orders, photos and snags in one tool, usable on a phone.',
+              service: 'apps',
+            },
+            {
+              title: 'Client area',
+              text: "The job's progress, photos, documents and invoices in an online area for each client.",
+              service: 'portals',
+            },
+            {
+              title: 'Price list changed without a developer',
+              text: 'New supplier prices, new items: asked for in plain language, tested in staging, live when you approve.',
+              service: 'aiChanges',
+            },
+            {
+              title: 'A tool instead of a subscription',
+              text: 'Quoting and invoicing software billed per user, replaced by a tool limited to your trade.',
+              service: 'replacement',
+            },
+          ],
+        },
+        trust: {
+          title: 'Your prices and jobs stay yours',
+          text: "The tool is hosted in France, the code belongs to you, and a quote's prices come from your price list, not from an AI estimate. The details are on the [security and data](page:security) page.",
+        },
+        faq: [
+          {
+            question: 'Can AI price a job from a photo?',
+            answer:
+              'It helps prepare the quote: spotting the items, picking up your notes and measurements. Quantities are checked on site and prices come from your price list; the quote is always reviewed before sending.',
+          },
+          {
+            question: 'Will my crews have to learn a new tool?',
+            answer:
+              'As little as possible: a voice message or a photo is enough for most uses, and the screens are limited to what is useful on site.',
+          },
+          {
+            question: 'Is a connection needed on site?',
+            answer:
+              'The tool works on a phone; entries made offline can be sent once the network is back, if this is planned from the start.',
+          },
+          {
+            question: 'Is it possible to start small?',
+            answer:
+              'Yes, with dictated reports or quotes, then job tracking. Each stage is usable on its own.',
+          },
+        ],
+      },
+      publicSector: {
+        name: 'Local authorities and public bodies',
+        summary: 'Drupal websites migrated and maintained, RGAA accessibility, multiple languages, easier publishing for departments.',
+        link: 'See the use cases',
+        meta: {
+          title: 'Websites for local authorities and public bodies',
+          description:
+            'Drupal website migration and maintenance, RGAA accessibility, multilingual websites and hosting in France for local authorities and public bodies.',
+        },
+        h1: 'Public websites that are accessible, up to date and easy to run.',
+        lead: 'A Drupal website at end of life, RGAA compliance to reach, content to offer in several languages, departments that want to publish without going through the webmaster: Acolad Développement has worked with public bodies since 2014, directly or on behalf of agencies, including on the websites of the city of Issy-les-Moulineaux, Université Paris-Saclay and the CNRS.',
+        cta: 'Talk about your website',
+        pains: {
+          title: 'What weighs on a public website',
+          items: [
+            {
+              title: "Drupal's end of life",
+              text: 'A version that no longer gets security fixes, and a migration to plan on a tight budget.',
+            },
+            {
+              title: 'Accessibility',
+              text: 'A legal duty to comply with the RGAA, an accessibility statement to publish and content to fix.',
+            },
+            {
+              title: 'Multiple languages',
+              text: 'Pages to offer in several languages for foreign audiences, and to keep current.',
+            },
+            {
+              title: 'Publishing',
+              text: 'Departments that depend on a webmaster for every news item or update.',
+            },
+          ],
+        },
+        useCases: {
+          title: 'What AI and bespoke tools can take on',
+          items: [
+            {
+              title: 'Drupal migration',
+              text: 'Drupal 7 to 10 migrated to Drupal 11 or to lighter tools, content and addresses carried over, by an Acquia-certified developer.',
+              service: 'drupal',
+            },
+            {
+              title: 'RGAA compliance',
+              text: 'Audit, fixes to the theme and templates, then maintenance so new pages stay compliant.',
+              service: 'tma',
+            },
+            {
+              title: 'Multilingual website',
+              text: 'Pages, news and procedures translated by AI with your vocabulary, reviewed, and translated again with every change.',
+              service: 'translation',
+            },
+            {
+              title: 'Publishing by departments',
+              text: 'Staff publish a news item or update a page by asking the assistant, with a review before going live.',
+              service: 'mcpAdmin',
+            },
+            {
+              title: 'Citizen portals',
+              text: 'Procedures, applications and request tracking in an accessible online area.',
+              service: 'portals',
+            },
+            {
+              title: 'Hosting in France',
+              text: 'Servers in France, off-site backups, monitoring and security updates.',
+              service: 'hosting',
+            },
+          ],
+        },
+        references: {
+          title: 'Public websites in production',
+          items: [
+            {
+              project: 'issy',
+              meta: 'via OWS · Drupal, TypeScript, RGAA',
+              text: "Technical lead and development of the city's website, to RGAA accessibility criteria.",
+            },
+            {
+              project: 'parisSaclay',
+              meta: 'Drupal · bilingual',
+              text: "The university's bilingual institutional website: news, courses, research and campus life.",
+            },
+            {
+              project: 'cnrs',
+              meta: '2020 – 2021 · via OWS · Drupal',
+              text: "Technical lead and development of CNRS's photo and video platform.",
+            },
+          ],
+        },
+        trust: {
+          title: 'Public data hosted in France',
+          text: 'Hosting in France, logged access, a GDPR-compliant processing agreement, and AI used only where it is supervised. The details are on the [security and data](page:security) page.',
+        },
+        faq: [
+          {
+            question: 'Should the website stay on Drupal?',
+            answer:
+              'Not necessarily. The [Drupal migration](page:drupal) page compares moving up to Drupal 11 with switching to lighter tools, and their cost over several years.',
+          },
+          {
+            question: 'Does the RGAA apply to every public website?',
+            answer:
+              'Public services and local authorities are subject to it, as are some companies. The audit gives the current compliance rate and the priority fixes.',
+          },
+          {
+            question: 'Is AI compatible with a public service?',
+            answer:
+              'Yes, if it is supervised: personal data kept out, suitable hosting, human review before publication, and users told when they are talking to an AI.',
+          },
+          {
+            question: 'Can you work with an agency?',
+            answer:
+              'Yes, as on several references: Acolad Développement works directly or on behalf of partner agencies.',
+          },
+        ],
+      },
+    },
+  },
+  guides: {
+    meta: {
+      title: 'Guides: AI, MCP servers and website migration',
+      description:
+        'Guides for informed decisions: what an MCP server is, how much AI costs a small business, how to leave WordPress without losing traffic.',
+    },
+    eyebrow: 'Guides',
+    h1: 'Clear answers before you start.',
+    lead: 'What an MCP server is, what AI really costs, how to leave WordPress: the questions asked most often before a project, with concrete answers and orders of magnitude.',
+    listTitle: 'All guides',
+    readLink: 'Read the guide',
+    updated: 'Updated {date}',
+    keyPointsTitle: 'In short',
+    servicesTitle: 'Related services',
+    othersTitle: 'Other guides',
+    relatedTitle: 'Going further',
+    items: {
+      guideMcp: {
+        name: 'What is an MCP server?',
+        summary: 'The standard that lets an AI assistant use your tools, explained without jargon, with its uses and its risks.',
+        meta: {
+          title: 'MCP server: definition, uses and security for a business',
+          description:
+            'What an MCP server (Model Context Protocol) is, what it lets you do with Claude or another assistant, and how to use it safely in a business.',
+        },
+        h1: 'What is an MCP server, and what is it for in a business?',
+        lead: 'An AI assistant can write and summarise, but it sees neither your customers, nor your files, nor your website. The Model Context Protocol (MCP) is the standard that gives it controlled access to your tools. Here is what it allows, how it works and how to use it safely.',
+        updatedAt: '2026-12-18',
+        readingTime: '6 min read',
+        keyPoints: [
+          'MCP is an open standard that connects an AI assistant to your tools.',
+          'The MCP server defines exactly what the AI is allowed to do.',
+          'The same server works with Claude and other compatible assistants.',
+          'Security rests on limited rights, human approval and a log.',
+        ],
+        sections: [
+          {
+            title: 'The problem MCP solves',
+            paragraphs: [
+              'Without MCP, using AI on your data means copy and paste: export a table, paste it into the conversation, copy the answer back into the tool. It is slow, error-prone, and until now every tool needed its own integration with every assistant.',
+              'The Model Context Protocol, published by Anthropic at the end of 2024 and then adopted by most major assistants and development tools, sets a common way to connect a tool to an AI. A tool connected once is connected for every compatible assistant.',
+            ],
+          },
+          {
+            title: 'How it works',
+            paragraphs: [
+              'Three parts are involved: the assistant (Claude, for example), the MCP server, and the tool (CRM, website, database). The MCP server describes a list of possible actions to the assistant: “find a customer”, “create a news draft”, “list unpaid invoices”.',
+              'When you ask a question, the assistant picks the useful action, the server runs it on your tool with its own rights and returns the result. The assistant never touches the database directly: it goes through the actions the server exposes, and only those.',
+            ],
+          },
+          {
+            title: 'What it allows, in practice',
+            paragraphs: [
+              'Query your tools in plain language: “which quotes sent last month got no reply?”. Act on them: create a ticket, update a record, publish a page. Chain several tools in one request: read an email, find the customer in the CRM, prepare the reply.',
+              'It is also a new way to run a website: instead of a back office, you ask the assistant for the change. See [website administration via MCP](page:mcpAdmin).',
+            ],
+          },
+          {
+            title: 'Existing server or bespoke?',
+            paragraphs: [
+              'Many vendors already publish an official MCP server for their software: that is the first place to look. Enabling it in the assistant is often enough.',
+              'A bespoke server makes sense for an internal tool or a business application, to combine several tools in one action, or to restrict rights more finely than the vendor’s server: read-only on some data, publishing reserved to some people.',
+            ],
+          },
+          {
+            title: 'The risks, and how to control them',
+            paragraphs: [
+              'The first risk is giving too many rights: a server that can delete everything will end up doing it on a misunderstood request. The rule is to expose as few actions as possible, read-only by default.',
+              'The second is prompt injection: an email or a web page read by the AI can contain malicious instructions. Actions that commit you (sending, publishing, paying, deleting) therefore go through human approval, and every action is logged. The safeguards are detailed on the [security and data](page:security) page.',
+            ],
+          },
+          {
+            title: 'Where to start',
+            paragraphs: [
+              'Pick a repetitive task that today means switching from one tool to another, check whether the vendor already offers an MCP server, then try it read-only before allowing any write. A prototype connected to your real tools is enough to judge the value: that is the approach of the [AI and automation](page:ai) service.',
+            ],
+          },
+        ],
+      },
+      guideAiCost: {
+        name: 'How much does AI cost a small business?',
+        summary: 'Subscriptions, usage, set-up: the three cost items, with figures and orders of magnitude.',
+        meta: {
+          title: 'How much does AI cost a small business? The figures',
+          description:
+            'Subscriptions, API usage costs and set-up: the real cost items of AI in a business, with worked examples and the levers to bring the bill down.',
+        },
+        h1: 'How much does AI cost a small business?',
+        lead: 'The cost of AI often scares people, yet for most uses in a small business it is counted in euros a month. What costs money is mainly the set-up. Here are the three items to plan for, worked examples and the levers to keep the bill under control.',
+        updatedAt: '2026-12-18',
+        readingTime: '7 min read',
+        keyPoints: [
+          'Three items: subscriptions, usage, set-up.',
+          'Processing an email with a mid-range model costs less than a cent.',
+          'Choosing the model and batch processing cut the bill.',
+          'The right calculation compares the total cost with the time actually saved.',
+        ],
+        sections: [
+          {
+            title: 'First item: subscriptions',
+            paragraphs: [
+              'Assistants such as Claude or ChatGPT are used by subscription, per person and per month. Plans for teams cost a few dozen euros per user per month, with terms suited to businesses: data not used for training, central account management.',
+              'It is the right starting point for individual use: writing, summarising, analysing a document. It is also what lets you use an [MCP server](page:guideMcp) connected to your tools.',
+            ],
+          },
+          {
+            title: 'Second item: usage',
+            paragraphs: [
+              'Automations (sorting emails, translation, generating documents) call AI through its API, billed by the volume of text processed, counted in tokens: about three quarters of a word. Text read costs less than text written.',
+              'In December 2026, a mid-range model such as Claude Sonnet 5.5 costs 2 dollars per million tokens read and 10 dollars per million tokens written; small models cost up to twenty times less. For 1,000 emails a month, each read (about 1,500 tokens) then summarised with a draft reply (about 300 tokens), the bill is about 6 dollars a month.',
+              'A web page of about 1,000 words is translated for a few cents. Even at high volume, a small business rarely uses more than a few dozen euros a month.',
+            ],
+          },
+          {
+            title: 'Third item: set-up',
+            paragraphs: [
+              'This is the main item: choosing the tasks to automate, connecting AI to your tools, writing the instructions, planning the safeguards and testing on your real data. It is counted in days of work, not in subscriptions.',
+              'To limit the risk, the approach starts with a prototype on a single task, quoted in advance, which measures the real gain and the usage cost before going further. Hosting the automations and following them up come on top.',
+            ],
+          },
+          {
+            title: 'Levers to control the bill',
+            paragraphs: [
+              'Choose the model for the task: a small model to classify or extract, a more powerful one only to write or reason. Batch what is not urgent: providers bill this mode at half price. Reuse the instructions common to every request with caching, which bills them at a fraction of the price.',
+              'Finally, cap spending with the provider and check usage every month: an automation stuck in a loop shows up at once.',
+            ],
+          },
+          {
+            title: 'The calculation that matters',
+            paragraphs: [
+              'The cost of AI is compared with the time saved, not with zero. If sorting 1,000 emails takes two minutes each, that is more than 30 hours a month. An automation that saves half of it quickly pays back its set-up, even with a usage of a few dozen euros.',
+              'Conversely, a rare task, or one that always needs human judgement, is not necessarily worth automating: the prototype is also there to say so. The [AI and automation](page:ai) service starts there.',
+            ],
+          },
+        ],
+      },
+      guideWordpress: {
+        name: 'Leaving WordPress without losing your rankings',
+        summary: 'When to leave, where to go, and how to keep your search engine positions during the migration.',
+        meta: {
+          title: 'Leaving WordPress without losing your search rankings',
+          description:
+            'When to leave WordPress, for which tools, and how to migrate content, addresses and rankings without loss: the steps of a successful migration.',
+        },
+        h1: 'Leaving WordPress without losing your rankings',
+        lead: 'Plugins to update every week, security flaws, a site that slows down: many WordPress sites cost more to maintain than they bring in. Here is when it is worth leaving, where to go, and how to migrate without losing your positions in search engines.',
+        updatedAt: '2026-12-18',
+        readingTime: '6 min read',
+        keyPoints: [
+          'Leaving makes sense when upkeep costs more than the site brings in.',
+          'A modern site without plugins is faster and safer.',
+          'Every old address must redirect to the new one.',
+          'Staying on WordPress is sometimes the right choice.',
+        ],
+        sections: [
+          {
+            title: 'Signs it is time to leave',
+            paragraphs: [
+              'Dozens of plugins to update, some no longer maintained. A page builder that weighs down every page. Premium licences to renew every year. Security alerts: the vast majority of published WordPress vulnerabilities concern plugins, not the core software.',
+              'If your site changes little and administration comes down to a few news items, you are paying to maintain a tool far more complex than your need.',
+            ],
+          },
+          {
+            title: 'Where to migrate',
+            paragraphs: [
+              'For a brochure or editorial site, a static site generated by a modern tool such as Astro is faster, has almost nothing to update and offers almost no grip to attacks. Content is managed through an [MCP server](page:mcpAdmin), by asking AI, or in a bespoke back office.',
+              'For a site with accounts, complex forms or business data, a Next.js or Node.js application takes over, with only the features that are used.',
+            ],
+          },
+          {
+            title: 'Keeping your rankings',
+            paragraphs: [
+              'This is the most important point. Before the migration, every address of the site is listed: pages, posts, categories, images, files. Each old address gets a permanent redirect (301) to the new one, and no page that receives traffic disappears without a redirect.',
+              'Titles, descriptions, image alternative texts and structured data are carried over as they are or improved. After the switch, Search Console checks that redirects work and that pages are re-indexed: a dip of a few days is normal, a lasting drop points to a missing redirect.',
+            ],
+          },
+          {
+            title: 'The steps of a migration',
+            paragraphs: [
+              'An audit first: content, plugins actually used, forms, traffic per page. Then content is moved by script, without re-entry, to a staging environment where each page is checked. The switch happens on an agreed date, with rollback possible, and redirects are checked in the following days.',
+              'The approach is detailed on the [WordPress migration](page:wordpress) page.',
+            ],
+          },
+          {
+            title: 'When to stay on WordPress',
+            paragraphs: [
+              'A complex WooCommerce shop, a team of editors used to the tool, a business plugin with no equivalent: in these cases, a slimmed-down WordPress, with fewer plugins and regular maintenance, is often still the best choice. The audit is also there to say so.',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  security: {
+    meta: {
+      title: 'Security and data: AI, code and hosting',
+      description:
+        'How your data is protected: choice of AI provider, limited rights for MCP servers, staging, hosting in France and GDPR.',
+    },
+    eyebrow: 'Security and data',
+    h1: 'What AI can see, what it can do, and where your data is.',
+    lead: 'Connecting AI to your tools, or letting it change an application, raises legitimate questions. Here are the rules applied on every project, from the data given to models to hosting.',
+    sections: [
+      {
+        title: 'Data given to AI',
+        items: [
+          {
+            title: 'The right provider, the right contract',
+            text: 'Models are used through business plans whose contract rules out training on your data. When a constraint requires it, a model hosted in Europe is chosen.',
+          },
+          {
+            title: 'The minimum needed',
+            text: 'Each task only receives the information it needs. Personal data is left out or pseudonymised when it is not useful.',
+          },
+          {
+            title: 'Limited retention',
+            text: 'Exchanges with AI are only kept as long as needed to follow up and correct the automations.',
+          },
+        ],
+      },
+      {
+        title: 'What AI is allowed to do',
+        items: [
+          {
+            title: 'Limited rights',
+            text: 'An [MCP server](page:guideMcp) exposes a closed list of actions, read-only by default. What is not planned is impossible, even when asked.',
+          },
+          {
+            title: 'Human approval',
+            text: 'Actions that commit you (sending, publishing, paying, deleting) wait for approval. AI prepares, a person decides.',
+          },
+          {
+            title: 'A log of every action',
+            text: 'Every action is recorded with the request it came from and its author, to understand and correct.',
+          },
+          {
+            title: 'Hidden instructions',
+            text: 'An email or a page read by AI can contain malicious instructions: external content never triggers a sensitive action on its own.',
+          },
+        ],
+      },
+      {
+        title: 'Code and releases',
+        items: [
+          {
+            title: 'The code is yours',
+            text: 'The code lives in a repository in your name. Nothing is locked, even if you change provider.',
+          },
+          {
+            title: 'Staging and go / no-go',
+            text: 'Every change, whether it comes from a developer or an AI agent, goes through tests and staging before your approval. See [AI-driven changes](page:aiChanges).',
+          },
+          {
+            title: 'Secrets out of reach',
+            text: 'Passwords, API keys and server access are never in the code nor reachable by the AI agent.',
+          },
+          { title: 'Rollback', text: 'Every release can be undone in a few minutes.' },
+        ],
+      },
+      {
+        title: 'Hosting and GDPR',
+        items: [
+          {
+            title: 'Hosted in France',
+            text: 'Servers in France with a French host, off-site backups, HTTPS and security updates. See [hosting](page:hosting).',
+          },
+          {
+            title: 'A data processing agreement',
+            text: 'When Acolad Développement processes personal data for you, its commitments are written in a contract that complies with Article 28 of the GDPR.',
+          },
+          {
+            title: 'Transparency towards your users',
+            text: 'An assistant that answers your customers introduces itself as an AI, as the European AI Act requires.',
+          },
+        ],
+      },
+    ],
+    servicesTitle: 'The services involved',
+    faq: [
+      {
+        question: 'Is my data used to train the models?',
+        answer:
+          'No: only plans whose contract rules it out are used. This is checked before each project and stated in the proposal.',
+      },
+      {
+        question: 'Can AI be used without data leaving Europe?',
+        answer:
+          'Yes, with models hosted in the European Union. The choice is made when scoping, with its consequences on quality and cost.',
+      },
+      {
+        question: 'What happens if AI gets it wrong?',
+        answer:
+          'Actions that commit you are approved by a person and every action is logged: a mistake is visible, understood and corrected. When in doubt, an automation stops and asks rather than acting.',
+      },
+      {
+        question: 'Is professional secrecy compatible with AI?',
+        answer:
+          'Yes, with the precautions described here. That is the case of [accounting firms](page:accounting), bound by professional secrecy.',
+      },
+    ],
   },
   work: {
     meta: {

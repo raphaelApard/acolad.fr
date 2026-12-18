@@ -1,6 +1,25 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, pillarIds, serviceIds, subServices, type Lang, type PageId } from '../../src/site';
+import {
+  alternates,
+  getSite,
+  guideIds,
+  href,
+  isGuideId,
+  isSectorId,
+  isServiceId,
+  langs,
+  pageIds,
+  pageMeta,
+  pageTitle,
+  pillarIds,
+  sectorIds,
+  sectorServices,
+  serviceIds,
+  subServices,
+  type Lang,
+  type PageId,
+} from '../../src/site';
 
 const fr = getSite('fr');
 const en = getSite('en');
@@ -10,14 +29,15 @@ const origin = 'https://www.acolad.fr';
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 1200;
 
 function meta(lang: Lang, id: PageId) {
-  const site = getSite(lang);
-  if (isServiceId(id)) return site.services[id].meta;
-  return site[id].meta;
+  return pageMeta(getSite(lang), id);
 }
 
 function h1(lang: Lang, id: PageId) {
   const site = getSite(lang);
-  return isServiceId(id) ? site.services[id].h1 : site[id].h1;
+  if (isServiceId(id)) return site.services[id].h1;
+  if (isSectorId(id)) return site.sectors.items[id].h1;
+  if (isGuideId(id)) return site.guides.items[id].h1;
+  return site[id].h1;
 }
 
 // Scroll reveals fade blocks in, and axe would measure the contrast of a half-faded block. It
@@ -209,14 +229,38 @@ test('lists the services of a pillar on its page, and names the pillar on theirs
   await expect(page.getByRole('main').getByRole('link', { name: fr.services.migration.name })).toHaveAttribute('href', href('migration', 'fr'));
 });
 
+test('links trades and services both ways, and lists every trade and guide', async ({ page }) => {
+  await page.goto(href('sectors', 'fr'));
+  for (const id of sectorIds) {
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+  for (const id of sectorIds) {
+    await page.goto(href(id, 'fr'));
+    for (const service of sectorServices[id]) {
+      expect(await page.getByRole('main').locator(`a[href="${href(service, 'fr')}"]`).count()).toBeGreaterThanOrEqual(1);
+    }
+    await page.goto(href(sectorServices[id][0]!, 'fr'));
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+  await page.goto(href('guides', 'fr'));
+  for (const id of guideIds) {
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+});
+
 test('marks the current page in the menu', async ({ page }) => {
   await page.goto(href('tma', 'fr'));
   // By id: on mobile the menu is folded, so it has no accessible role to look up.
   const nav = page.locator('#main-nav');
-  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.services.tma.card.title);
+  // A service link also carries its one-line description.
+  await expect(nav.locator('ul a[aria-current="page"]')).toContainText(fr.services.tma.card.title);
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);
+  // Each trade is marked in the trades panel, and the panel's button carries the section.
+  await page.goto(href('cutting', 'fr'));
+  await expect(nav.locator('ul a[aria-current="page"]')).toContainText(fr.sectors.items.cutting.name);
+  await expect(nav.locator('[aria-controls="sectors-menu"]')).toHaveClass(/is-current/);
 });
 
 test('opens the services from the menu and closes them with Escape', async ({ page }) => {
@@ -235,7 +279,22 @@ test('opens the services from the menu and closes them with Escape', async ({ pa
   await link.click();
   await expect(page).toHaveURL(href('tma', 'fr'));
   // On a service page the button carries the current section.
-  await expect(page.locator('#main-nav .submenu-button')).toHaveClass(/is-current/);
+  await expect(page.locator('#main-nav [aria-controls="services-menu"]')).toHaveClass(/is-current/);
+});
+
+test('opens one menu panel at a time and leads to every trade', async ({ page }) => {
+  await page.goto('/');
+  if (isMobile(page)) await page.getByRole('button', { name: fr.ui.openMenu }).click();
+  const services = page.getByRole('button', { name: fr.nav.services });
+  const sectors = page.getByRole('button', { name: fr.nav.sectors });
+  await services.click();
+  await sectors.click();
+  await expect(services).toHaveAttribute('aria-expanded', 'false');
+  await expect(sectors).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator('#sectors-menu');
+  for (const id of sectorIds) await expect(panel.locator(`a[href="${href(id, 'fr')}"]`)).toBeVisible();
+  await panel.getByRole('link', { name: fr.nav.sectorsAll }).click();
+  await expect(page).toHaveURL(href('sectors', 'fr'));
 });
 
 test('switches language on the same page and remembers the choice', async ({ page, context }) => {

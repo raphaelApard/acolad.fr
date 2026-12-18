@@ -209,8 +209,17 @@ a:hover {
 }
 
 .section--dark .small,
-.on-dark .small {
+.on-dark .small,
+.section--dark .body {
   color: var(--color-dark-muted);
+}
+
+.section--dark .body a {
+  color: var(--color-surface);
+}
+
+.section--dark .body a:hover {
+  color: var(--color-dark-accent);
 }
 
 .meta {
@@ -436,6 +445,24 @@ html {
   color: var(--color-accent);
 }
 
+/* The bar keeps each top-level item on one line. */
+.site-nav > ul > li > a,
+.submenu-button {
+  white-space: nowrap;
+}
+
+/* Just above the folding width, the items sit closer so the whole bar fits. */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .site-nav,
+  .site-nav > ul {
+    gap: 0 14px;
+  }
+
+  .site-nav {
+    font-size: 14.5px;
+  }
+}
+
 /* Services: a button opening a panel of the service pages under the whole header. Without
    JavaScript the panel opens on hover and on focus instead. */
 .submenu-button {
@@ -467,13 +494,13 @@ html {
   left: 50%;
   z-index: 10;
   display: none;
-  gap: 20px;
+  flex-direction: column;
   width: min(var(--container-max) - 2 * var(--gutter), 100% - 2 * var(--gutter));
-  padding: 16px;
+  overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
-  box-shadow: 0 18px 40px rgb(11 18 32 / 0.12);
+  box-shadow: 0 24px 48px rgb(11 18 32 / 0.14);
   transform: translateX(-50%);
 }
 
@@ -486,61 +513,51 @@ html {
   display: flex;
 }
 
+/* On wide screens only: below, the panel is part of the menu's flow. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .submenu-button[aria-expanded='true'] + .submenu {
+    animation: submenu-in 0.18s ease-out;
+  }
+}
+
+@keyframes submenu-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+/* Three pillars side by side, each with the same number of services under it. */
 .site-nav .submenu-list {
   display: grid;
-  flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
   align-items: stretch;
-  gap: 4px;
+  gap: 0;
+  padding: 12px;
 }
 
-.site-nav .submenu-list a {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 4px;
-  height: 100%;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
+/* Each pillar spans the two rows of the list, so headings and services line up across columns. */
+.submenu-pillar {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: 8px;
+  padding: 0 8px;
 }
 
-.site-nav .submenu-list a:hover,
-.site-nav .submenu-list a[aria-current='page'] {
-  background: var(--color-mist);
-}
-
-/* A pillar with services of its own lists them under its link, as smaller links. */
-.site-nav .submenu-list > li {
-  display: flex;
-  flex-direction: column;
-}
-
-.site-nav .submenu-list > li > a {
-  height: auto;
-}
-
-.site-nav .submenu-list > li > a:only-child {
-  flex: 1;
-}
-
-.site-nav .submenu-subs {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
-  margin: 4px 0 0 16px;
-  padding-left: 12px;
+.submenu-pillar + .submenu-pillar {
   border-left: 1px solid var(--color-border);
 }
 
-.site-nav .submenu-subs a {
-  flex-direction: row;
-  align-items: center;
-  height: auto;
-  min-height: 0;
-  padding: 6px 10px;
-  font-size: 14px;
-  font-weight: 500;
+.site-nav .submenu-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 14px 12px;
+  border-radius: var(--radius-md);
 }
 
 .submenu-number {
@@ -550,47 +567,161 @@ html {
 }
 
 .submenu-title {
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .submenu-text {
-  font-size: 14px;
+  grid-column: 2;
+  font-size: 13.5px;
   font-weight: 400;
   line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.site-nav .submenu-head:hover,
+.site-nav .submenu-head[aria-current='page'] {
+  background: var(--color-mist);
+}
+
+.site-nav .submenu-subs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* A service: its name, one line about it, and a bar marking the page being shown. */
+.site-nav .submenu-sub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+}
+
+.submenu-sub-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.submenu-sub-text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.site-nav .submenu-sub:hover,
+.site-nav .submenu-sub[aria-current='page'] {
+  background: var(--color-mist);
+}
+
+.site-nav .submenu-sub[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+/* Third level: the parts of a service, as chips under it. */
+.site-nav .submenu-leaves {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 8px;
+}
+
+.site-nav .submenu-leaves a {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--color-text);
 }
 
-.submenu-cta {
+.site-nav .submenu-leaves a:hover,
+.site-nav .submenu-leaves a[aria-current='page'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+/* The trades: one link each, with the line that sums up what changes for them. */
+.site-nav .submenu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 12px;
+}
+
+.site-nav .submenu-grid > li {
   display: flex;
-  flex: 0 0 280px;
-  flex-direction: column;
-  gap: 10px;
-  padding: 22px;
-  border-radius: var(--radius-md);
-  background: var(--color-ink);
 }
 
-.submenu-cta-title {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--color-surface);
+.submenu--sectors .submenu-sub {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
 }
 
-.submenu-cta-text {
+/* Foot of the panel: shortcuts, and the call to action. */
+.submenu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-mist);
+}
+
+.submenu-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
   font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-dark-muted);
+}
+
+.submenu-foot-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.site-nav .submenu-shortcuts a {
+  min-height: 36px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
 }
 
 .site-nav .submenu-cta-link {
   justify-content: center;
   gap: 8px;
-  margin-top: auto;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: var(--radius-md);
   background: var(--color-accent);
   color: var(--color-surface);
@@ -600,12 +731,6 @@ html {
 .site-nav .submenu-cta-link:hover {
   background: var(--color-accent-hover);
   color: var(--color-surface);
-}
-
-@media (max-width: 1099px) {
-  .site-nav .submenu-cta {
-    flex-basis: 240px;
-  }
 }
 
 .site-nav .nav-cta {
@@ -747,9 +872,7 @@ html {
 
   .site-nav .submenu {
     position: static;
-    flex-direction: column;
     width: auto;
-    padding: 0 0 0 16px;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -760,45 +883,118 @@ html {
     display: flex;
   }
 
+  /* That open menu is taller than a phone screen: a sticky header would cover the page. */
+  :root:not(.js) .site-header {
+    position: static;
+  }
+
   .site-nav .submenu-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 0 0 8px;
+  }
+
+  .submenu-pillar {
     display: flex;
     flex-direction: column;
+    grid-row: auto;
     gap: 0;
-  }
-
-  .site-nav .submenu-list a {
-    flex-direction: row;
-    align-items: center;
     padding: 0;
-    border-radius: 0;
   }
 
-  .site-nav .submenu-list a:hover,
-  .site-nav .submenu-list a[aria-current='page'] {
+  .submenu-pillar + .submenu-pillar {
+    border-left: 0;
+  }
+
+  .site-nav .submenu-list li {
+    border-top: 0;
+  }
+
+  .site-nav .submenu-head {
+    min-height: 48px;
+    padding: 8px 0;
+  }
+
+  .site-nav .submenu-head:hover,
+  .site-nav .submenu-head[aria-current='page'] {
     background: none;
   }
 
-  .submenu-title {
-    font-weight: inherit;
+  .submenu-text,
+  .submenu-sub-text,
+  .submenu-foot,
+  .submenu-shortcuts {
+    display: none;
+  }
+
+  .site-nav .submenu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-left: 4px;
+    padding: 0 0 0 14px;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .site-nav .submenu-grid > li {
+    border-top: 0;
+  }
+
+  .submenu--sectors .submenu-sub {
+    padding: 0;
+  }
+
+  /* Below the trades, the link to all of them stays: a plain link, not a button. */
+  .submenu--sectors .submenu-foot {
+    display: flex;
+    padding: 0 0 8px 19px;
+    border-top: 0;
+    background: none;
+  }
+
+  .site-nav .submenu--sectors .submenu-cta-link {
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    color: var(--color-accent);
   }
 
   .site-nav .submenu-subs {
-    margin: 0;
-    padding: 0 0 0 16px;
-    border: 0;
+    margin-left: 4px;
+    padding: 0 0 0 14px;
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
   }
 
-  .site-nav .submenu-subs a {
+  .site-nav .submenu-sub {
+    justify-content: center;
     min-height: 44px;
     padding: 0;
-    font-size: inherit;
-    font-weight: inherit;
-    color: var(--color-text-muted);
   }
 
-  .submenu-number,
-  .submenu-text,
-  .submenu-cta {
+  .submenu-sub-title {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .site-nav .submenu-sub:hover,
+  .site-nav .submenu-sub[aria-current='page'] {
+    background: none;
+  }
+
+  .site-nav .submenu-sub[aria-current='page']::before {
+    left: -15px;
+  }
+
+  .site-nav .submenu-leaves {
+    padding: 0 0 10px;
+  }
+
+  .site-nav .submenu-leaves a {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  .submenu-number {
     display: none;
   }
 
@@ -1503,16 +1699,16 @@ a.project-card:hover .project-name {
   gap: 48px;
 }
 
-/* Four equal columns. In between, the about block goes on top so Services, Company and
-   Contact still share one line; small screens stack everything. */
+/* Five equal columns. In between, the about block goes on top so Services, Resources,
+   Company and Contact still share one line; small screens stack everything. */
 .site-footer .columns {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  --grid-gap: 40px 48px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --grid-gap: 40px 40px;
 }
 
 @media (max-width: 1023px) {
   .site-footer .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     --grid-gap: 40px 32px;
   }
 

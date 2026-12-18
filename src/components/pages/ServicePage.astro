@@ -1,12 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Arrow from '../Arrow.astro';
+import Faq from '../Faq.astro';
+import LinkCards from '../LinkCards.astro';
 import ProjectCard from '../ProjectCard.astro';
 import Steps from '../Steps.astro';
 import VersionTimeline from '../VersionTimeline.astro';
-import { href, pageTitle, parentService, subServices, type ServiceId, type SiteContent } from '../../site';
+import { guidesOf, href, pageTitle, parentService, sectorsOf, subServices, type ServiceId, type SiteContent } from '../../site';
+import { guideCard, sectorCard } from '../../site/cards';
 import { serviceGraph } from '../../site/jsonld';
-import { rich } from '../../site/rich';
 
 interface Props {
   site: SiteContent;
@@ -143,19 +145,8 @@ const subs = subServices(id);
     )
   }
 
-  <section class="section section--mist">
-    <div class="container stack" style="--stack-gap: 40px">
-      <h2 class="title">{ui.faqTitle}</h2>
-      <div class="grid faq">
-        {
-          service.faq.map(({ question, answer }) => (
-            <div>
-              <h3>{question}</h3>
-              <p class="small" set:html={rich(answer, lang)} />
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <LinkCards title={site.sectors.relatedTitle} eyebrow={site.nav.sectors} cards={sectorsOf(id).map((sector) => sectorCard(site, sector))} />
+  <LinkCards title={site.guides.relatedTitle} eyebrow={site.nav.guides} cards={guidesOf(id).map((guide) => guideCard(site, guide))} />
+
+  <Faq title={ui.faqTitle} faq={service.faq} lang={lang} />
 </Base>

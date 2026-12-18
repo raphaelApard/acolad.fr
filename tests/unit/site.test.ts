@@ -6,15 +6,21 @@ import {
   alternates,
   getSite,
   href,
-  isServiceId,
   langs,
   maxDescriptionLength,
   maxTitleLength,
+  guideIds,
+  guideServices,
+  guidesOf,
   pageIds,
+  pageMeta,
   pageTitle,
   parentService,
   pillarIds,
   routeParam,
+  sectorIds,
+  sectorServices,
+  sectorsOf,
   serviceIds,
   subServices,
   type ServiceId,
@@ -73,9 +79,16 @@ describe('site content (src/site)', () => {
       if (isPillar(id)) expect(parentService[id], id).toBeUndefined();
       else expect(pillarIds, id).toContain(ancestorServices(id).at(-1));
     }
-    expect(subServices('hosting')).toEqual(['tma', 'migration']);
+    expect(subServices('ai')).toEqual(['translation', 'mcpAdmin', 'docAssistant']);
+    expect(subServices('apps')).toEqual(['portals', 'dataPlatforms', 'aiChanges']);
+    expect(subServices('hosting')).toEqual(['goLive', 'tma', 'migration']);
     expect(subServices('migration')).toEqual(['drupal', 'wordpress', 'replacement']);
     expect(ancestorServices('wordpress')).toEqual(['migration', 'hosting']);
+  });
+
+  it('gives every pillar as many services, so the menu columns line up', () => {
+    const counts = pillarIds.map((id) => subServices(id).length);
+    expect(new Set(counts).size, String(counts)).toBe(1);
   });
 
   it('titles the sub-services of every service that has some', () => {
@@ -107,9 +120,30 @@ describe('site content (src/site)', () => {
     ['en', en],
   ])('keeps titles and descriptions short enough for a search result (%s)', (_, site) => {
     for (const id of pageIds) {
-      const meta = isServiceId(id) ? site.services[id].meta : site[id].meta;
+      const meta = pageMeta(site, id);
       expect(pageTitle(site, meta).length, meta.title).toBeLessThanOrEqual(maxTitleLength);
       expect(meta.description.length, meta.description).toBeLessThanOrEqual(maxDescriptionLength);
+    }
+  });
+
+  it('leads every use case of a trade to one of its services, and uses them all', () => {
+    for (const site of [fr, en]) {
+      for (const id of sectorIds) {
+        const used = new Set(site.sectors.items[id].useCases.items.map(({ service }) => service));
+        expect([...used].sort(), id).toEqual([...sectorServices[id]].sort());
+      }
+    }
+  });
+
+  it('lists trades and guides back on the services they lead to', () => {
+    for (const id of sectorIds) for (const service of sectorServices[id]) expect(sectorsOf(service)).toContain(id);
+    for (const id of guideIds) for (const service of guideServices[id]) expect(guidesOf(service)).toContain(id);
+    expect(sectorsOf('goLive')).toEqual([]);
+  });
+
+  it('dates every guide with a real day', () => {
+    for (const site of [fr, en]) {
+      for (const id of guideIds) expect(Number.isNaN(Date.parse(site.guides.items[id].updatedAt)), id).toBe(false);
     }
   });
 
@@ -133,6 +167,13 @@ describe('routes', () => {
     expect(routeParam('home', 'fr')).toBeUndefined();
     expect(href('tma', 'fr')).toBe('/tma/');
     expect(href('tma', 'en')).toBe('/en/application-maintenance/');
+  });
+
+  it('nests the new service pages under their pillar', () => {
+    expect(href('translation', 'fr')).toBe('/integration-ia/traduction-site/');
+    expect(href('goLive', 'en')).toBe('/en/hosting/ai-built-app-go-live/');
+    expect(href('cutting', 'fr')).toBe('/metiers/atelier-decoupe/');
+    expect(href('guideMcp', 'en')).toBe('/en/guides/mcp-server/');
   });
 
   it('keeps the addresses of the former legal pages and case study', () => {
