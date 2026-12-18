@@ -7,7 +7,9 @@
 // in global.css. The clock below only starts once it is over.
 //
 // The progress bar is the clock: the segment of the pair that is up fills while it holds, and
-// the end of that fill calls the next pair. Pausing the bar therefore pauses everything.
+// the end of that fill calls the next pair. Holding the bar therefore holds everything.
+//
+// Under reduced motion nothing moves: the first pair stays, as on a page without JavaScript.
 
 /** Milliseconds. Keep in step with the transitions in global.css. */
 const ENTER_AFTER = 400; // the next pair rises once the last words have all but left
@@ -15,17 +17,12 @@ const LEAVE = 900; // by then every word of the pair that left is out of sight
 
 const INTRO = 2850; // the load intro, see "Hero intro" in global.css
 
-/** Seconds a pair stays up when the pairs only cross-fade. */
-const CALM_HOLD = 5;
-
 function start(root: HTMLElement) {
-  const toggle = root.querySelector<HTMLButtonElement>('[data-punch-toggle]');
   const pairs = [...root.querySelectorAll<HTMLElement>('[data-punch-pair]')];
   const segments = [...root.querySelectorAll<HTMLElement>('[data-punch-segment]')];
-  if (!toggle || pairs.length < 2 || segments.length !== pairs.length) throw new Error('punchlines: incomplete markup');
+  if (pairs.length < 2 || segments.length !== pairs.length) throw new Error('punchlines: incomplete markup');
 
   let index = 0;
-  let paused = false;
 
   const showProgress = () => {
     segments.forEach((segment, at) => {
@@ -34,28 +31,8 @@ function start(root: HTMLElement) {
     });
   };
 
-  const setPaused = (value: boolean) => {
-    paused = value;
-    toggle.toggleAttribute('data-paused', paused);
-    toggle.setAttribute('aria-label', (paused ? toggle.dataset.play : toggle.dataset.pause) ?? '');
-  };
-
-  // Reduced motion: nothing moves until asked, and then the pairs only cross-fade.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let timer = 0;
-    root.classList.add('is-calm', 'is-ready');
-    setPaused(true);
-    showProgress();
-    toggle.addEventListener('click', () => {
-      setPaused(!paused);
-      clearInterval(timer);
-      if (paused) return;
-      timer = window.setInterval(() => {
-        index = (index + 1) % pairs.length;
-        pairs.forEach((pair, at) => pair.classList.toggle('is-in', at === index));
-        showProgress();
-      }, CALM_HOLD * 1000);
-    });
+    root.classList.add('is-static');
     return;
   }
 
@@ -70,10 +47,10 @@ function start(root: HTMLElement) {
     setTimeout(() => leaving.classList.remove('is-out'), LEAVE);
   };
 
-  // Paused, off screen, in a background tab or during the load intro, the pair that is up stays.
+  // Off screen, in a background tab or during the load intro, the pair that is up stays.
   let visible = true;
   let intro = document.documentElement.classList.contains('hero-intro');
-  const hold = () => root.classList.toggle('is-held', intro || paused || !visible || document.hidden);
+  const hold = () => root.classList.toggle('is-held', intro || !visible || document.hidden);
   if (intro) {
     setTimeout(() => {
       intro = false;
@@ -85,10 +62,6 @@ function start(root: HTMLElement) {
 
   root.addEventListener('animationend', (event) => {
     if (event.animationName === 'punch-fill') next();
-  });
-  toggle.addEventListener('click', () => {
-    setPaused(!paused);
-    hold();
   });
   new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? true;

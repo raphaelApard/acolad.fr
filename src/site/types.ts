@@ -103,7 +103,7 @@ export interface Service {
   cta: string;
   coverTitle: string;
   cover: TitledText[];
-  /** Pillar with services of its own: heading of their cards, after what the pillar covers. */
+  /** Service with services of its own: heading of their cards, after what the service covers. */
   subServicesTitle?: string;
   /** Drupal page only, between the hero and what the service covers. */
   versions?: VersionTimeline;
@@ -166,9 +166,6 @@ export interface SiteContent {
     /** Played in turn by the hero animation: each pair is a statement, then what completes it. */
     punchlines: {
       pairs: [string, string][];
-      /** Accessible names of the button that stops and restarts the animation. */
-      pause: string;
-      play: string;
     };
     lead: string;
     primaryCta: string;

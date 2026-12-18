@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { business } from '../../src/content/business';
 import { describe, expect, it } from 'vitest';
 import {
+  ancestorServices,
   alternates,
   getSite,
   href,
@@ -67,17 +68,19 @@ describe('site content (src/site)', () => {
     }
   });
 
-  it('attaches every other service to a pillar', () => {
+  it('attaches every other service to a pillar, directly or through another service', () => {
     for (const id of serviceIds) {
       if (isPillar(id)) expect(parentService[id], id).toBeUndefined();
-      else expect(pillarIds, id).toContain(parentService[id]);
+      else expect(pillarIds, id).toContain(ancestorServices(id).at(-1));
     }
-    expect(subServices('hosting')).toEqual(['tma', 'drupal']);
+    expect(subServices('hosting')).toEqual(['tma', 'migration']);
+    expect(subServices('migration')).toEqual(['drupal', 'wordpress', 'replacement']);
+    expect(ancestorServices('wordpress')).toEqual(['migration', 'hosting']);
   });
 
-  it('titles the sub-services of every pillar that has some', () => {
+  it('titles the sub-services of every service that has some', () => {
     for (const site of [fr, en]) {
-      for (const id of pillarIds) {
+      for (const id of serviceIds) {
         if (subServices(id).length > 0) expect(site.services[id].subServicesTitle, id).toBeTruthy();
       }
     }

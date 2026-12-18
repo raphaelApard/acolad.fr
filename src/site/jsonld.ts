@@ -1,5 +1,5 @@
 import { business } from '../content/business';
-import { defaultLang, href, langs, parentService, serviceIds, shareImagePath, type PageId, type ServiceId } from './routes';
+import { ancestorServices, defaultLang, href, langs, serviceIds, shareImagePath, type PageId, type ServiceId } from './routes';
 import type { SiteContent } from './types';
 
 // Structured data. The @ids are shared by every locale and page so search engines see one
@@ -138,7 +138,7 @@ export function homeGraph(content: SiteContent, site: URL): object {
 /** Service page: the service, offered by the company, its questions and answers, and its trail. */
 export function serviceGraph(content: SiteContent, serviceId: ServiceId, site: URL): object {
   const service = content.services[serviceId];
-  const parent = parentService[serviceId];
+  const ancestors = ancestorServices(serviceId).reverse();
   const url = abs(href(serviceId, content.lang), site);
   return {
     '@context': 'https://schema.org',
@@ -169,7 +169,7 @@ export function serviceGraph(content: SiteContent, serviceId: ServiceId, site: U
       breadcrumb(
         content,
         [
-          ...(parent ? [{ name: content.services[parent].name, page: parent }] : []),
+          ...ancestors.map((id) => ({ name: content.services[id].name, page: id })),
           { name: service.name, page: serviceId },
         ],
         site,

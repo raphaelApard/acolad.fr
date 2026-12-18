@@ -58,10 +58,8 @@ export const en: SiteContent = {
       pairs: [
         ['AI plugged into your tools.', 'Workflows, agents, MCP server.'],
         ['Tailor-made applications.', 'Designed for your trade.'],
-        ['Hosted and maintained.', 'By the person who knows the code.'],
+        ['Hosted and maintained.', 'With the same contact throughout.'],
       ],
-      pause: 'Pause the animation',
-      play: 'Restart the animation',
     },
     lead: 'Acolad Développement connects AI to the tools your business already uses to automate what can be automated, builds the business applications you are missing, then hosts and maintains them. A single point of contact, within reach of small businesses.',
     primaryCta: 'Talk about your project',
@@ -333,43 +331,148 @@ export const en: SiteContent = {
         },
       ],
     },
-    drupal: {
-      name: 'Drupal maintenance',
-      navLabel: 'Drupal',
-      navText: 'Up to date and secure, from Drupal 7 to Drupal 11.',
+    migration: {
+      name: 'Migration',
+      navLabel: 'Migration',
+      navText: 'Drupal, WordPress or SaaS to modern tools.',
       card: {
-        title: 'Drupal maintenance',
-        text: 'Your Drupal site kept up to date, secure and ready for the next version, from Drupal 7 to Drupal 11.',
-        points: ['Core and module updates', 'Version and content migrations', 'Acquia-certified developer'],
-        link: 'Explore Drupal maintenance',
+        title: 'Migration',
+        text: 'Your Drupal or WordPress site, or a paid software subscription, moved to modern tools: managed in plain language through MCP, with a custom back office when one helps.',
+        points: [
+          'Drupal and WordPress to modern tools',
+          'Managed through MCP, back office on request',
+          'SaaS software replaced with custom tools',
+        ],
+        link: 'Explore migration',
       },
-      contactOption: 'Maintain or migrate a Drupal site',
+      contactOption: 'Migrate a site or an existing tool',
       meta: {
-        title: 'Drupal maintenance in Toulouse: updates, security, migration',
+        title: 'Drupal, WordPress and SaaS migration to modern tools',
         description:
-          'Maintenance of Drupal 7 to 11 sites by an Acquia-certified developer: security updates, version migration, custom modules, headless Drupal.',
+          'Migration of Drupal and WordPress sites and SaaS software to modern tools: managed through MCP, custom back office, content and SEO carried over.',
       },
-      eyebrow: 'Drupal maintenance',
-      h1: 'Drupal maintenance: a site that is up to date, secure and ready for the next version.',
-      lead: 'Drupal has been part of Acolad Développement since it was founded: institutional sites, multilingual platforms, headless Drupal. Maintenance covers updates, security, migrations and enhancements to your site.',
-      cta: 'Have your Drupal site audited',
+      eyebrow: 'Migration',
+      h1: 'Move to modern tools that you manage in plain language.',
+      lead: 'A CMS that is heavy to maintain, plugins to update without end, a subscription that goes up every year: Acolad Développement moves your content and data to modern, fast and lean tools. You manage them by asking an AI assistant through an MCP server, and a custom back office is added when a screen is more practical.',
+      cta: 'Discuss your migration',
       coverTitle: 'What the service covers',
       cover: [
         {
-          title: 'Security updates',
-          text: 'Monitoring of Drupal security advisories, patches for core and contributed modules.',
+          title: 'Modern tools',
+          text: 'Static sites or Astro, Next.js and Node.js applications: faster, more secure, with far fewer parts to update.',
         },
         {
-          title: 'Version migration',
-          text: 'From Drupal 7, 8 or 9 to Drupal 10 and 11: content, custom modules and theme.',
+          title: 'Managed through MCP',
+          text: 'Edit a page, publish a news item or fix a price by asking Claude or another assistant: an MCP server gives the AI limited access to your content.',
         },
         {
-          title: 'Custom modules',
-          text: 'Specific features, roles and permissions, editorial workflows, connectors.',
+          title: 'Back office on request',
+          text: 'When a screen is more practical, a back office is built for your exact tasks, without the clutter of a general-purpose tool.',
         },
-        { title: 'Theme and accessibility', text: 'Twig and SCSS integration to RGAA accessibility criteria.' },
-        { title: 'Headless Drupal', text: 'JSON:API and React, Next.js or Angular applications fed by Drupal.' },
-        { title: 'Search and performance', text: 'Apache Solr, caching strategy and Core Web Vitals monitoring.' },
+        {
+          title: 'Content and data carried over',
+          text: 'Pages, media, accounts and history extracted, cleaned and imported by script, checkable before the switch.',
+        },
+        {
+          title: 'Search rankings kept',
+          text: 'Every former address redirected to its new one, metadata and structured data carried over.',
+        },
+        {
+          title: 'A lower cost',
+          text: 'AI-assisted development makes custom work affordable: fewer subscriptions, less maintenance, and code that belongs to you.',
+        },
+      ],
+      subServicesTitle: 'Three starting points',
+      process: {
+        title: 'A migration prepared and checked before the switch.',
+        steps: [
+          {
+            title: 'Review of the existing setup',
+            text: 'Content, features actually in use, integrations and current cost: subscriptions, licences, maintenance.',
+          },
+          {
+            title: 'Target and estimate',
+            text: 'The tools, how they are managed (MCP, back office or both) and an estimate set against what you pay today.',
+          },
+          {
+            title: 'Migration on staging',
+            text: 'Content and data imported by script, checked page by page, redirects ready.',
+          },
+          {
+            title: 'Switch and follow-up',
+            text: 'Go-live on an agreed date, with a way back, then maintenance and hosting if you wish.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'What does managing a site through MCP mean?',
+          answer:
+            'An MCP (Model Context Protocol) server lets an AI assistant such as Claude act on your site: create a page, edit a text, add an image. It defines exactly what the AI is allowed to do, and every change is reviewed before it goes live. See also [AI and automation](page:ai).',
+        },
+        {
+          question: 'Can a classic admin interface be kept?',
+          answer:
+            'Yes. A custom back office is built for the tasks you do often, with only the fields and screens you need. It can sit alongside management through MCP.',
+        },
+        {
+          question: 'What happens to addresses and search rankings?',
+          answer:
+            'Every former address is permanently redirected to its new one, and titles, descriptions and structured data are carried over. The list of redirects is checked after go-live.',
+        },
+        {
+          question: 'How much does a migration cost?',
+          answer:
+            'It depends on the amount of content and the features to carry over. The review gives an estimate, set against what the existing setup costs over several years: licences, subscriptions, maintenance and hosting.',
+        },
+      ],
+    },
+    drupal: {
+      name: 'Drupal migration',
+      navLabel: 'Drupal',
+      navText: 'From Drupal 7 to 10, to modern tools or Drupal 11.',
+      card: {
+        title: 'Drupal migration',
+        text: 'Your Drupal site moved to modern tools, or upgraded to Drupal 11 when that is the right choice, by an Acquia-certified developer.',
+        points: ['Drupal 7 to 10 to modern tools', 'Upgrade to Drupal 11', 'Maintenance during the transition'],
+        link: 'Explore Drupal migration',
+      },
+      contactOption: 'Migrate or maintain a Drupal site',
+      meta: {
+        title: 'Drupal migration: to modern tools or to Drupal 11',
+        description:
+          'Migration of Drupal 7 to 10 sites by an Acquia-certified developer: to modern tools managed through MCP, or to Drupal 11.',
+      },
+      eyebrow: 'Drupal',
+      h1: 'Drupal migration: to modern tools, or to Drupal 11.',
+      lead: 'Drupal has been part of Acolad Développement since the start. When your version reaches its end of life, there are two ways forward: the upgrade to Drupal 11, or a migration to lighter tools, managed through MCP and a custom back office. The review compares both, and maintenance keeps the site secure during the transition.',
+      cta: 'Get your Drupal site reviewed',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'To modern tools',
+          text: 'A static site or an Astro or Next.js application in place of Drupal: faster, leaner, with no modules to update.',
+        },
+        {
+          title: 'Or to Drupal 11',
+          text: 'From Drupal 7, 8, 9 or 10 to Drupal 11: content, custom modules and theme, when Drupal remains the right tool.',
+        },
+        {
+          title: 'Content carried over',
+          text: 'Content types, taxonomies, media, users and translations carried over by script, with no retyping.',
+        },
+        {
+          title: 'Managed through MCP',
+          text: 'Your content edited by asking an AI assistant, or in a back office designed for your editors.',
+        },
+        {
+          title: 'Maintenance during the transition',
+          text: 'Security fixes for core and modules applied until the switch.',
+        },
+        {
+          title: 'Headless Drupal',
+          text: 'Keep Drupal as the content source and serve it through JSON:API to a React, Next.js or Astro site.',
+        },
       ],
       versions: {
         eyebrow: 'Drupal versions',
@@ -387,18 +490,21 @@ export const en: SiteContent = {
           'Source: [official drupal.org schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule), checked on {date}.',
       },
       process: {
-        title: 'Every update goes through staging before production.',
+        title: 'Two ways forward, priced side by side before you choose.',
         steps: [
           {
-            title: 'Site audit',
-            text: 'Versions, modules, custom code, security. An assessment and priorities.',
+            title: 'Site review',
+            text: 'Versions, modules, custom code, content and actual use. An assessment and priorities.',
           },
-          { title: 'Catch-up', text: 'Applying overdue updates and fixing blocking issues.' },
           {
-            title: 'Regular maintenance',
-            text: 'Updates applied on staging, checked by regression tests, then deployed.',
+            title: 'Choice of path',
+            text: 'Drupal 11 or modern tools: both options priced, with their maintenance cost over several years.',
           },
-          { title: 'Enhancements', text: 'New features and preparation for the next major version.' },
+          {
+            title: 'Migration on staging',
+            text: 'Content carried over by script, checked page by page, redirects ready. The current site stays maintained.',
+          },
+          { title: 'Switch and follow-up', text: 'Go-live on an agreed date, then maintenance and enhancements.' },
         ],
       },
       showcase: {
@@ -422,24 +528,217 @@ export const en: SiteContent = {
       },
       faq: [
         {
-          question: 'Your site is on Drupal 7, 8 or 9: what should you do?',
+          question: 'Should you leave Drupal?',
           answer:
-            'These versions are no longer maintained by the community: Drupal 8 since 2021, Drupal 9 since 2023, Drupal 7 since January 2025. From Drupal 8 or 9, moving to Drupal 11 is a version upgrade; from Drupal 7, it is a migration or a rebuild. The audit puts a price on each option.',
+            'Not necessarily. For a site with many contributors, editorial workflows and fine-grained permissions, Drupal 11 remains a very good choice. For a simpler site, modern tools cost less to maintain and to host. The review prices both.',
         },
         {
-          question: 'Can a site built by another supplier be taken over?',
+          question: 'Your site is on Drupal 7, 8 or 9: what should you do?',
           answer:
-            'Yes. Most of the sites under maintenance were created by an agency or an in-house team. The initial audit is there to get to know the site.',
+            'These versions are no longer maintained by the community: Drupal 8 since 2021, Drupal 9 since 2023, Drupal 7 since January 2025. From Drupal 8 or 9, moving to Drupal 11 is a version upgrade; from Drupal 7, it is a migration, to Drupal 11 or to other tools.',
         },
         {
           question: 'Your site is on Drupal 10: what should you do?',
           answer:
-            'Drupal 10 is no longer maintained from 9 December 2026. Moving to Drupal 11 is a version upgrade, with no migration: replacement of deprecated code, updates of the modules and the theme. The audit measures the effort.',
+            'Drupal 10 has no longer been maintained since 9 December 2026. Moving to Drupal 11 is a version upgrade, with no migration: replacement of deprecated code, updates of the modules and the theme. It is also the right time to ask whether Drupal is still the right tool.',
         },
         {
-          question: 'Is hosting the site also possible?',
+          question: 'Can a site built by another supplier be taken over?',
           answer:
-            'Yes, with the [hosting service](page:hosting). Maintenance also works with your current hosting provider.',
+            'Yes. Most of the sites taken over were created by an agency or an in-house team. The initial review is there to get to know the site.',
+        },
+      ],
+    },
+    wordpress: {
+      name: 'WordPress migration',
+      navLabel: 'WordPress',
+      navText: 'Leave endless plugins and security holes behind.',
+      card: {
+        title: 'WordPress migration',
+        text: 'Your WordPress site moved to modern tools: no more plugins to watch, a faster site, managed through MCP or in a custom back office.',
+        points: ['Content, media and search rankings carried over', 'No more plugins or page builders', 'Managed through MCP, back office on request'],
+        link: 'Explore WordPress migration',
+      },
+      contactOption: 'Migrate a WordPress site',
+      meta: {
+        title: 'WordPress migration to modern tools',
+        description:
+          'Migration of WordPress sites to modern tools: content and SEO carried over, no more plugins to update, managed through MCP or in a custom back office.',
+      },
+      eyebrow: 'WordPress',
+      h1: 'WordPress migration: a faster, more secure site, with no plugins to watch.',
+      lead: 'Plugins to update every week, a page builder that weighs the site down, security holes, premium licences to renew: Acolad Développement moves your WordPress site to modern tools. Content and search rankings are carried over, and you manage the site in plain language through MCP, or in a back office designed for your tasks.',
+      cta: 'Get your WordPress site reviewed',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Content carried over',
+          text: 'Posts, pages, media, categories and custom fields carried over by script from the database or the REST API.',
+        },
+        {
+          title: 'No more plugins',
+          text: 'Forms, caching, SEO, security: replaced with code under control, without dozens of updates to follow.',
+        },
+        { title: 'Performance', text: 'Light pages, built ahead of time, tracked on Core Web Vitals.' },
+        {
+          title: 'Managed through MCP',
+          text: 'Publish a post or edit a page by asking Claude or another AI assistant.',
+        },
+        {
+          title: 'Back office on request',
+          text: "A simple screen for your editors' frequent tasks, without WordPress's crowded dashboard.",
+        },
+        {
+          title: 'Search rankings kept',
+          text: 'Addresses redirected, titles and descriptions carried over from your SEO plugin, sitemap rebuilt.',
+        },
+      ],
+      process: {
+        title: 'Your current site stays online until the switch.',
+        steps: [
+          {
+            title: 'Site review',
+            text: 'Plugins, theme, page builder, content, forms and traffic. What is really used, and what can go.',
+          },
+          {
+            title: 'Target and estimate',
+            text: 'The tools, how they are managed and an estimate set against the current cost: licences, maintenance, hosting.',
+          },
+          {
+            title: 'Migration on staging',
+            text: 'Content imported by script, checked page by page, redirects ready.',
+          },
+          { title: 'Switch and follow-up', text: 'Go-live on an agreed date, then maintenance and enhancements if you wish.' },
+        ],
+      },
+      faq: [
+        {
+          question: 'Will editors have to change their habits?',
+          answer:
+            'A little, and usually for something simpler: asking the AI for a change in one sentence, or using a back office that shows only what they need. A handover session is planned at go-live.',
+        },
+        {
+          question: 'What happens to search rankings?',
+          answer:
+            'Every existing address is redirected to its new one, and titles, descriptions and share images are carried over. A faster site usually ranks better.',
+        },
+        {
+          question: 'What about a WooCommerce shop?',
+          answer:
+            'It is handled case by case: depending on the catalogue and payments, it moves to a suitable e-commerce solution or to a [custom application](page:apps). The review says which.',
+        },
+        {
+          question: 'Can the site stay on WordPress?',
+          answer:
+            'Yes, if it is the right tool for you. [Application maintenance](page:tma) then takes care of the updates and security of the site.',
+        },
+      ],
+    },
+    replacement: {
+      name: 'Replacement of existing tools',
+      navLabel: 'Tool replacement',
+      navText: 'Your SaaS subscriptions replaced with custom tools.',
+      card: {
+        title: 'Tool replacement',
+        text: 'A paid SaaS product, licensed software or a spreadsheet that became critical, replaced with a custom tool you own, cheaper thanks to AI-assisted development.',
+        points: ['Cost study: subscription against custom', 'Data and history carried over', 'No per-user licence'],
+        link: 'Explore tool replacement',
+      },
+      contactOption: 'Replace paid software or a SaaS product',
+      meta: {
+        title: 'Replace SaaS software with a custom tool',
+        description:
+          'Replacement of SaaS products and licensed software with custom tools: cheaper thanks to AI, no per-user licence, your data in your hands.',
+      },
+      eyebrow: 'Tool replacement',
+      h1: 'Replace your subscriptions with tools that belong to you.',
+      lead: 'A CRM, a scheduling or quoting tool you only use part of, billed per user and dearer every year: with AI-assisted development, a custom tool limited to what you need now costs far less than it used to. Acolad Développement designs it, carries over your data and connects it to your other tools.',
+      cta: 'Study a replacement',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Cost study',
+          text: 'The subscription over several years set against development, hosting and maintenance. If the SaaS remains the best choice, the study says so.',
+        },
+        {
+          title: 'Just what you need',
+          text: 'The features you actually use, fitted to your business rules, without menus nobody opens.',
+        },
+        {
+          title: 'Data carried over',
+          text: 'Customers, records, history and documents retrieved by export or API, checked before the switch.',
+        },
+        {
+          title: 'Connected to your tools',
+          text: 'Email, accounting, calendar, website: through APIs, and through an MCP server to drive the tool from an AI assistant.',
+        },
+        {
+          title: 'No per-user licence',
+          text: 'A fixed hosting and maintenance cost, however many people use it.',
+        },
+        {
+          title: 'Your data in your hands',
+          text: 'Hosted in France, source code delivered to your repository: no more dependence on a vendor.',
+        },
+      ],
+      process: {
+        title: 'A gradual replacement, with no break for your teams.',
+        steps: [
+          { title: 'Inventory', text: 'The paid tools, their real cost and what your teams do with them day to day.' },
+          {
+            title: 'Comparative study',
+            text: 'Cost of a custom tool against subscriptions, over several years, and which tools to replace first.',
+          },
+          {
+            title: 'Development in batches',
+            text: 'The essential screens first, tested by users on a staging environment.',
+          },
+          {
+            title: 'Switch',
+            text: 'Both tools side by side while you validate, data carried over, then the subscription is cancelled.',
+          },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Use cases',
+        title: 'Tools often replaced with custom ones',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: 'Sales follow-up and CRM',
+            text: 'Contacts, follow-ups and opportunities in a simple tool linked to email, with no subscription per salesperson.',
+          },
+          {
+            title: 'Scheduling and bookings',
+            text: 'Calendars for teams, rooms or equipment, with the rules of your business.',
+          },
+          {
+            title: 'Quotes, work orders and tracking',
+            text: 'Documents generated from your data, prepared by AI and approved in one click.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Does a custom tool really cost less?',
+          answer:
+            'Not always, and the study says so. It pays off when the subscription is billed per user, when only part of the features is used, or when the tool forces workarounds. AI-assisted development has sharply cut the cost of a focused tool.',
+        },
+        {
+          question: 'What happens to the data?',
+          answer:
+            'It is exported from the current tool, checked and imported into the new one, hosted in France. It stays yours, in no proprietary format.',
+        },
+        {
+          question: 'What if the tool needs to change?',
+          answer:
+            'It changes with you: new features priced before they start, as part of [application maintenance](page:tma) if you wish.',
+        },
+        {
+          question: 'Can some SaaS products be kept?',
+          answer:
+            'Yes. The new tool connects to the ones that suit you through their API, and [AI and automation](page:ai) can link them together.',
         },
       ],
     },
@@ -454,7 +753,7 @@ export const en: SiteContent = {
         points: [
           'Hosted in France, backed up, monitored',
           'Security updates and version upgrades',
-          'Takeover of existing applications and Drupal sites',
+          'Takeover of existing applications and migrations',
         ],
         link: 'Explore hosting and maintenance',
       },
@@ -462,7 +761,7 @@ export const en: SiteContent = {
       meta: {
         title: 'Hosting and maintenance for websites and web applications',
         description:
-          'Hosting in France and maintenance of websites and web applications: go-live, backups, monitoring, security updates, application and Drupal maintenance.',
+          'Hosting in France and maintenance of websites and web applications: go-live, backups, monitoring, security updates, application maintenance, migration.',
       },
       eyebrow: 'Hosting and maintenance',
       h1: 'Hosted and maintained by the person who knows your code.',
@@ -492,7 +791,7 @@ export const en: SiteContent = {
           text: 'Caching, compression and Apache or Nginx configuration tuned to your application.',
         },
       ],
-      subServicesTitle: 'Two dedicated maintenance offers',
+      subServicesTitle: 'Maintenance and migration',
       process: {
         title: 'A prepared migration, a planned switchover.',
         steps: [
@@ -570,7 +869,7 @@ export const en: SiteContent = {
         {
           question: 'Does hosting require a maintenance contract?',
           answer:
-            'No, each can be taken on its own. But a hosted site without application updates ends up being a security problem: [application maintenance](page:tma) and [Drupal maintenance](page:drupal) take care of it.',
+            'No, each can be taken on its own. But a hosted site without application updates ends up being a security problem: [application maintenance](page:tma) takes care of it, and [migration](page:migration) to modern tools reduces that work.',
         },
       ],
     },
