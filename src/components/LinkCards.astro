@@ -1,0 +1,47 @@
+---
+import Arrow from './Arrow.astro';
+
+// Cards that lead to other pages of the site: the services of a trade or a guide, the trades
+// and guides of a service. Each card is a title, a line of text and a link.
+export interface LinkCard {
+  title: string;
+  text: string;
+  href: string;
+  link: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  cards: LinkCard[];
+  /** Grey band, to tell it apart from the section before it. */
+  mist?: boolean;
+}
+
+const { title, eyebrow, cards, mist = false } = Astro.props;
+---
+
+{
+  cards.length > 0 && (
+    <section class:list={['section', { 'section--mist': mist }]}>
+      <div class="container section-stack">
+        <div class="intro">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 class="title">{title}</h2>
+        </div>
+        <div class="grid" style="--grid-min: 280px">
+          {cards.map((card) => (
+            <article class="card" style="gap: 14px">
+              <h3 class="card-title card-title--sm">{card.title}</h3>
+              <p class="small">{card.text}</p>
+              <a class="arrow-link" href={card.href}>
+                {card.link}
+                <Arrow />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

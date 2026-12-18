@@ -4,11 +4,16 @@ import type { GetStaticPaths } from 'astro';
 import AboutPage from '../components/pages/AboutPage.astro';
 import CaseStudyPage from '../components/pages/CaseStudyPage.astro';
 import ContactPage from '../components/pages/ContactPage.astro';
+import GuidePage from '../components/pages/GuidePage.astro';
+import GuidesPage from '../components/pages/GuidesPage.astro';
 import HomePage from '../components/pages/HomePage.astro';
 import LegalPage from '../components/pages/LegalPage.astro';
+import SecurityPage from '../components/pages/SecurityPage.astro';
+import SectorPage from '../components/pages/SectorPage.astro';
+import SectorsPage from '../components/pages/SectorsPage.astro';
 import ServicePage from '../components/pages/ServicePage.astro';
 import WorkPage from '../components/pages/WorkPage.astro';
-import { getSite, isServiceId, langs, pageIds, routeParam, type Lang, type PageId } from '../site';
+import { getSite, isGuideId, isSectorId, isServiceId, langs, pageIds, routeParam, type Lang, type PageId } from '../site';
 
 interface Props {
   lang: Lang;
@@ -25,6 +30,11 @@ const site = getSite(lang);
 ---
 
 {isServiceId(id) && <ServicePage site={site} id={id} />}
+{isSectorId(id) && <SectorPage site={site} id={id} />}
+{isGuideId(id) && <GuidePage site={site} id={id} />}
+{id === 'sectors' && <SectorsPage site={site} />}
+{id === 'guides' && <GuidesPage site={site} />}
+{id === 'security' && <SecurityPage site={site} />}
 {id === 'home' && <HomePage site={site} />}
 {id === 'work' && <WorkPage site={site} />}
 {id === 'caseStudy' && <CaseStudyPage site={site} />}

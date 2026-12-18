@@ -1,6 +1,6 @@
 ---
 import { business } from '../content/business';
-import { href, serviceIds, type PageId, type SiteContent } from '../site';
+import { href, sectorIds, serviceIds, type PageId, type SiteContent } from '../site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 
@@ -19,6 +19,13 @@ const company: { id: PageId; label: string }[] = [
   { id: 'about', label: site.nav.about },
   { id: 'contact', label: site.nav.contact },
   { id: 'legal', label: site.legal.h1 },
+];
+// Trades, guides and the security page: where a visitor reads before getting in touch.
+const resources: { id: PageId; label: string }[] = [
+  { id: 'sectors', label: site.nav.sectors },
+  ...sectorIds.map((id) => ({ id, label: site.sectors.items[id].name })),
+  { id: 'guides', label: site.nav.guides },
+  { id: 'security', label: site.nav.security },
 ];
 ---
 
@@ -51,6 +58,10 @@ const company: { id: PageId; label: string }[] = [
       <nav aria-label={footer.servicesTitle}>
         <span class="label">{footer.servicesTitle}</span>
         {serviceIds.map((id) => <a href={href(id, lang)}>{site.services[id].name}</a>)}
+      </nav>
+      <nav aria-label={footer.resourcesTitle}>
+        <span class="label">{footer.resourcesTitle}</span>
+        {resources.map(({ id, label }) => <a href={href(id, lang)}>{label}</a>)}
       </nav>
       <nav aria-label={footer.companyTitle}>
         <span class="label">{footer.companyTitle}</span>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinkCards from '../LinkCards.astro';
+import { guideIds, pageTitle, type SiteContent } from '../../site';
+import { guideCard } from '../../site/cards';
+import { pageGraph } from '../../site/jsonld';
+
+interface Props {
+  site: SiteContent;
+}
+
+const { site } = Astro.props;
+const { guides } = site;
+---
+
+<Base site={site} page="guides" title={pageTitle(site, guides.meta)} description={guides.meta.description} jsonLd={pageGraph(site, 'guides', Astro.site!)}>
+  <section class="section--hero section--bordered service-hero">
+    <div class="container">
+      <div class="copy stack">
+        <p class="eyebrow">{guides.eyebrow}</p>
+        <h1 class="display">{guides.h1}</h1>
+        <p class="lead">{guides.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <LinkCards title={guides.listTitle} cards={guideIds.map((id) => guideCard(site, id))} />
+</Base>

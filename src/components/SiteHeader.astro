@@ -1,5 +1,5 @@
 ---
-import { alternates, href, langs, pillarIds, serviceIds, subServices, getSite, type Lang, type PageId, type ServiceId, type SiteContent } from '../site';
+import { alternates, href, isSectorId, langs, pillarIds, serviceIds, subServices, getSite, type Lang, type PageId, type ServiceId, type SiteContent } from '../site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 
@@ -25,11 +25,12 @@ const services = pillarIds.map((id) => {
   return { id, number, title: card.title, text: navText, subs: subsOf(id) };
 });
 const items: { id: PageId; label: string }[] = [
+  { id: 'sectors', label: site.nav.sectors },
   { id: 'work', label: site.nav.work },
   { id: 'about', label: site.nav.about },
 ];
-// The case study belongs to the work section.
-const current = page === 'caseStudy' ? 'work' : page;
+// The case study belongs to the work section, each trade to the trades section.
+const current = page === 'caseStudy' ? 'work' : page && isSectorId(page) ? 'sectors' : page;
 const inServices = serviceIds.some((id) => id === current);
 ---
 

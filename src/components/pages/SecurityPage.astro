@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../Faq.astro';
+import LinkCards from '../LinkCards.astro';
+import { pageTitle, securityServices, type SiteContent } from '../../site';
+import { serviceCard } from '../../site/cards';
+import { pageGraph } from '../../site/jsonld';
+import { rich } from '../../site/rich';
+
+interface Props {
+  site: SiteContent;
+}
+
+const { site } = Astro.props;
+const { lang, ui, security } = site;
+---
+
+<Base site={site} page="security" title={pageTitle(site, security.meta)} description={security.meta.description} jsonLd={pageGraph(site, 'security', Astro.site!)}>
+  <section class="section--hero section--bordered service-hero">
+    <div class="container">
+      <div class="copy stack">
+        <p class="eyebrow">{security.eyebrow}</p>
+        <h1 class="display">{security.h1}</h1>
+        <p class="lead">{security.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    security.sections.map((section, i) => (
+      <section class:list={['section', { 'section--mist': i % 2 === 1 }]}>
+        <div class="container section-stack">
+          <h2 class="title">{section.title}</h2>
+          <div class="grid" style="--grid-gap: 40px 48px">
+            {section.items.map((item) => (
+              <div class="feature">
+                <h3>{item.title}</h3>
+                <p class="small" set:html={rich(item.text, lang)} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <LinkCards title={security.servicesTitle} cards={securityServices.map((service) => serviceCard(site, service))} />
+
+  <Faq title={ui.faqTitle} faq={security.faq} lang={lang} />
+</Base>

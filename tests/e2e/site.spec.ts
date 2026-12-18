@@ -1,6 +1,25 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { alternates, getSite, href, isServiceId, langs, pageIds, pageTitle, pillarIds, serviceIds, subServices, type Lang, type PageId } from '../../src/site';
+import {
+  alternates,
+  getSite,
+  guideIds,
+  href,
+  isGuideId,
+  isSectorId,
+  isServiceId,
+  langs,
+  pageIds,
+  pageMeta,
+  pageTitle,
+  pillarIds,
+  sectorIds,
+  sectorServices,
+  serviceIds,
+  subServices,
+  type Lang,
+  type PageId,
+} from '../../src/site';
 
 const fr = getSite('fr');
 const en = getSite('en');
@@ -10,14 +29,15 @@ const origin = 'https://www.acolad.fr';
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 1200;
 
 function meta(lang: Lang, id: PageId) {
-  const site = getSite(lang);
-  if (isServiceId(id)) return site.services[id].meta;
-  return site[id].meta;
+  return pageMeta(getSite(lang), id);
 }
 
 function h1(lang: Lang, id: PageId) {
   const site = getSite(lang);
-  return isServiceId(id) ? site.services[id].h1 : site[id].h1;
+  if (isServiceId(id)) return site.services[id].h1;
+  if (isSectorId(id)) return site.sectors.items[id].h1;
+  if (isGuideId(id)) return site.guides.items[id].h1;
+  return site[id].h1;
 }
 
 const axe = async (page: Page) => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations;
@@ -203,6 +223,25 @@ test('lists the services of a pillar on its page, and names the pillar on theirs
   await expect(page.getByRole('main').getByRole('link', { name: fr.services.migration.name })).toHaveAttribute('href', href('migration', 'fr'));
 });
 
+test('links trades and services both ways, and lists every trade and guide', async ({ page }) => {
+  await page.goto(href('sectors', 'fr'));
+  for (const id of sectorIds) {
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+  for (const id of sectorIds) {
+    await page.goto(href(id, 'fr'));
+    for (const service of sectorServices[id]) {
+      expect(await page.getByRole('main').locator(`a[href="${href(service, 'fr')}"]`).count()).toBeGreaterThanOrEqual(1);
+    }
+    await page.goto(href(sectorServices[id][0]!, 'fr'));
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+  await page.goto(href('guides', 'fr'));
+  for (const id of guideIds) {
+    await expect(page.getByRole('main').locator(`a[href="${href(id, 'fr')}"]`)).toHaveCount(1);
+  }
+});
+
 test('marks the current page in the menu', async ({ page }) => {
   await page.goto(href('tma', 'fr'));
   // By id: on mobile the menu is folded, so it has no accessible role to look up.
@@ -211,6 +250,9 @@ test('marks the current page in the menu', async ({ page }) => {
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);
+  // Each trade belongs to the trades section.
+  await page.goto(href('cutting', 'fr'));
+  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.sectors);
 });
 
 test('opens the services from the menu and closes them with Escape', async ({ page }) => {

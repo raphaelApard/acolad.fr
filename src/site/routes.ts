@@ -8,7 +8,20 @@ export const langs: Lang[] = ['fr', 'en'];
 export const defaultLang: Lang = 'fr';
 
 // Every service page, in the order they are listed (footer, contact form, structured data).
-export const serviceIds = ['ai', 'apps', 'hosting', 'tma', 'migration', 'drupal', 'wordpress', 'replacement'] as const;
+export const serviceIds = [
+  'ai',
+  'apps',
+  'hosting',
+  'translation',
+  'mcpAdmin',
+  'aiChanges',
+  'goLive',
+  'tma',
+  'migration',
+  'drupal',
+  'wordpress',
+  'replacement',
+] as const;
 export type ServiceId = (typeof serviceIds)[number];
 
 // The three offers the site leads with: numbered, on the home page and in the header menu.
@@ -18,6 +31,10 @@ export const pillarIds = ['ai', 'apps', 'hosting'] as const satisfies readonly S
 export type PillarId = (typeof pillarIds)[number];
 
 export const parentService: Partial<Record<ServiceId, ServiceId>> = {
+  translation: 'ai',
+  mcpAdmin: 'ai',
+  aiChanges: 'apps',
+  goLive: 'hosting',
   tma: 'hosting',
   migration: 'hosting',
   drupal: 'migration',
@@ -36,7 +53,55 @@ export function subServices(id: ServiceId): ServiceId[] {
   return serviceIds.filter((sub) => parentService[sub] === id);
 }
 
-export type PageId = 'home' | ServiceId | 'work' | 'caseStudy' | 'about' | 'contact' | 'legal';
+// Trades with a page of their own: what automation and bespoke tools change for them.
+export const sectorIds = ['accounting', 'cutting'] as const;
+export type SectorId = (typeof sectorIds)[number];
+
+/**
+ * The services a trade page leads to, in the order it lists them. Service pages list the trades
+ * back from this table, so both directions of the links stay in step.
+ */
+export const sectorServices: Record<SectorId, ServiceId[]> = {
+  accounting: ['ai', 'mcpAdmin', 'apps', 'replacement'],
+  cutting: ['apps', 'ai', 'aiChanges', 'replacement', 'translation'],
+};
+
+// Articles that answer a question asked before buying, each leading to the services it is about.
+export const guideIds = ['guideMcp', 'guideAiCost', 'guideWordpress'] as const;
+export type GuideId = (typeof guideIds)[number];
+
+export const guideServices: Record<GuideId, ServiceId[]> = {
+  guideMcp: ['ai', 'mcpAdmin', 'aiChanges'],
+  guideAiCost: ['ai', 'translation', 'goLive'],
+  guideWordpress: ['wordpress', 'migration', 'mcpAdmin'],
+};
+
+/** The services the security page vouches for, linked from it. */
+export const securityServices: ServiceId[] = ['ai', 'mcpAdmin', 'aiChanges', 'goLive', 'hosting'];
+
+/** The trades that lead to a service, in the order of `sectorIds`. */
+export function sectorsOf(id: ServiceId): SectorId[] {
+  return sectorIds.filter((sector) => sectorServices[sector].includes(id));
+}
+
+/** The guides about a service, in the order of `guideIds`. */
+export function guidesOf(id: ServiceId): GuideId[] {
+  return guideIds.filter((guide) => guideServices[guide].includes(id));
+}
+
+export type PageId =
+  | 'home'
+  | ServiceId
+  | 'sectors'
+  | SectorId
+  | 'guides'
+  | GuideId
+  | 'security'
+  | 'work'
+  | 'caseStudy'
+  | 'about'
+  | 'contact'
+  | 'legal';
 
 const paths: Record<PageId, Record<Lang, string>> = {
   home: { fr: '', en: '' },
@@ -48,6 +113,18 @@ const paths: Record<PageId, Record<Lang, string>> = {
   replacement: { fr: 'migration/remplacement-outils', en: 'migration/tool-replacement' },
   hosting: { fr: 'hebergement', en: 'hosting' },
   ai: { fr: 'integration-ia', en: 'ai-integration' },
+  translation: { fr: 'integration-ia/traduction-site', en: 'ai-integration/website-translation' },
+  mcpAdmin: { fr: 'integration-ia/administration-mcp', en: 'ai-integration/mcp-administration' },
+  aiChanges: { fr: 'applications-metier/evolutions-par-ia', en: 'business-applications/ai-driven-changes' },
+  goLive: { fr: 'hebergement/mise-en-production-ia', en: 'hosting/ai-built-app-go-live' },
+  sectors: { fr: 'metiers', en: 'industries' },
+  accounting: { fr: 'metiers/expert-comptable', en: 'industries/accounting-firms' },
+  cutting: { fr: 'metiers/atelier-decoupe', en: 'industries/cutting-workshops' },
+  guides: { fr: 'guides', en: 'guides' },
+  guideMcp: { fr: 'guides/serveur-mcp', en: 'guides/mcp-server' },
+  guideAiCost: { fr: 'guides/cout-ia-pme', en: 'guides/ai-cost-small-business' },
+  guideWordpress: { fr: 'guides/quitter-wordpress', en: 'guides/leaving-wordpress' },
+  security: { fr: 'securite-donnees', en: 'security-and-data' },
   work: { fr: 'realisations', en: 'work' },
   // Same address as the case study of the former one-page site.
   caseStudy: { fr: 'missions/ovhcloud', en: 'missions/ovhcloud' },
@@ -61,6 +138,14 @@ export const pageIds = Object.keys(paths) as PageId[];
 
 export function isServiceId(id: PageId): id is ServiceId {
   return (serviceIds as readonly string[]).includes(id);
+}
+
+export function isSectorId(id: PageId): id is SectorId {
+  return (sectorIds as readonly string[]).includes(id);
+}
+
+export function isGuideId(id: PageId): id is GuideId {
+  return (guideIds as readonly string[]).includes(id);
 }
 
 /** The page path as Astro's rest parameter expects it; `undefined` for the French home page. */

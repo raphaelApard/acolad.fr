@@ -209,8 +209,17 @@ a:hover {
 }
 
 .section--dark .small,
-.on-dark .small {
+.on-dark .small,
+.section--dark .body {
   color: var(--color-dark-muted);
+}
+
+.section--dark .body a {
+  color: var(--color-surface);
+}
+
+.section--dark .body a:hover {
+  color: var(--color-dark-accent);
 }
 
 .meta {
@@ -1508,16 +1517,16 @@ a.project-card:hover .project-name {
   gap: 48px;
 }
 
-/* Four equal columns. In between, the about block goes on top so Services, Company and
-   Contact still share one line; small screens stack everything. */
+/* Five equal columns. In between, the about block goes on top so Services, Resources,
+   Company and Contact still share one line; small screens stack everything. */
 .site-footer .columns {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  --grid-gap: 40px 48px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --grid-gap: 40px 40px;
 }
 
 @media (max-width: 1023px) {
   .site-footer .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     --grid-gap: 40px 32px;
   }
 

@@ -1,5 +1,5 @@
 import type { Precision, VersionStatus } from './drupal-versions';
-import type { Lang, PageId, ServiceId } from './routes';
+import type { GuideId, Lang, PageId, SectorId, ServiceId } from './routes';
 
 // Copy of the site, one object per locale (fr.ts, en.ts) with the same structure.
 //
@@ -110,8 +110,57 @@ export interface Service {
   process: { title: string; steps: TitledText[] };
   /** References or deliverables; a page without one goes from its process to its FAQ. */
   showcase?: Showcase;
-  /** Answers are rich strings. */
-  faq: { question: string; answer: string }[];
+  faq: Question[];
+}
+
+/** A question and its answer, a rich string. */
+export interface Question {
+  question: string;
+  answer: string;
+}
+
+/** A use case of a trade, leading to the service that delivers it. */
+export interface UseCase {
+  title: string;
+  text: string;
+  service: ServiceId;
+}
+
+/** A trade page: what automation and bespoke tools change for one kind of business. */
+export interface Sector {
+  /** Name in lists: trades page, footer, service pages. */
+  name: string;
+  /** One line under its name in lists. */
+  summary: string;
+  link: string;
+  meta: Meta;
+  h1: string;
+  lead: string;
+  cta: string;
+  pains: { title: string; items: TitledText[] };
+  /** The services each use case leads to must be in `sectorServices` (routes.ts). */
+  useCases: { title: string; items: UseCase[] };
+  /** `text` is a rich string. */
+  trust: { title: string; text: string };
+  faq: Question[];
+}
+
+/** An article that answers a question asked before buying. */
+export interface Guide {
+  /** Name in lists: guides page, footer, service pages. */
+  name: string;
+  /** One line under its name in lists. */
+  summary: string;
+  meta: Meta;
+  h1: string;
+  lead: string;
+  /** ISO date of the last review, shown on the page and given to search engines. */
+  updatedAt: string;
+  readingTime: string;
+  /** What to remember, beside the article. */
+  keyPoints: string[];
+  /** Paragraphs are rich strings. */
+  sections: { title: string; paragraphs: string[] }[];
 }
 
 export interface WorkItem {
@@ -144,7 +193,8 @@ export interface SiteContent {
   };
   /** Menu labels of the pages that are not services. */
   /** `services` labels the button that opens the list of services. */
-  nav: Record<'services' | 'work' | 'about' | 'contact', string>;
+  /** `sectors`, `guides` and `security` also name those pages in breadcrumbs and in the footer. */
+  nav: Record<'services' | 'sectors' | 'guides' | 'security' | 'work' | 'about' | 'contact', string>;
   projects: Record<ProjectId, { name: string; alt: string }>;
   cta: { title: string; text: string; button: string };
   footer: {
@@ -152,6 +202,7 @@ export interface SiteContent {
     servicesTitle: string;
     companyTitle: string;
     contactTitle: string;
+    resourcesTitle: string;
     location: string;
     /** Copyright holder; the footer prefixes "© <founding year>–<build year>". */
     copyright: string;
@@ -181,6 +232,47 @@ export interface SiteContent {
     company: { eyebrow: string; title: string; text: string; link: string; facts: Fact[] };
   };
   services: Record<ServiceId, Service>;
+  sectors: {
+    meta: Meta;
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    listTitle: string;
+    /** `text` is a rich string, for the trades without a page. */
+    other: { title: string; text: string; cta: string };
+    /** Heading of the services a trade page leads to. */
+    servicesTitle: string;
+    /** Heading of the trades on a service page. */
+    relatedTitle: string;
+    items: Record<SectorId, Sector>;
+  };
+  guides: {
+    meta: Meta;
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    listTitle: string;
+    readLink: string;
+    /** `{date}` is the day of the last review. */
+    updated: string;
+    keyPointsTitle: string;
+    /** Headings of the services a guide leads to, and of the other guides. */
+    servicesTitle: string;
+    othersTitle: string;
+    /** Heading of the guides on a service page. */
+    relatedTitle: string;
+    items: Record<GuideId, Guide>;
+  };
+  security: {
+    meta: Meta;
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    /** Item texts are rich strings. */
+    sections: { title: string; items: TitledText[] }[];
+    servicesTitle: string;
+    faq: Question[];
+  };
   work: {
     meta: Meta;
     eyebrow: string;
@@ -261,4 +353,4 @@ export interface SiteContent {
   };
 }
 
-export type { Lang, PageId, ServiceId };
+export type { GuideId, Lang, PageId, SectorId, ServiceId };

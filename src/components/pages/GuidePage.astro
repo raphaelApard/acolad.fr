@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../Arrow.astro';
+import LinkCards from '../LinkCards.astro';
+import { guideIds, guideServices, href, pageTitle, type GuideId, type SiteContent } from '../../site';
+import { guideCard, serviceCard } from '../../site/cards';
+import { guideGraph } from '../../site/jsonld';
+import { rich } from '../../site/rich';
+
+interface Props {
+  site: SiteContent;
+  id: GuideId;
+}
+
+const { site, id } = Astro.props;
+const { lang, guides } = site;
+const guide = guides.items[id];
+const updated = guides.updated.replace(
+  '{date}',
+  new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(guide.updatedAt)),
+);
+---
+
+<Base site={site} page={id} title={pageTitle(site, guide.meta)} description={guide.meta.description} jsonLd={guideGraph(site, id, Astro.site!)}>
+  <section class="case-head">
+    <div class="container stack">
+      <a class="arrow-link" href={href('guides', lang)} style="align-self: flex-start"><Arrow back />{site.nav.guides}</a>
+      <h1 class="display display--case">{guide.h1}</h1>
+      <p class="meta" style="font-size: 13px">
+        <time datetime={guide.updatedAt}>{updated}</time> · {guide.readingTime}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container case-body">
+      <aside class="case-aside stack">
+        <div class="stack">
+          <h2 class="label">{guides.keyPointsTitle}</h2>
+          <ul class="bullets">
+            {guide.keyPoints.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      </aside>
+      <article class="case-article stack">
+        <p class="intro-text">{guide.lead}</p>
+        {
+          guide.sections.map((section) => (
+            <section class="stack">
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p set:html={rich(paragraph, lang)} />
+              ))}
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+
+  <LinkCards title={guides.servicesTitle} cards={guideServices[id].map((service) => serviceCard(site, service))} mist />
+  <LinkCards title={guides.othersTitle} cards={guideIds.filter((other) => other !== id).map((other) => guideCard(site, other))} />
+</Base>

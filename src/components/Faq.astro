@@ -1,0 +1,29 @@
+---
+import type { Lang, Question } from '../site';
+import { rich } from '../site/rich';
+
+// Questions and answers closing a service, trade or security page. Answers are rich strings.
+interface Props {
+  title: string;
+  faq: Question[];
+  lang: Lang;
+}
+
+const { title, faq, lang } = Astro.props;
+---
+
+<section class="section section--mist">
+  <div class="container stack" style="--stack-gap: 40px">
+    <h2 class="title">{title}</h2>
+    <div class="grid faq">
+      {
+        faq.map(({ question, answer }) => (
+          <div>
+            <h3>{question}</h3>
+            <p class="small" set:html={rich(answer, lang)} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

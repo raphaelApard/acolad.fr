@@ -1,6 +1,17 @@
 import { business } from '../content/business';
-import { ancestorServices, defaultLang, href, langs, serviceIds, shareImagePath, type PageId, type ServiceId } from './routes';
-import type { SiteContent } from './types';
+import {
+  ancestorServices,
+  defaultLang,
+  href,
+  langs,
+  serviceIds,
+  shareImagePath,
+  type GuideId,
+  type PageId,
+  type SectorId,
+  type ServiceId,
+} from './routes';
+import type { Question, SiteContent } from './types';
 
 // Structured data. The @ids are shared by every locale and page so search engines see one
 // site, one company and one founder.
@@ -35,8 +46,27 @@ function breadcrumb(content: SiteContent, trail: { name: string; page: PageId }[
   };
 }
 
+/** Questions and answers of a page. Answers that are still placeholders are left out. */
+function faqPage(content: SiteContent, url: string, faq: Question[]): object {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    inLanguage: content.lang,
+    mainEntity: faq
+      .filter(({ answer }) => !/^\[[^\]]*\]$/.test(answer))
+      .map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: plain(answer) },
+      })),
+  };
+}
+
 /** Pages described as a page of the site, with their schema.org type. */
 const pageTypes = {
+  sectors: 'CollectionPage',
+  guides: 'CollectionPage',
+  security: 'WebPage',
   work: 'CollectionPage',
   caseStudy: 'WebPage',
   about: 'AboutPage',
@@ -52,6 +82,9 @@ export function pageGraph(content: SiteContent, page: DescribedPage, site: URL):
   const url = abs(href(page, content.lang), site);
   const work = { name: content.nav.work, page: 'work' as PageId };
   const trails: Record<DescribedPage, { name: string; page: PageId }[]> = {
+    sectors: [{ name: content.nav.sectors, page: 'sectors' }],
+    guides: [{ name: content.nav.guides, page: 'guides' }],
+    security: [{ name: content.nav.security, page: 'security' }],
     work: [work],
     caseStudy: [work, { name: content.projects.ovhcloud.name, page: 'caseStudy' }],
     about: [{ name: content.nav.about, page: 'about' }],
@@ -153,24 +186,78 @@ export function serviceGraph(content: SiteContent, serviceId: ServiceId, site: U
         provider: { '@id': ids(site).business },
         areaServed: { '@type': 'Country', name: 'France' },
       },
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#faq`,
-        inLanguage: content.lang,
-        // Answers that are still placeholders are left out.
-        mainEntity: service.faq
-          .filter(({ answer }) => !/^\[[^\]]*\]$/.test(answer))
-          .map(({ question, answer }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: { '@type': 'Answer', text: plain(answer) },
-          })),
-      },
+      faqPage(content, url, service.faq),
       breadcrumb(
         content,
         [
           ...ancestors.map((id) => ({ name: content.services[id].name, page: id })),
           { name: service.name, page: serviceId },
+        ],
+        site,
+      ),
+    ],
+  };
+}
+
+/** Trade page: a page about the company's work for that trade, its questions, and its trail. */
+export function sectorGraph(content: SiteContent, sectorId: SectorId, site: URL): object {
+  const sector = content.sectors.items[sectorId];
+  const url = abs(href(sectorId, content.lang), site);
+  const id = ids(site);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: sector.meta.title,
+        description: sector.meta.description,
+        inLanguage: content.lang,
+        isPartOf: { '@id': id.website },
+        about: { '@id': id.business },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      faqPage(content, url, sector.faq),
+      breadcrumb(
+        content,
+        [
+          { name: content.nav.sectors, page: 'sectors' },
+          { name: sector.name, page: sectorId },
+        ],
+        site,
+      ),
+    ],
+  };
+}
+
+/** Guide: an article by the founder, published by the company, and its trail. */
+export function guideGraph(content: SiteContent, guideId: GuideId, site: URL): object {
+  const guide = content.guides.items[guideId];
+  const url = abs(href(guideId, content.lang), site);
+  const id = ids(site);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: guide.h1,
+        description: guide.meta.description,
+        inLanguage: content.lang,
+        dateModified: guide.updatedAt,
+        image: abs(shareImagePath(content.lang), site),
+        author: { '@id': id.founder },
+        publisher: { '@id': id.business },
+        isPartOf: { '@id': id.website },
+      },
+      breadcrumb(
+        content,
+        [
+          { name: content.nav.guides, page: 'guides' },
+          { name: guide.name, page: guideId },
         ],
         site,
       ),
