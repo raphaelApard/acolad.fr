@@ -19,6 +19,9 @@ interface Props {
 }
 
 const { title, eyebrow, cards, mist = false } = Astro.props;
+// Rows of four when the cards fill them best (4, 7, 8), of three otherwise (3, 5, 6), so the last
+// row is never a lone card on a wide screen.
+const gridMin = [4, 7, 8].includes(cards.length) ? '240px' : '340px';
 ---
 
 {
@@ -29,7 +32,7 @@ const { title, eyebrow, cards, mist = false } = Astro.props;
           {eyebrow && <p class="eyebrow">{eyebrow}</p>}
           <h2 class="title">{title}</h2>
         </div>
-        <div class="grid" style="--grid-min: 280px">
+        <div class="grid" style={`--grid-min: ${gridMin}`}>
           {cards.map((card) => (
             <article class="card" style="gap: 14px">
               <h3 class="card-title card-title--sm">{card.title}</h3>
