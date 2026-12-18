@@ -1,6 +1,6 @@
 // Motion layer, paired with src/styles/motion.css and driven by GSAP. Scroll ties most of it to
 // the reader: titles fill word by word, dark bands open out from a rounded inset, cards deal
-// themselves in, the method steps light up in turn while the band holds still, and screenshots
+// themselves in, the method steps light up in turn as the band scrolls by, and screenshots
 // wipe open. A cursor follower, tilt and magnet effects answer the pointer. Nothing runs when
 // the visitor asks for reduced motion, and without this script the page is complete and static.
 import { gsap } from 'gsap';
@@ -160,12 +160,11 @@ function setUpCards() {
   }
 }
 
-/** The method band holds still while a line runs across it and each step lights up in turn. */
+/** As the method band scrolls by, a line runs across it and each step lights up in turn. */
 function setUpSteps() {
   for (const list of gsap.utils.toArray<HTMLElement>(`${body} .steps`)) {
     const steps = gsap.utils.toArray<HTMLElement>(list.querySelectorAll(':scope > li'));
-    const band = list.closest<HTMLElement>('section');
-    if (!band || steps.length < 2) continue;
+    if (steps.length < 2) continue;
 
     if (!isWide()) {
       // Narrow screens: no pin, each step rises as it comes.
@@ -181,7 +180,7 @@ function setUpSteps() {
     list.prepend(line);
     list.classList.add('is-sequenced');
     const timeline = gsap.timeline({
-      scrollTrigger: { trigger: band, start: 'top top', end: `+=${steps.length * 45}%`, pin: true, scrub: 0.6 },
+      scrollTrigger: { trigger: list, start: 'top 85%', end: 'bottom 55%', scrub: 0.6 },
     });
     timeline.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: steps.length }, 0);
     steps.forEach((step, index) => {

@@ -59,7 +59,7 @@
     animation: rule-sweep 1.5s var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) both;
   }
 
-  /* Method steps, on wide screens: the band holds still while this line runs across it and
+  /* Method steps, on wide screens: as the band scrolls by, this line runs across it and
      each step lights up in turn (motion.ts). */
   .steps.is-sequenced {
     position: relative;
