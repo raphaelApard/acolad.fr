@@ -760,6 +760,11 @@ html {
     display: flex;
   }
 
+  /* That open menu is taller than a phone screen: a sticky header would cover the page. */
+  :root:not(.js) .site-header {
+    position: static;
+  }
+
   .site-nav .submenu-list {
     display: flex;
     flex-direction: column;
