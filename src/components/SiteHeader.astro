@@ -25,14 +25,20 @@ const services = pillarIds.map((id) => {
   const { number, card, navText } = site.services[id];
   return { id, number, title: card.title, text: navText, subs: subsOf(id) };
 });
+const sectors = sectorIds.map((id) => ({ id, name: site.sectors.items[id].name, text: site.sectors.items[id].summary }));
 const items: { id: PageId; label: string }[] = [
-  { id: 'sectors', label: site.nav.sectors },
   { id: 'work', label: site.nav.work },
   { id: 'about', label: site.nav.about },
 ];
-// The case study belongs to the work section, each trade to the trades section.
-const current = page === 'caseStudy' ? 'work' : page && isSectorId(page) ? 'sectors' : page;
+// The case study belongs to the work section.
+const current = page === 'caseStudy' ? 'work' : page;
 const inServices = serviceIds.some((id) => id === current);
+const inSectors = page === 'sectors' || (page !== undefined && isSectorId(page));
+// Shortcuts at the foot of the services panel: the trades have a menu of their own.
+const resources: { id: PageId; label: string }[] = [
+  { id: 'guides', label: site.nav.guides },
+  { id: 'security', label: site.nav.security },
+];
 ---
 
 <header class="site-header" data-site-header>
@@ -108,16 +114,48 @@ const inServices = serviceIds.some((id) => id === current);
               }
             </ul>
             <div class="submenu-foot">
-              <p class="submenu-sectors">
-                <span class="submenu-foot-label">{site.sectors.relatedTitle}</span>
+              <p class="submenu-shortcuts">
+                <span class="submenu-foot-label">{site.footer.resourcesTitle}</span>
                 {
-                  sectorIds.map((sector) => (
-                    <a href={href(sector, lang)}>{site.sectors.items[sector].name}</a>
+                  resources.map(({ id, label }) => (
+                    <a href={href(id, lang)} aria-current={id === current ? 'page' : undefined}>
+                      {label}
+                    </a>
                   ))
                 }
               </p>
               <a class="submenu-cta-link" href={href('contact', lang)}>
                 {site.cta.button}
+                <Arrow />
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="has-submenu" data-submenu>
+          <button type="button" class:list={['submenu-button', { 'is-current': inSectors }]} aria-expanded="false" aria-controls="sectors-menu">
+            {site.nav.sectors}
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg>
+          </button>
+          <div id="sectors-menu" class="submenu submenu--sectors">
+            <ul class="list-reset submenu-grid">
+              {
+                sectors.map(({ id, name, text }) => (
+                  <li>
+                    <a class="submenu-sub" href={href(id, lang)} aria-current={id === current ? 'page' : undefined}>
+                      <span class="submenu-sub-title">{name}</span>
+                      <span class="submenu-sub-text">{text}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="submenu-foot">
+              <p class="submenu-shortcuts">
+                <span class="submenu-foot-label">{site.sectors.other.title}</span>
+                <a href={href('contact', lang)}>{site.sectors.other.cta}</a>
+              </p>
+              <a class="submenu-cta-link" href={href('sectors', lang)} aria-current={current === 'sectors' ? 'page' : undefined}>
+                {site.nav.sectorsAll}
                 <Arrow />
               </a>
             </div>
@@ -180,27 +218,40 @@ const inServices = serviceIds.some((id) => id === current);
 
     button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
 
-    // The services open from a button: a click toggles the list; Escape, a click elsewhere or
-    // focus moving away close it.
-    const submenu = menu.querySelector<HTMLElement>('[data-submenu]');
-    const submenuButton = submenu?.querySelector<HTMLButtonElement>('button');
-    const submenuOpen = () => submenuButton?.getAttribute('aria-expanded') === 'true';
-    const setSubmenuOpen = (open: boolean) => submenuButton?.setAttribute('aria-expanded', String(open));
-
-    submenuButton?.addEventListener('click', () => setSubmenuOpen(!submenuOpen()));
-    submenu?.addEventListener('focusout', (event) => {
-      if (!submenu.contains(event.relatedTarget as Node | null)) setSubmenuOpen(false);
+    // The services and the trades open from a button: a click toggles the panel and closes the
+    // other one; Escape, a click elsewhere or focus moving away close it.
+    const submenus = [...menu.querySelectorAll<HTMLElement>('[data-submenu]')].flatMap((item) => {
+      const toggle = item.querySelector<HTMLButtonElement>('button');
+      return toggle ? [{ item, toggle }] : [];
     });
+    const isOpen = (toggle: HTMLButtonElement) => toggle.getAttribute('aria-expanded') === 'true';
+    const setSubmenuOpen = (toggle: HTMLButtonElement, open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+
+    for (const { item, toggle } of submenus) {
+      toggle.addEventListener('click', () => {
+        const open = !isOpen(toggle);
+        for (const other of submenus) setSubmenuOpen(other.toggle, false);
+        setSubmenuOpen(toggle, open);
+      });
+      // Focus moving to the other panel's button is left to its click: closing this panel on
+      // the press would move that button up the folded menu before the click lands.
+      item.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget as Node | null;
+        if (item.contains(next) || submenus.some((other) => other.toggle === next)) return;
+        setSubmenuOpen(toggle, false);
+      });
+    }
     document.addEventListener('click', (event) => {
-      if (!submenu?.contains(event.target as Node)) setSubmenuOpen(false);
+      for (const { item, toggle } of submenus) if (!item.contains(event.target as Node)) setSubmenuOpen(toggle, false);
     });
 
     // Escape closes the innermost open layer first.
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      if (submenuOpen()) {
-        setSubmenuOpen(false);
-        submenuButton?.focus();
+      const open = submenus.find(({ toggle }) => isOpen(toggle));
+      if (open) {
+        setSubmenuOpen(open.toggle, false);
+        open.toggle.focus();
       } else if (button.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
         button.focus();

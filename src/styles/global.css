@@ -445,6 +445,24 @@ html {
   color: var(--color-accent);
 }
 
+/* The bar keeps each top-level item on one line. */
+.site-nav > ul > li > a,
+.submenu-button {
+  white-space: nowrap;
+}
+
+/* Just above the folding width, the items sit closer so the whole bar fits. */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .site-nav,
+  .site-nav > ul {
+    gap: 0 14px;
+  }
+
+  .site-nav {
+    font-size: 14.5px;
+  }
+}
+
 /* Services: a button opening a panel of the service pages under the whole header. Without
    JavaScript the panel opens on hover and on focus instead. */
 .submenu-button {
@@ -646,7 +664,26 @@ html {
   color: var(--color-accent-hover);
 }
 
-/* Foot of the panel: shortcuts to the trades, and the call to action. */
+/* The trades: one link each, with the line that sums up what changes for them. */
+.site-nav .submenu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 12px;
+}
+
+.site-nav .submenu-grid > li {
+  display: flex;
+}
+
+.submenu--sectors .submenu-sub {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+/* Foot of the panel: shortcuts, and the call to action. */
 .submenu-foot {
   display: flex;
   flex-wrap: wrap;
@@ -658,7 +695,7 @@ html {
   background: var(--color-mist);
 }
 
-.submenu-sectors {
+.submenu-shortcuts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -674,7 +711,7 @@ html {
   color: var(--color-text-muted);
 }
 
-.site-nav .submenu-sectors a {
+.site-nav .submenu-shortcuts a {
   min-height: 36px;
   text-decoration: underline;
   text-decoration-color: var(--color-border-strong);
@@ -885,8 +922,40 @@ html {
 
   .submenu-text,
   .submenu-sub-text,
-  .submenu-foot {
+  .submenu-foot,
+  .submenu-shortcuts {
     display: none;
+  }
+
+  .site-nav .submenu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-left: 4px;
+    padding: 0 0 0 14px;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .site-nav .submenu-grid > li {
+    border-top: 0;
+  }
+
+  .submenu--sectors .submenu-sub {
+    padding: 0;
+  }
+
+  /* Below the trades, the link to all of them stays: a plain link, not a button. */
+  .submenu--sectors .submenu-foot {
+    display: flex;
+    padding: 0 0 8px 19px;
+    border-top: 0;
+    background: none;
+  }
+
+  .site-nav .submenu--sectors .submenu-cta-link {
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    color: var(--color-accent);
   }
 
   .site-nav .submenu-subs {

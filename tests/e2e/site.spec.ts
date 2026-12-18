@@ -251,9 +251,10 @@ test('marks the current page in the menu', async ({ page }) => {
   // The case study belongs to the work section.
   await page.goto(href('caseStudy', 'fr'));
   await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.work);
-  // Each trade belongs to the trades section.
+  // Each trade is marked in the trades panel, and the panel's button carries the section.
   await page.goto(href('cutting', 'fr'));
-  await expect(nav.locator('ul a[aria-current="page"]')).toHaveText(fr.nav.sectors);
+  await expect(nav.locator('ul a[aria-current="page"]')).toContainText(fr.sectors.items.cutting.name);
+  await expect(nav.locator('[aria-controls="sectors-menu"]')).toHaveClass(/is-current/);
 });
 
 test('opens the services from the menu and closes them with Escape', async ({ page }) => {
@@ -272,7 +273,22 @@ test('opens the services from the menu and closes them with Escape', async ({ pa
   await link.click();
   await expect(page).toHaveURL(href('tma', 'fr'));
   // On a service page the button carries the current section.
-  await expect(page.locator('#main-nav .submenu-button')).toHaveClass(/is-current/);
+  await expect(page.locator('#main-nav [aria-controls="services-menu"]')).toHaveClass(/is-current/);
+});
+
+test('opens one menu panel at a time and leads to every trade', async ({ page }) => {
+  await page.goto('/');
+  if (isMobile(page)) await page.getByRole('button', { name: fr.ui.openMenu }).click();
+  const services = page.getByRole('button', { name: fr.nav.services });
+  const sectors = page.getByRole('button', { name: fr.nav.sectors });
+  await services.click();
+  await sectors.click();
+  await expect(services).toHaveAttribute('aria-expanded', 'false');
+  await expect(sectors).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator('#sectors-menu');
+  for (const id of sectorIds) await expect(panel.locator(`a[href="${href(id, 'fr')}"]`)).toBeVisible();
+  await panel.getByRole('link', { name: fr.nav.sectorsAll }).click();
+  await expect(page).toHaveURL(href('sectors', 'fr'));
 });
 
 test('switches language on the same page and remembers the choice', async ({ page, context }) => {
