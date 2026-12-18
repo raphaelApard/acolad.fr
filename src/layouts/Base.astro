@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import '../styles/motion.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { alternates, defaultLang, langs, shareImage, shareImagePath, type Lang, type PageId, type SiteContent } from '../site';
@@ -66,6 +67,9 @@ const json = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       import '../scripts/matomo';
+    </script>
+    <script>
+      import '../scripts/motion';
     </script>
     {json && <script type="application/ld+json" set:html={json} />}
   </head>
