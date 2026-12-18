@@ -1,7 +1,7 @@
 // Motion layer, paired with src/styles/motion.css and driven by GSAP. Scroll ties most of it to
 // the reader: titles fill word by word, dark bands open out from a rounded inset, cards deal
 // themselves in, the method steps light up in turn as the band scrolls by, and screenshots
-// wipe open. A cursor follower, tilt and magnet effects answer the pointer. Nothing runs when
+// wipe open. Tilt and magnet effects answer the pointer. Nothing runs when
 // the visitor asks for reduced motion, and without this script the page is complete and static.
 import { gsap } from 'gsap';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
@@ -230,52 +230,6 @@ function setUpProgress() {
   });
 }
 
-/** A dot and a ring trail the pointer; the ring opens on links and says "view" on projects. */
-function setUpCursor() {
-  const cursor = document.createElement('div');
-  cursor.className = 'cursor';
-  cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span>';
-  document.body.append(cursor);
-  const ring = cursor.querySelector<HTMLElement>('.cursor-ring')!;
-  const dot = cursor.querySelector<HTMLElement>('.cursor-dot')!;
-  const label = cursor.querySelector<HTMLElement>('.cursor-label')!;
-  label.textContent = document.documentElement.lang === 'fr' ? 'Voir' : 'View';
-
-  gsap.set([ring, dot], { xPercent: -50, yPercent: -50 });
-  const ringX = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3.out' });
-  const ringY = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3.out' });
-  const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
-  const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
-
-  let pointerX = 0;
-  let pointerY = 0;
-  // What lies under the pointer changes when the page scrolls under a still mouse too.
-  const restyle = () => {
-    const target = document.elementFromPoint(pointerX, pointerY);
-    cursor.classList.toggle('is-view', Boolean(target?.closest('a.project-card')));
-    cursor.classList.toggle('is-link', Boolean(target?.closest('a, button, [tabindex]')));
-    cursor.classList.toggle('is-dark', Boolean(target?.closest('.section--dark, .cta-band, .site-footer')));
-  };
-
-  document.addEventListener(
-    'pointermove',
-    (event) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      cursor.classList.add('is-on');
-      ringX(pointerX);
-      ringY(pointerY);
-      dotX(pointerX);
-      dotY(pointerY);
-      restyle();
-    },
-    { passive: true },
-  );
-  window.addEventListener('scroll', () => cursor.classList.contains('is-on') && restyle(), { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
-}
-
 /** Feeds the pointer position to the spotlight of cards and the grid of the CTA band. */
 function setUpPointerLight() {
   document.addEventListener(
@@ -352,7 +306,6 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
 });
 
 media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
-  setUpCursor();
   setUpPointerLight();
   setUpTilt();
   setUpMagnet();
