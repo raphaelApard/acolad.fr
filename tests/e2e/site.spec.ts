@@ -386,14 +386,18 @@ test("brings the Drupal versions timeline to the visitor's day", async ({ page }
   await expect(page.locator('[data-version-today]')).toHaveText('10 déc. 2026');
 });
 
-test('reveals the blocks below the fold as they scroll into view', async ({ page }) => {
-  await page.goto('/');
-  const footerBand = page.locator('.cta-band .copy');
-  await expect(footerBand).toHaveAttribute('data-reveal', '');
-  await expect(page.locator('h1')).not.toHaveAttribute('data-reveal');
-  await footerBand.scrollIntoViewIfNeeded();
-  await expect(footerBand).not.toHaveAttribute('data-reveal', '');
-  await expect(footerBand).toHaveCSS('opacity', '1');
+test.describe('with motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('reveals the blocks below the fold as they scroll into view', async ({ page }) => {
+    await page.goto('/');
+    const footerBand = page.locator('.cta-band .copy');
+    await expect(footerBand).toHaveAttribute('data-reveal', '');
+    await expect(page.locator('h1')).not.toHaveAttribute('data-reveal');
+    await footerBand.scrollIntoViewIfNeeded();
+    await expect(footerBand).not.toHaveAttribute('data-reveal', '');
+    await expect(footerBand).toHaveCSS('opacity', '1');
+  });
 });
 
 test('shows every block at once when motion is turned off', async ({ page }) => {
