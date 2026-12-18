@@ -58,10 +58,8 @@ export const en: SiteContent = {
       pairs: [
         ['AI plugged into your tools.', 'Workflows, agents, MCP server.'],
         ['Tailor-made applications.', 'Designed for your trade.'],
-        ['Hosted and maintained.', 'By the person who knows the code.'],
+        ['Hosted and maintained.', 'With the same contact throughout.'],
       ],
-      pause: 'Pause the animation',
-      play: 'Restart the animation',
     },
     lead: 'Acolad Développement connects AI to the tools your business already uses to automate what can be automated, builds the business applications you are missing, then hosts and maintains them. A single point of contact, within reach of small businesses.',
     primaryCta: 'Talk about your project',

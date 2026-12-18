@@ -58,10 +58,8 @@ export const fr: SiteContent = {
       pairs: [
         ['L’IA branchée sur vos outils.', 'Workflows, agents, serveur MCP.'],
         ['Des applications sur mesure.', 'Pensées pour votre métier.'],
-        ['Hébergées et maintenues.', 'Par celui qui connaît le code.'],
+        ['Hébergées et maintenues.', "Sans changer d'interlocuteur."],
       ],
-      pause: "Mettre l'animation en pause",
-      play: "Relancer l'animation",
     },
     lead: "Acolad Développement connecte l'IA aux outils de votre entreprise pour automatiser ce qui peut l'être, développe les applications métier qui vous manquent, puis les héberge et les maintient. Un seul interlocuteur, accessible aux TPE et PME.",
     primaryCta: 'Parler de votre projet',
