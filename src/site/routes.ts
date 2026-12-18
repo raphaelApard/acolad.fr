@@ -14,6 +14,9 @@ export const serviceIds = [
   'hosting',
   'translation',
   'mcpAdmin',
+  'docAssistant',
+  'portals',
+  'dataPlatforms',
   'aiChanges',
   'goLive',
   'tma',
@@ -33,6 +36,9 @@ export type PillarId = (typeof pillarIds)[number];
 export const parentService: Partial<Record<ServiceId, ServiceId>> = {
   translation: 'ai',
   mcpAdmin: 'ai',
+  docAssistant: 'ai',
+  portals: 'apps',
+  dataPlatforms: 'apps',
   aiChanges: 'apps',
   goLive: 'hosting',
   tma: 'hosting',
@@ -62,7 +68,7 @@ export type SectorId = (typeof sectorIds)[number];
  * back from this table, so both directions of the links stay in step.
  */
 export const sectorServices: Record<SectorId, ServiceId[]> = {
-  accounting: ['ai', 'mcpAdmin', 'apps', 'replacement'],
+  accounting: ['ai', 'docAssistant', 'mcpAdmin', 'portals', 'replacement'],
   cutting: ['apps', 'ai', 'aiChanges', 'replacement', 'translation'],
 };
 
@@ -115,6 +121,9 @@ const paths: Record<PageId, Record<Lang, string>> = {
   ai: { fr: 'integration-ia', en: 'ai-integration' },
   translation: { fr: 'integration-ia/traduction-site', en: 'ai-integration/website-translation' },
   mcpAdmin: { fr: 'integration-ia/administration-mcp', en: 'ai-integration/mcp-administration' },
+  docAssistant: { fr: 'integration-ia/assistant-documents', en: 'ai-integration/document-assistant' },
+  portals: { fr: 'applications-metier/portails-extranets', en: 'business-applications/portals-extranets' },
+  dataPlatforms: { fr: 'applications-metier/plateformes-donnees', en: 'business-applications/data-platforms' },
   aiChanges: { fr: 'applications-metier/evolutions-par-ia', en: 'business-applications/ai-driven-changes' },
   goLive: { fr: 'hebergement/mise-en-production-ia', en: 'hosting/ai-built-app-go-live' },
   sectors: { fr: 'metiers', en: 'industries' },

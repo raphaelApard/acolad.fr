@@ -79,11 +79,16 @@ describe('site content (src/site)', () => {
       if (isPillar(id)) expect(parentService[id], id).toBeUndefined();
       else expect(pillarIds, id).toContain(ancestorServices(id).at(-1));
     }
-    expect(subServices('ai')).toEqual(['translation', 'mcpAdmin']);
-    expect(subServices('apps')).toEqual(['aiChanges']);
+    expect(subServices('ai')).toEqual(['translation', 'mcpAdmin', 'docAssistant']);
+    expect(subServices('apps')).toEqual(['portals', 'dataPlatforms', 'aiChanges']);
     expect(subServices('hosting')).toEqual(['goLive', 'tma', 'migration']);
     expect(subServices('migration')).toEqual(['drupal', 'wordpress', 'replacement']);
     expect(ancestorServices('wordpress')).toEqual(['migration', 'hosting']);
+  });
+
+  it('gives every pillar as many services, so the menu columns line up', () => {
+    const counts = pillarIds.map((id) => subServices(id).length);
+    expect(new Set(counts).size, String(counts)).toBe(1);
   });
 
   it('titles the sub-services of every service that has some', () => {

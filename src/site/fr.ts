@@ -200,7 +200,7 @@ export const fr: SiteContent = {
           text: 'Interfaces développées selon les critères RGAA et suivies sur les Core Web Vitals.',
         },
       ],
-      subServicesTitle: 'Après la mise en ligne',
+      subServicesTitle: 'Trois types de projets',
       process: {
         title: 'Un projet découpé en lots que vous pouvez voir et tester.',
         steps: [
@@ -949,7 +949,7 @@ export const fr: SiteContent = {
           text: 'Droits limités, journalisation, protection des données personnelles, suivi et plafonnement des coûts.',
         },
       ],
-      subServicesTitle: 'Deux usages prêts à brancher',
+      subServicesTitle: 'Trois usages prêts à brancher',
       process: {
         title: 'Un prototype sur vos outils avant tout engagement.',
         steps: [
@@ -1434,6 +1434,302 @@ export const fr: SiteContent = {
         },
       ],
     },
+    docAssistant: {
+      name: 'Assistant sur vos documents',
+      navLabel: 'Assistant documentaire',
+      navText: 'Les réponses de vos documents, avec leurs sources.',
+      card: {
+        title: 'Assistant sur vos documents',
+        text: 'Un assistant qui répond aux questions de vos équipes ou de vos clients à partir de vos documents et de vos bases, en citant ses sources.',
+        points: ['Procédures, contrats, fiches, bases de connaissances', 'Réponses sourcées et vérifiables', "Droits d'accès respectés"],
+        link: "Découvrir l'assistant documentaire",
+      },
+      contactOption: 'Créer un assistant sur ses documents',
+      meta: {
+        title: 'Assistant IA sur vos documents, avec ses sources',
+        description:
+          "Un assistant IA qui répond à partir de vos documents, procédures et bases internes, cite ses sources et respecte les droits d'accès de chacun.",
+      },
+      eyebrow: 'Assistant documentaire',
+      h1: 'Un assistant qui connaît vos documents, et qui cite ses sources.',
+      lead: "Procédures internes, contrats, fiches techniques, historique des échanges : la réponse existe quelque part, mais personne ne sait où. Acolad Développement met en place un assistant qui cherche dans vos documents, répond en langage clair et indique d'où vient chaque réponse.",
+      cta: 'Étudier vos documents',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Vos sources',
+          text: 'Documents partagés, GED, wiki, site, base de données ou application métier, mis à jour automatiquement quand ils changent.',
+        },
+        {
+          title: 'Réponses sourcées',
+          text: "Chaque réponse renvoie aux passages utilisés, pour vérifier en un clic. Sans source, l'assistant le dit plutôt que d'inventer.",
+        },
+        {
+          title: 'Droits respectés',
+          text: "Chacun n'obtient de réponses que sur les documents qu'il a le droit de consulter.",
+        },
+        {
+          title: 'Là où vous travaillez',
+          text: 'Dans Claude via un serveur MCP, sur votre intranet, dans une application métier ou sur votre site pour vos clients.',
+        },
+        {
+          title: 'Qualité mesurée',
+          text: 'Une série de questions de référence rejouée à chaque changement, pour vérifier que les réponses restent justes.',
+        },
+        {
+          title: 'Données protégées',
+          text: 'Hébergement choisi selon la sensibilité des documents, contrat sans entraînement sur vos données, accès journalisés.',
+        },
+      ],
+      process: {
+        title: 'Des réponses vérifiées sur vos vraies questions avant la mise en service.',
+        steps: [
+          { title: 'Inventaire', text: 'Les documents utiles, leurs formats, qui y a accès et les questions qui reviennent.' },
+          { title: 'Prototype', text: "L'assistant branché sur un échantillon, testé sur une liste de vraies questions." },
+          {
+            title: 'Mise en service',
+            text: 'Toutes les sources indexées, droits appliqués, assistant disponible là où vous travaillez.',
+          },
+          { title: 'Suivi', text: 'Questions sans réponse analysées, sources complétées, qualité mesurée dans la durée.' },
+        ],
+      },
+      showcase: {
+        eyebrow: "Exemples d'usage",
+        title: 'Trois questions réglées en quelques secondes',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: 'Les procédures internes',
+            text: '« Comment traiter un avoir sur une facture déjà payée ? » : la procédure, résumée, avec le lien vers le document.',
+          },
+          {
+            title: 'Le support client',
+            text: 'Les questions fréquentes de vos clients traitées sur votre site, à partir de votre documentation, avec un relais humain.',
+          },
+          {
+            title: 'Les dossiers',
+            text: '« Qu’a-t-il été convenu avec ce client en 2024 ? » : les échanges et les documents du dossier retrouvés et résumés.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: "Qu'est-ce qui le différencie d'un chatbot ?",
+          answer:
+            "Il ne répond qu'à partir de vos documents et cite ses sources. Quand l'information n'y est pas, il le dit au lieu d'inventer une réponse.",
+        },
+        {
+          question: 'Quels formats de documents ?',
+          answer:
+            "PDF, Word, Excel, pages web, e-mails, contenus d'une GED ou d'une base de données. Les documents scannés passent par une reconnaissance de texte.",
+        },
+        {
+          question: 'Mes documents sont-ils envoyés à un fournisseur d’IA ?',
+          answer:
+            "Seuls les passages utiles à une question le sont, dans le cadre d'un contrat qui exclut l'entraînement. Le détail est sur la page [sécurité et données](page:security).",
+        },
+        {
+          question: 'Peut-on le brancher sur Claude ?',
+          answer:
+            "Oui, par un [serveur MCP](page:guideMcp) : vos équipes interrogent les documents depuis l'assistant qu'elles utilisent déjà.",
+        },
+      ],
+    },
+    portals: {
+      name: 'Portails clients et extranets',
+      navLabel: 'Portails et extranets',
+      navText: 'Un espace en ligne pour vos clients ou partenaires.',
+      card: {
+        title: 'Portails clients et extranets',
+        text: 'Un espace sécurisé où vos clients, partenaires ou adhérents déposent des documents, suivent leurs dossiers et échangent avec vous.',
+        points: ['Comptes, rôles et droits fins', 'Dépôt et partage de documents', 'Suivi des demandes et des dossiers'],
+        link: 'Découvrir les portails',
+      },
+      contactOption: 'Créer un portail client ou un extranet',
+      meta: {
+        title: 'Portail client et extranet sur mesure',
+        description:
+          "Développement de portails clients et d'extranets sur mesure : comptes et droits, dépôt de documents, suivi des dossiers, connectés à vos outils.",
+      },
+      eyebrow: 'Portails et extranets',
+      h1: 'Un espace en ligne pour vos clients, sans e-mails qui se perdent.',
+      lead: 'Documents envoyés par e-mail, statuts demandés par téléphone, fichiers partagés sans contrôle : un portail réunit au même endroit ce que vous échangez avec vos clients, partenaires ou adhérents. Acolad Développement le conçoit autour de vos dossiers et le connecte à vos outils.',
+      cta: 'Décrire votre portail',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Comptes et droits',
+          text: "Connexion sécurisée, rôles par profil, et pour chacun l'accès à ses seuls dossiers.",
+        },
+        {
+          title: 'Documents',
+          text: 'Dépôt, classement, versions et signatures, avec des relances quand une pièce manque.',
+        },
+        {
+          title: 'Suivi des dossiers',
+          text: 'Statuts, étapes, échéances et historique visibles par le client, sans avoir à appeler.',
+        },
+        {
+          title: 'Messages et notifications',
+          text: 'Échanges rattachés au dossier, alertes par e-mail aux bons moments.',
+        },
+        {
+          title: 'Connecté à vos outils',
+          text: 'CRM, logiciel de gestion, comptabilité ou GED : les données circulent sans ressaisie.',
+        },
+        {
+          title: 'Accessible',
+          text: 'Interfaces conformes aux critères RGAA, utilisables sur téléphone comme sur ordinateur.',
+        },
+      ],
+      process: {
+        title: "Un portail ouvert à quelques clients avant de l'ouvrir à tous.",
+        steps: [
+          { title: 'Cadrage', text: 'Les profils, les dossiers, les documents échangés et les outils à connecter.' },
+          { title: 'Maquettes', text: 'Les écrans clés validés avec quelques utilisateurs avant le développement.' },
+          { title: 'Pilote', text: 'Le portail ouvert à un petit groupe de clients, ajusté selon leurs retours.' },
+          { title: 'Ouverture', text: 'Comptes créés, données reprises, puis maintenance et évolutions.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Références',
+        title: 'Des plateformes à droits avancés en production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Plateforme du réseau national de surveillance des eaux usées : espaces et droits avancés pour les laboratoires partenaires.',
+          },
+          {
+            project: 'cnrs',
+            meta: '2020 – 2021 · Drupal, PHP, RGAA',
+            text: 'Plateforme photo et vidéo du CNRS : rôles et droits sur mesure pour les équipes éditoriales.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Pourquoi pas un simple outil de partage de fichiers ?',
+          answer:
+            'Il suffit pour échanger des fichiers. Un portail ajoute ce qui est propre à votre activité : les étapes de vos dossiers, les pièces attendues, les relances et le lien avec vos outils.',
+        },
+        {
+          question: 'Mes clients devront-ils retenir un mot de passe ?',
+          answer:
+            'Pas forcément : connexion par lien envoyé par e-mail, par compte Google ou Microsoft, ou par identifiant classique, selon vos clients.',
+        },
+        {
+          question: 'Les documents sont-ils en sécurité ?',
+          answer:
+            'Hébergés en France, chiffrés pendant leur transfert, accessibles selon les droits de chacun, avec un journal des accès. Voir la page [sécurité et données](page:security).',
+        },
+        {
+          question: 'Le portail peut-il évoluer après la mise en ligne ?',
+          answer:
+            "Oui, par la [tierce maintenance applicative](page:tma), ou en demandant vous-même les évolutions à l'IA : voir les [évolutions par IA](page:aiChanges).",
+        },
+      ],
+    },
+    dataPlatforms: {
+      name: 'Plateformes de données et tableaux de bord',
+      navLabel: 'Données et tableaux de bord',
+      navText: 'Vos données réunies, calculées et présentées.',
+      card: {
+        title: 'Plateformes de données',
+        text: 'Vos données dispersées réunies dans une plateforme qui les calcule, les présente en tableaux de bord et produit les rapports récurrents.',
+        points: ['Imports et contrôles automatisés', 'Indicateurs et tableaux de bord', 'Rapports générés et partagés'],
+        link: 'Découvrir les plateformes de données',
+      },
+      contactOption: 'Créer une plateforme de données',
+      meta: {
+        title: 'Plateforme de données et tableaux de bord sur mesure',
+        description:
+          "Plateformes de données sur mesure : imports automatisés, calcul d'indicateurs, tableaux de bord et rapports récurrents, à partir de vos sources.",
+      },
+      eyebrow: 'Plateformes de données',
+      h1: 'Vos indicateurs calculés et à jour, sans tableur à reconstruire chaque mois.',
+      lead: 'Exports à croiser, formules fragiles, rapport à refaire à la main chaque mois : quand les données comptent, un tableur ne suffit plus. Acolad Développement construit la plateforme qui importe vos données, calcule vos indicateurs et les présente à ceux qui en ont besoin.',
+      cta: 'Parler de vos données',
+      coverTitle: 'Ce que couvre la prestation',
+      cover: [
+        {
+          title: 'Imports automatisés',
+          text: 'Fichiers, API, bases de données ou saisies : vos sources importées à intervalle régulier, contrôlées et nettoyées.',
+        },
+        {
+          title: 'Indicateurs',
+          text: 'Vos règles de calcul écrites une fois, testées et documentées, au lieu de formules recopiées.',
+        },
+        {
+          title: 'Tableaux de bord',
+          text: 'Graphiques et tableaux filtrables, adaptés à chaque profil : direction, équipes, partenaires.',
+        },
+        {
+          title: 'Rapports',
+          text: "Rapports récurrents générés automatiquement en PDF ou en ligne, avec des commentaires préparés par l'IA et relus.",
+        },
+        {
+          title: 'Droits et partage',
+          text: 'Chacun voit les données qui le concernent, partenaires extérieurs compris.',
+        },
+        {
+          title: 'Historique',
+          text: 'Les données conservées dans le temps, pour comparer les périodes et suivre les tendances.',
+        },
+      ],
+      process: {
+        title: "Un premier indicateur fiable avant d'en ajouter d'autres.",
+        steps: [
+          { title: 'Sources', text: 'Les données disponibles, leur qualité, leur fréquence et les indicateurs attendus.' },
+          {
+            title: 'Premier indicateur',
+            text: 'Une chaîne complète, de l’import au tableau de bord, validée sur vos chiffres.',
+          },
+          { title: 'Extension', text: 'Les autres indicateurs, rapports et profils ajoutés par lots.' },
+          { title: 'Suivi', text: "Contrôle des imports, alertes en cas d'anomalie, évolutions." },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Références',
+        title: 'Des plateformes de données en production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'docteurConso',
+            meta: '2026 · Next.js, React, PostgreSQL',
+            text: "Refonte de la plateforme d'indicateurs de durabilité en Next.js et PostgreSQL.",
+          },
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Traitements de données automatisés et rapports récurrents pour le réseau national de surveillance des eaux usées.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Pourquoi pas un outil de BI du marché ?',
+          answer:
+            "C'est parfois la bonne réponse, et le cadrage le dit. Une plateforme sur mesure se justifie quand les calculs sont propres à votre métier, quand les données doivent être saisies ou corrigées, ou quand les licences par utilisateur pèsent.",
+        },
+        {
+          question: 'Peut-on garder Excel ?',
+          answer: "Oui, comme source ou comme export. L'important est que les calculs ne soient plus recopiés d'un fichier à l'autre.",
+        },
+        {
+          question: "L'IA peut-elle interroger les données ?",
+          answer:
+            "Oui : un [serveur MCP](page:guideMcp) permet de poser des questions en langage naturel, avec des réponses calculées par la plateforme, pas estimées par l'IA.",
+        },
+        {
+          question: 'Où sont stockées les données ?',
+          answer:
+            "En France, dans une base PostgreSQL sauvegardée, ou chez votre hébergeur. Voir l'[hébergement](page:hosting).",
+        },
+      ],
+    },
   },
   sectors: {
     meta: {
@@ -1500,9 +1796,9 @@ export const fr: SiteContent = {
               service: 'ai',
             },
             {
-              title: 'Vos outils interrogés en langage naturel',
-              text: "« Quels dossiers ont une TVA à déposer cette semaine ? » : un serveur MCP donne à l'assistant un accès en lecture à vos outils.",
-              service: 'ai',
+              title: 'Réponses aux questions récurrentes',
+              text: 'Un assistant qui répond aux collaborateurs à partir des procédures du cabinet et des notes internes, en citant ses sources.',
+              service: 'docAssistant',
             },
             {
               title: 'Actualités du site publiées en une demande',
@@ -1512,7 +1808,7 @@ export const fr: SiteContent = {
             {
               title: 'Portail client sur mesure',
               text: 'Dépôt des pièces, suivi des missions, documents à signer et échéances, dans un espace à vos couleurs.',
-              service: 'apps',
+              service: 'portals',
             },
             {
               title: "Un outil de suivi à la place d'un abonnement",

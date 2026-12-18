@@ -200,7 +200,7 @@ export const en: SiteContent = {
           text: 'Interfaces built to RGAA criteria (French accessibility standard) and monitored on Core Web Vitals.',
         },
       ],
-      subServicesTitle: 'After going live',
+      subServicesTitle: 'Three kinds of projects',
       process: {
         title: 'A project split into stages you can see and test.',
         steps: [
@@ -931,7 +931,7 @@ export const en: SiteContent = {
           text: 'Limited permissions, logging, personal data protection, cost tracking and capping.',
         },
       ],
-      subServicesTitle: 'Two uses ready to plug in',
+      subServicesTitle: 'Three uses ready to plug in',
       process: {
         title: 'A prototype on your tools before any commitment.',
         steps: [
@@ -1404,6 +1404,295 @@ export const en: SiteContent = {
         },
       ],
     },
+    docAssistant: {
+      name: 'Assistant on your documents',
+      navLabel: 'Document assistant',
+      navText: 'Answers from your documents, with their sources.',
+      card: {
+        title: 'Assistant on your documents',
+        text: 'An assistant that answers questions from your teams or customers using your documents and databases, citing its sources.',
+        points: ['Procedures, contracts, data sheets, knowledge bases', 'Sourced, checkable answers', 'Access rights respected'],
+        link: 'Discover the document assistant',
+      },
+      contactOption: 'Build an assistant on your documents',
+      meta: {
+        title: 'AI assistant on your documents, with its sources',
+        description:
+          'An AI assistant that answers from your documents, procedures and internal databases, cites its sources and respects everyone’s access rights.',
+      },
+      eyebrow: 'Document assistant',
+      h1: 'An assistant that knows your documents, and cites its sources.',
+      lead: 'Internal procedures, contracts, technical sheets, past exchanges: the answer exists somewhere, but nobody knows where. Acolad Développement sets up an assistant that searches your documents, answers in plain language and shows where each answer comes from.',
+      cta: 'Review your documents',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Your sources',
+          text: 'Shared documents, document management, wiki, website, database or business application, updated automatically when they change.',
+        },
+        {
+          title: 'Sourced answers',
+          text: 'Every answer links to the passages used, to check in one click. With no source, the assistant says so rather than inventing.',
+        },
+        {
+          title: 'Rights respected',
+          text: 'Everyone only gets answers from the documents they are allowed to read.',
+        },
+        {
+          title: 'Where you work',
+          text: 'In Claude through an MCP server, on your intranet, in a business application or on your website for your customers.',
+        },
+        {
+          title: 'Measured quality',
+          text: 'A set of reference questions replayed at every change, to check that answers stay right.',
+        },
+        {
+          title: 'Protected data',
+          text: 'Hosting chosen for the sensitivity of the documents, a contract without training on your data, logged access.',
+        },
+      ],
+      process: {
+        title: 'Answers checked on your real questions before going live.',
+        steps: [
+          { title: 'Inventory', text: 'The useful documents, their formats, who can access them and the questions that come up.' },
+          { title: 'Prototype', text: 'The assistant connected to a sample, tested on a list of real questions.' },
+          { title: 'Go-live', text: 'All sources indexed, rights applied, assistant available where you work.' },
+          { title: 'Follow-up', text: 'Unanswered questions analysed, sources completed, quality measured over time.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'Use cases',
+        title: 'Three questions settled in seconds',
+        kind: 'cards',
+        numbered: false,
+        items: [
+          {
+            title: 'Internal procedures',
+            text: '“How do I handle a credit note on an invoice already paid?”: the procedure, summarised, with a link to the document.',
+          },
+          {
+            title: 'Customer support',
+            text: 'Your customers’ frequent questions handled on your website, from your documentation, with a hand-over to a person.',
+          },
+          {
+            title: 'Case files',
+            text: '“What was agreed with this customer in 2024?”: the exchanges and documents of the file found and summarised.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'How is it different from a chatbot?',
+          answer:
+            'It only answers from your documents and cites its sources. When the information is not there, it says so instead of inventing an answer.',
+        },
+        {
+          question: 'Which document formats?',
+          answer:
+            'PDF, Word, Excel, web pages, emails, content from document management or a database. Scanned documents go through text recognition.',
+        },
+        {
+          question: 'Are my documents sent to an AI provider?',
+          answer:
+            'Only the passages useful to a question are, under a contract that rules out training. The details are on the [security and data](page:security) page.',
+        },
+        {
+          question: 'Can it be connected to Claude?',
+          answer:
+            'Yes, through an [MCP server](page:guideMcp): your teams query the documents from the assistant they already use.',
+        },
+      ],
+    },
+    portals: {
+      name: 'Client portals and extranets',
+      navLabel: 'Portals and extranets',
+      navText: 'An online space for your customers or partners.',
+      card: {
+        title: 'Client portals and extranets',
+        text: 'A secure space where your customers, partners or members upload documents, follow their files and exchange with you.',
+        points: ['Accounts, roles and fine-grained rights', 'Document upload and sharing', 'Request and case tracking'],
+        link: 'Discover portals',
+      },
+      contactOption: 'Build a client portal or an extranet',
+      meta: {
+        title: 'Bespoke client portal and extranet',
+        description:
+          'Bespoke client portals and extranets: accounts and rights, document upload, case tracking, connected to your tools.',
+      },
+      eyebrow: 'Portals and extranets',
+      h1: 'An online space for your customers, with no emails getting lost.',
+      lead: 'Documents sent by email, statuses asked for by phone, files shared without control: a portal brings together in one place what you exchange with your customers, partners or members. Acolad Développement designs it around your files and connects it to your tools.',
+      cta: 'Describe your portal',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Accounts and rights',
+          text: 'Secure sign-in, roles by profile, and for each person access to their own files only.',
+        },
+        {
+          title: 'Documents',
+          text: 'Upload, filing, versions and signatures, with reminders when a document is missing.',
+        },
+        {
+          title: 'Case tracking',
+          text: 'Statuses, steps, deadlines and history visible to the customer, without having to call.',
+        },
+        {
+          title: 'Messages and notifications',
+          text: 'Exchanges attached to the file, email alerts at the right moments.',
+        },
+        {
+          title: 'Connected to your tools',
+          text: 'CRM, management software, accounting or document management: data flows without re-entry.',
+        },
+        {
+          title: 'Accessible',
+          text: 'Interfaces that meet the RGAA criteria, usable on a phone as well as a computer.',
+        },
+      ],
+      process: {
+        title: 'A portal opened to a few customers before opening it to all.',
+        steps: [
+          { title: 'Scoping', text: 'The profiles, the files, the documents exchanged and the tools to connect.' },
+          { title: 'Mock-ups', text: 'The key screens approved with a few users before development.' },
+          { title: 'Pilot', text: 'The portal opened to a small group of customers, adjusted from their feedback.' },
+          { title: 'Opening', text: 'Accounts created, data moved over, then maintenance and changes.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'References',
+        title: 'Platforms with advanced rights in production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Platform of the national wastewater monitoring network: spaces and advanced rights for partner laboratories.',
+          },
+          {
+            project: 'cnrs',
+            meta: '2020 – 2021 · Drupal, PHP, RGAA',
+            text: 'CNRS photo and video platform: bespoke roles and rights for the editorial teams.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Why not a simple file-sharing tool?',
+          answer:
+            'It is enough to exchange files. A portal adds what is specific to your business: the steps of your files, the documents expected, the reminders and the link with your tools.',
+        },
+        {
+          question: 'Will my customers have to remember a password?',
+          answer:
+            'Not necessarily: sign-in by a link sent by email, with a Google or Microsoft account, or with a classic login, depending on your customers.',
+        },
+        {
+          question: 'Are the documents safe?',
+          answer:
+            'Hosted in France, encrypted in transit, accessible according to each person’s rights, with an access log. See the [security and data](page:security) page.',
+        },
+        {
+          question: 'Can the portal change after going live?',
+          answer:
+            'Yes, through [application maintenance](page:tma), or by asking AI for the changes yourself: see [AI-driven changes](page:aiChanges).',
+        },
+      ],
+    },
+    dataPlatforms: {
+      name: 'Data platforms and dashboards',
+      navLabel: 'Data and dashboards',
+      navText: 'Your data gathered, calculated and presented.',
+      card: {
+        title: 'Data platforms',
+        text: 'Your scattered data gathered in a platform that calculates it, presents it in dashboards and produces the recurring reports.',
+        points: ['Automated imports and checks', 'Indicators and dashboards', 'Reports generated and shared'],
+        link: 'Discover data platforms',
+      },
+      contactOption: 'Build a data platform',
+      meta: {
+        title: 'Bespoke data platform and dashboards',
+        description:
+          'Bespoke data platforms: automated imports, indicator calculation, dashboards and recurring reports, from your own sources.',
+      },
+      eyebrow: 'Data platforms',
+      h1: 'Your indicators calculated and up to date, without rebuilding a spreadsheet every month.',
+      lead: 'Exports to cross-check, fragile formulas, a report redone by hand every month: when data matters, a spreadsheet is no longer enough. Acolad Développement builds the platform that imports your data, calculates your indicators and presents them to those who need them.',
+      cta: 'Talk about your data',
+      coverTitle: 'What the service covers',
+      cover: [
+        {
+          title: 'Automated imports',
+          text: 'Files, APIs, databases or manual entry: your sources imported at regular intervals, checked and cleaned.',
+        },
+        {
+          title: 'Indicators',
+          text: 'Your calculation rules written once, tested and documented, instead of copied formulas.',
+        },
+        {
+          title: 'Dashboards',
+          text: 'Filterable charts and tables, suited to each profile: management, teams, partners.',
+        },
+        {
+          title: 'Reports',
+          text: 'Recurring reports generated automatically as PDF or online, with comments prepared by AI and reviewed.',
+        },
+        {
+          title: 'Rights and sharing',
+          text: 'Everyone sees the data that concerns them, outside partners included.',
+        },
+        {
+          title: 'History',
+          text: 'Data kept over time, to compare periods and follow trends.',
+        },
+      ],
+      process: {
+        title: 'One reliable indicator before adding others.',
+        steps: [
+          { title: 'Sources', text: 'The data available, its quality, its frequency and the indicators expected.' },
+          { title: 'First indicator', text: 'A complete chain, from import to dashboard, validated on your figures.' },
+          { title: 'Extension', text: 'The other indicators, reports and profiles added in stages.' },
+          { title: 'Follow-up', text: 'Import checks, alerts on anomalies, changes.' },
+        ],
+      },
+      showcase: {
+        eyebrow: 'References',
+        title: 'Data platforms in production',
+        kind: 'projects',
+        items: [
+          {
+            project: 'docteurConso',
+            meta: '2026 · Next.js, React, PostgreSQL',
+            text: 'Rebuild of the sustainability indicators platform in Next.js and PostgreSQL.',
+          },
+          {
+            project: 'obepine',
+            meta: '2020 – 2021 · Drupal, PHP, TypeScript',
+            text: 'Automated data processing and recurring reports for the national wastewater monitoring network.',
+          },
+        ],
+      },
+      faq: [
+        {
+          question: 'Why not an off-the-shelf BI tool?',
+          answer:
+            'Sometimes that is the right answer, and scoping says so. A bespoke platform makes sense when the calculations are specific to your trade, when data must be entered or corrected, or when per-user licences weigh.',
+        },
+        {
+          question: 'Can Excel stay?',
+          answer: 'Yes, as a source or as an export. What matters is that calculations are no longer copied from one file to another.',
+        },
+        {
+          question: 'Can AI query the data?',
+          answer:
+            'Yes: an [MCP server](page:guideMcp) lets you ask questions in plain language, with answers calculated by the platform, not estimated by AI.',
+        },
+        {
+          question: 'Where is the data stored?',
+          answer: 'In France, in a backed-up PostgreSQL database, or with your own host. See [hosting](page:hosting).',
+        },
+      ],
+    },
   },
   sectors: {
     meta: {
@@ -1470,9 +1759,9 @@ export const en: SiteContent = {
               service: 'ai',
             },
             {
-              title: 'Your tools queried in plain language',
-              text: '“Which files have a VAT return due this week?”: an MCP server gives the assistant read access to your tools.',
-              service: 'ai',
+              title: 'Answers to recurring questions',
+              text: 'An assistant that answers colleagues from the firm’s procedures and internal notes, citing its sources.',
+              service: 'docAssistant',
             },
             {
               title: 'Website news published in one request',
@@ -1482,7 +1771,7 @@ export const en: SiteContent = {
             {
               title: 'Bespoke client portal',
               text: 'Document upload, engagement tracking, documents to sign and deadlines, in a space with your branding.',
-              service: 'apps',
+              service: 'portals',
             },
             {
               title: 'A tracking tool instead of a subscription',
