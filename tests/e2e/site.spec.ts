@@ -20,7 +20,13 @@ function h1(lang: Lang, id: PageId) {
   return isServiceId(id) ? site.services[id].h1 : site[id].h1;
 }
 
-const axe = async (page: Page) => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations;
+// Scroll reveals fade blocks in, and axe would measure the contrast of a half-faded block. It
+// checks the page as visitors who turn motion off get it: every block at rest.
+const axe = async (page: Page) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  return (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations;
+};
 
 // The build embeds the Matomo tracker: keep test runs out of the stats.
 test.beforeEach(async ({ page }) => {
@@ -377,6 +383,26 @@ test("brings the Drupal versions timeline to the visitor's day", async ({ page }
   await expect(rows.nth(3)).toHaveClass(/versions-row--ended/);
   await expect(rows.nth(5)).toContainText('Supportée, fin de vie pas encore annoncée');
   await expect(page.locator('[data-version-today]')).toHaveText('10 déc. 2026');
+});
+
+test.describe('with motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('reveals the blocks below the fold as they scroll into view', async ({ page }) => {
+    await page.goto('/');
+    const footerBand = page.locator('.cta-band .copy');
+    await expect(footerBand).toHaveAttribute('data-reveal', '');
+    await expect(page.locator('h1')).not.toHaveAttribute('data-reveal');
+    await footerBand.scrollIntoViewIfNeeded();
+    await expect(footerBand).not.toHaveAttribute('data-reveal', '');
+    await expect(footerBand).toHaveCSS('opacity', '1');
+  });
+});
+
+test('shows every block at once when motion is turned off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await page.locator('[data-reveal]').count()).toBe(0);
 });
 
 test.describe('desktop', () => {
