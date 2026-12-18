@@ -1,6 +1,13 @@
-// Motion layer, paired with src/styles/motion.css: scroll reveals, a scramble on step and
-// service numbers, and pointer-driven hover effects. It does nothing when the visitor asks for
-// reduced motion, and without it the page is complete and static.
+// Motion layer, paired with src/styles/motion.css and driven by GSAP: scroll reveals, titles
+// rising line by line, scrambled step numbers, a reading progress line, and pointer effects on
+// screenshots and the call to action. Nothing runs when the visitor asks for reduced motion,
+// and without this script the page is complete and static.
+import { gsap } from 'gsap';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
 /** Blocks that enter on scroll. Heroes (the first section of each page) are left alone. */
 const revealSelector = [
@@ -15,120 +22,154 @@ const revealSelector = [
   '.cta-band .container > *',
 ].join(', ');
 
-/** Longest stagger between blocks that enter together. */
-const maxStaggerSteps = 6;
-const staggerMs = 90;
-/** Time to let the entrance and the rule sweep finish before the attribute goes. */
-const settleMs = 1900;
+/** Time the CSS rule sweep (see motion.css) needs before data-reveal goes. */
+const sweepMs = 1700;
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+/** Rises the lines of a title out of a mask, then gives the heading its plain text back. */
+function riseTitle(title: HTMLElement, delay: number) {
+  const split = SplitText.create(title, { type: 'lines', mask: 'lines' });
+  gsap.from(split.lines, {
+    yPercent: 110,
+    duration: 1.1,
+    ease: 'expo.out',
+    stagger: 0.08,
+    delay: delay + 0.1,
+    onComplete: () => split.revert(),
+  });
+}
 
-/** Runs random digits through a number such as "02" before it settles on its real value. */
-function scramble(element: HTMLElement, delay: number) {
-  const final = element.textContent ?? '';
-  if (!/\d/.test(final)) return;
-  const frames = 10;
-  let frame = 0;
-  window.setTimeout(() => {
-    const timer = window.setInterval(() => {
-      frame += 1;
-      if (frame >= frames) {
-        element.textContent = final;
-        window.clearInterval(timer);
-        return;
-      }
-      element.textContent = final.replace(/\d/g, () => String(Math.floor(Math.random() * 10)));
-    }, 45);
-  }, delay);
+/** Shows a batch of blocks that reached the viewport together, one after the other. */
+function enter(batch: Element[]) {
+  batch.forEach((element, index) => {
+    const block = element as HTMLElement;
+    const delay = Math.min(index, 6) * 0.09;
+    block.dataset.reveal = 'in';
+    gsap.to(block, {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 0.9,
+      delay,
+      ease: 'expo.out',
+      clearProps: 'opacity,transform,filter',
+    });
+    window.setTimeout(() => delete block.dataset.reveal, (delay * 1000) + sweepMs);
+
+    for (const title of block.querySelectorAll<HTMLElement>('.title')) riseTitle(title, delay);
+    const eyebrows = block.querySelectorAll('.eyebrow');
+    if (eyebrows.length) gsap.from(eyebrows, { x: -16, opacity: 0, duration: 0.7, delay, ease: 'power3.out' });
+    for (const number of block.querySelectorAll<HTMLElement>('.number')) {
+      gsap.to(number, {
+        duration: 0.6,
+        delay: delay + 0.15,
+        scrambleText: { text: number.textContent ?? '', chars: '0123456789', speed: 0.6 },
+      });
+    }
+  });
 }
 
 function setUpReveals() {
-  if (!('IntersectionObserver' in window)) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const entering = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-
-      entering.forEach((entry, index) => {
-        const element = entry.target as HTMLElement;
-        const delay = Math.min(index, maxStaggerSteps) * staggerMs;
-        observer.unobserve(element);
-        element.style.setProperty('--reveal-delay', `${delay}ms`);
-        element.dataset.reveal = 'in';
-        for (const number of element.querySelectorAll<HTMLElement>('.number')) scramble(number, delay + 150);
-        window.setTimeout(() => {
-          delete element.dataset.reveal;
-          element.style.removeProperty('--reveal-delay');
-        }, delay + settleMs);
-      });
-    },
-    { rootMargin: '0px 0px -8% 0px' },
-  );
-
-  // Only blocks still below the fold are hidden: what the visitor already sees never blinks.
+  // Only blocks still below the fold are hidden, so what the visitor already sees never blinks.
+  // Opacity only, never visibility: the links inside stay reachable with the keyboard.
   const fold = window.innerHeight;
-  for (const element of document.querySelectorAll<HTMLElement>(revealSelector)) {
-    if (element.getBoundingClientRect().top < fold) continue;
-    element.dataset.reveal = '';
-    observer.observe(element);
+  const blocks = gsap.utils
+    .toArray<HTMLElement>(revealSelector)
+    .filter((block) => block.getBoundingClientRect().top >= fold);
+
+  for (const block of blocks) {
+    block.dataset.reveal = '';
+    const isLogo = block.matches('.clients-list li');
+    gsap.set(block, { opacity: 0, y: isLogo ? 16 : 32, scale: isLogo ? 0.92 : 1, filter: 'blur(6px)' });
   }
+
+  ScrollTrigger.batch(blocks, { start: 'top 92%', once: true, onEnter: enter });
+}
+
+/** A line across the top of the window that fills as the page is read. */
+function setUpProgress() {
+  const root = document.documentElement;
+  ScrollTrigger.create({
+    start: 0,
+    end: 'max',
+    onUpdate: (self) => root.style.setProperty('--read-progress', self.progress.toFixed(4)),
+  });
 }
 
 /** Feeds the pointer position to the spotlight of cards and the grid of the CTA band. */
 function setUpPointerLight() {
-  const targets = '.card, .cta-band, .project-card';
-
   document.addEventListener(
     'pointermove',
     (event) => {
-      const target = (event.target as Element | null)?.closest<HTMLElement>(targets);
+      const target = (event.target as Element | null)?.closest<HTMLElement>('.card, .cta-band');
       if (!target) return;
       const box = target.getBoundingClientRect();
-      const x = event.clientX - box.left;
-      const y = event.clientY - box.top;
-      target.style.setProperty('--mx', `${x}px`);
-      target.style.setProperty('--my', `${y}px`);
-      if (target.classList.contains('project-card')) {
-        // At most 5 degrees each way, centred on the card.
-        target.style.setProperty('--rx', `${((x / box.width - 0.5) * 10).toFixed(2)}deg`);
-        target.style.setProperty('--ry', `${((0.5 - y / box.height) * 10).toFixed(2)}deg`);
-      }
+      target.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      target.style.setProperty('--my', `${event.clientY - box.top}px`);
     },
     { passive: true },
   );
 }
 
-/** The CTA band button leans toward the pointer while it is over the band. */
+/** Project screenshots lift and tilt toward the pointer, at most 5 degrees each way. */
+function setUpTilt() {
+  for (const card of document.querySelectorAll<HTMLElement>('.project-card')) {
+    const shot = card.querySelector<HTMLElement>('.shot');
+    if (!shot) continue;
+    gsap.set(shot, { transformPerspective: 1000 });
+    const rotateX = gsap.quickTo(shot, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+    const rotateY = gsap.quickTo(shot, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+    const lift = gsap.quickTo(shot, 'y', { duration: 0.6, ease: 'power3.out' });
+
+    card.addEventListener('pointermove', (event) => {
+      const box = card.getBoundingClientRect();
+      rotateY(((event.clientX - box.left) / box.width - 0.5) * 10);
+      rotateX((0.5 - (event.clientY - box.top) / box.height) * 10);
+      lift(-6);
+    });
+
+    card.addEventListener('pointerleave', () => {
+      rotateX(0);
+      rotateY(0);
+      lift(0);
+    });
+  }
+}
+
+/** The CTA band button leans toward the pointer while it is near. */
 function setUpMagnet() {
   for (const band of document.querySelectorAll<HTMLElement>('.cta-band')) {
     const button = band.querySelector<HTMLElement>('.btn');
     if (!button) continue;
+    const moveX = gsap.quickTo(button, 'x', { duration: 0.5, ease: 'power3.out' });
+    const moveY = gsap.quickTo(button, 'y', { duration: 0.5, ease: 'power3.out' });
 
     band.addEventListener('pointermove', (event) => {
       const box = button.getBoundingClientRect();
       const dx = event.clientX - (box.left + box.width / 2);
       const dy = event.clientY - (box.top + box.height / 2);
-      const distance = Math.hypot(dx, dy);
       // Pull only within 160px of the button, a few pixels at most.
-      const pull = Math.max(0, 1 - distance / 160);
-      button.style.setProperty('--tx', `${(dx * 0.18 * pull).toFixed(1)}px`);
-      button.style.setProperty('--ty', `${(dy * 0.28 * pull).toFixed(1)}px`);
+      const pull = Math.max(0, 1 - Math.hypot(dx, dy) / 160);
+      moveX(dx * 0.18 * pull);
+      moveY(dy * 0.28 * pull);
     });
 
     band.addEventListener('pointerleave', () => {
-      button.style.removeProperty('--tx');
-      button.style.removeProperty('--ty');
+      moveX(0);
+      moveY(0);
     });
   }
 }
 
-if (!reducedMotion) {
+const media = gsap.matchMedia();
+
+media.add('(prefers-reduced-motion: no-preference)', () => {
   setUpReveals();
-  if (finePointer) {
-    setUpPointerLight();
-    setUpMagnet();
-  }
-}
+  setUpProgress();
+});
+
+media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
+  setUpPointerLight();
+  setUpTilt();
+  setUpMagnet();
+});
